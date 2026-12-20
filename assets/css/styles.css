@@ -1681,27 +1681,52 @@ img {
   display: block;
 }
 
-/* Breathing crimson glow on top-left MARROW M nav emblem */
-@keyframes mLogoGlow {
+/* Heartbeat fade-in / fade-out pulse on top-left MARROW M nav emblem (no glow) */
+@keyframes mLogoBeat {
   0%, 100% {
-    filter: drop-shadow(0 0 2px rgba(201, 44, 44, 0.25)) brightness(0.95);
-    opacity: 0.88;
+    opacity: 0.38;
+    transform: scale(0.97);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  42% {
+    opacity: 0.62;
+    transform: scale(0.99);
+  }
+  56% {
+    opacity: 0.96;
+    transform: scale(1.03);
+  }
+  78% {
+    opacity: 0.42;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes watermarkFade {
+  0%, 100% {
+    opacity: 0.055;
+    transform: translate(-50%, -50%) scale(0.99);
   }
   50% {
-    filter: drop-shadow(0 0 10px rgba(220, 46, 46, 0.85)) drop-shadow(0 0 20px rgba(168, 32, 32, 0.45)) brightness(1.12);
-    opacity: 1;
+    opacity: 0.145;
+    transform: translate(-50%, -50%) scale(1.015);
   }
 }
 
 .brand-mark img {
-  animation: mLogoGlow 3.6s ease-in-out infinite;
-  will-change: filter, opacity;
+  animation: mLogoBeat 3.4s ease-in-out infinite;
+  will-change: opacity, transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-mark img {
-    animation: none;
+  .brand-mark img,
+  .masthead-watermark {
+    animation: none !important;
   }
+}
 }
 
 /* Prevent price ($48 CAD) clipping on narrow / 2-column screens */
@@ -1848,7 +1873,7 @@ img {
 .masthead-stage {
   position: relative;
   overflow: hidden;
-  padding: 72px 32px 68px;
+  padding: 112px 32px 108px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1860,10 +1885,11 @@ img {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(680px, 88vw);
+  width: min(920px, 94vw);
   height: auto;
   opacity: 0.11;
-  filter: contrast(1.05);
+  animation: watermarkFade 6s ease-in-out infinite;
+  will-change: opacity, transform;
   pointer-events: none;
   user-select: none;
   z-index: 0;
@@ -1875,8 +1901,9 @@ img {
 }
 
 .hero.hero-watermark .masthead-title {
+  font-size: clamp(54px, 7.2vw, 98px);
   margin: 0;
-  text-shadow: 0 2px 24px rgba(6, 6, 7, 0.85);
+  text-shadow: 0 2px 28px rgba(6, 6, 7, 0.9);
 }
 
 .masthead-spec-bar {
@@ -1906,7 +1933,7 @@ img {
 
 @media (max-width: 760px) {
   .masthead-stage {
-    padding: 52px 20px 48px;
+    padding: 74px 20px 70px;
   }
   .masthead-spec-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
