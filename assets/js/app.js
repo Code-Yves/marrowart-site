@@ -282,14 +282,14 @@
     document.getElementById("modal-img").src = ed.img;
     document.getElementById("modal-img").alt = ed.title;
     document.getElementById("modal-kicker").textContent =
-      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/" + String(editions.length).padStart(2, "0") + ")";
+      "DROP 01: REFLECTION · COLORWAY " + ed.num + "/" + String(editions.length).padStart(2, "0");
     document.getElementById("modal-title").textContent = ed.name;
     document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Tracked Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
     document.getElementById("modal-garment").textContent =
       "Comfort Colors 1717 · 6.1 oz garment-dyed " + ed.garment + " cotton (soft broken-in fit)";
     document.getElementById("modal-ship").textContent = REGIONS[currentRegion].shipNote;
-    document.getElementById("modal-toggle").textContent = "Inspect Raw Plate";
+    document.getElementById("modal-toggle").textContent = "Inspect Artwork";
 
     const serialSpec = document.getElementById("modal-serial-spec");
     if (serialSpec) {
@@ -440,7 +440,7 @@
         const ed = editions[activeIdx];
         showingPlate = !showingPlate;
         document.getElementById("modal-img").src = showingPlate ? ed.plateImg : ed.img;
-        toggleBtn.textContent = showingPlate ? "Shirt View" : "Inspect Raw Plate";
+        toggleBtn.textContent = showingPlate ? "Shirt View" : "Inspect Artwork";
       });
     }
 
