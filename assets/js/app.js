@@ -32,15 +32,67 @@
     }
   };
 
-  let currentRegion = "CA";
+  function detectRegion() {
+    try {
+      const saved = localStorage.getItem("marrow_region_v1");
+      if (saved && REGIONS[saved]) return saved;
+    } catch (e) {}
+
+    try {
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      const caZones = [
+        "america/toronto", "america/montreal", "america/vancouver", "america/edmonton",
+        "america/winnipeg", "america/halifax", "america/st_johns", "america/regina",
+        "america/moncton", "america/glace_bay", "america/goose_bay", "america/whitehorse",
+        "america/yellowknife", "america/iqaluit", "america/thunder_bay", "america/nipigon",
+        "america/rainy_river", "america/atikokan", "america/swift_current", "america/dawson",
+        "america/dawson_creek", "america/fort_nelson", "america/creston", "america/cambridge_bay",
+        "america/rankin_inlet", "america/resolute", "america/inuvik", "canada/"
+      ];
+      if (caZones.some(function (z) { return tz === z || tz.indexOf(z) === 0; })) return "CA";
+
+      const usZones = [
+        "america/new_york", "america/chicago", "america/denver", "america/los_angeles",
+        "america/phoenix", "america/anchorage", "america/detroit", "america/indiana/",
+        "america/kentucky/", "america/north_dakota/", "america/boise", "america/juneau",
+        "america/sitka", "america/nome", "america/adak", "pacific/honolulu", "us/"
+      ];
+      if (usZones.some(function (z) { return tz === z || tz.indexOf(z) === 0; })) return "US";
+
+      if (tz.indexOf("europe/") === 0 || tz === "atlantic/reykjavik" || tz === "atlantic/azores" || tz === "atlantic/canary") {
+        return "EU";
+      }
+    } catch (e) {}
+
+    try {
+      const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).map(function (l) {
+        return String(l).toLowerCase();
+      });
+      if (langs.some(function (l) { return l.indexOf("-ca") !== -1; })) return "CA";
+      if (langs.some(function (l) { return l.indexOf("-us") !== -1; })) return "US";
+      const euCodes = ["-gb", "-uk", "-de", "-fr", "-nl", "-se", "-fi", "-no", "-dk", "-pl", "-es", "-it", "-pt", "-be", "-at", "-ch", "-ie", "-cz", "-hu", "-ro", "-gr"];
+      if (langs.some(function (l) { return euCodes.some(function (c) { return l.indexOf(c) !== -1; }); })) return "EU";
+    } catch (e) {}
+
+    return "WORLD";
+  }
+
+  let currentRegion = detectRegion();
   let currentFilter = "ALL";
   let activeIdx = null;
   let activeSize = "L";
   let showingPlate = false;
   let bag = [];
 
+  const CFG = window.MARROW_CONFIG || {};
+  const CLAIMED_MAP = CFG.claimedByPlate || {};
+
   const editions = (window.MARROW_EDITIONS || []).map(function (e) {
-    return Object.assign({}, e);
+    const copy = Object.assign({}, e);
+    const liveClaimed = Number(CLAIMED_MAP[copy.num] || 0);
+    copy.baseRemaining = Math.max(0, 25 - liveClaimed);
+    copy.remaining = copy.baseRemaining;
+    return copy;
   });
   const codes = window.MARROW_CODES || {};
 
@@ -48,10 +100,13 @@
     try {
       const saved = JSON.parse(localStorage.getItem("marrow_bag_v1") || "[]");
       if (Array.isArray(saved)) {
-        bag = saved;
-        bag.forEach(function (item) {
+        bag = [];
+        saved.forEach(function (item) {
           const ed = editions[item.idx];
-          if (ed && ed.remaining > 0) ed.remaining -= 1;
+          if (ed && ed.remaining > 0) {
+            ed.remaining -= 1;
+            bag.push(item);
+          }
         });
       }
     } catch (e) {
@@ -69,6 +124,32 @@
     const r = REGIONS[currentRegion];
     const val = Math.round(cad * r.rate);
     return r.symbol + val + " " + r.code;
+  }
+
+  let revealObserver = null;
+  function observeReveals() {
+    const targets = document.querySelectorAll(".reveal:not(.is-visible)");
+    if (!targets.length) return;
+    if (typeof IntersectionObserver === "undefined") {
+      targets.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+    }
+    targets.forEach(function (el) {
+      revealObserver.observe(el);
+    });
   }
 
   function renderBag() {
@@ -106,7 +187,7 @@
         '<button class="bag-remove" type="button" aria-label="Remove item">✕</button>';
       row.querySelector(".bag-remove").addEventListener("click", function () {
         bag.splice(bIdx, 1);
-        if (ed.remaining < 20) ed.remaining += 1;
+        if (ed.remaining < 25) ed.remaining += 1;
         saveBag();
         renderGrid();
         renderBag();
@@ -140,38 +221,33 @@
     grid.innerHTML = "";
 
     let totalLeft = 0;
+    let visibleOrder = 0;
     editions.forEach(function (ed, idx) {
       totalLeft += ed.remaining;
       if (currentFilter !== "ALL" && ed.garment !== currentFilter) return;
 
       const card = document.createElement("article");
-      card.className = "plate-card";
-      card.style.setProperty("--card-accent", ed.accent);
+      card.className = "plate-card reveal";
+      card.style.transitionDelay = (visibleOrder % 4) * 55 + "ms";
+      visibleOrder += 1;
       card.setAttribute("tabindex", "0");
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", ed.title);
 
-      const garmentBadge =
-        ed.garment === "Vintage White"
-          ? '<span class="badge-garment">White Tee</span>'
-          : ed.garment === "Washed Grey"
-          ? '<span class="badge-garment">Grey Tee</span>'
-          : "";
-
       const availHtml =
         ed.remaining > 0
-          ? "<span>" + ed.remaining + " / 20 Left</span>"
-          : '<span class="sold-out">Retired · 0 / 20</span>';
+          ? "<span>" + ed.remaining + " / 20</span>"
+          : '<span class="sold-out">Retired</span>';
 
       card.innerHTML =
         '<div class="plate-media">' +
         '  <img src="' + ed.img + '" alt="' + ed.title + '" loading="lazy" />' +
-        '  <span class="badge-num">' + ed.num + '/20</span>' +
-        garmentBadge +
+        '  <span class="plate-index-tag">' + ed.roman + "</span>" +
+        '  <span class="plate-inspect-cue">Inspect</span>' +
         "</div>" +
         '<div class="plate-info">' +
         '  <div class="plate-top">' +
-        '    <span class="plate-name">Plate ' + ed.roman + " · " + ed.name + "</span>" +
+        '    <span class="plate-name">' + ed.name + "</span>" +
         '    <span class="plate-price">' + fmtPrice(ed.cad) + "</span>" +
         "  </div>" +
         '  <div class="plate-sub">' +
@@ -192,7 +268,9 @@
       grid.appendChild(card);
     });
 
-    const totalCap = editions.length * 20;
+    observeReveals();
+
+    const totalCap = editions.length * 25;
     const claimed = totalCap - totalLeft;
     const heroAvail = document.getElementById("hero-avail");
     const charityRaised = document.getElementById("charity-raised");
@@ -215,7 +293,7 @@
     document.getElementById("modal-img").src = ed.img;
     document.getElementById("modal-img").alt = ed.title;
     document.getElementById("modal-kicker").textContent =
-      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/20)";
+      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/18)";
     document.getElementById("modal-title").textContent = ed.name;
     document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Tracked Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
@@ -227,7 +305,7 @@
     const claimBtn = document.getElementById("modal-claim");
     if (ed.remaining > 0) {
       claimBtn.disabled = false;
-      claimBtn.textContent = "Add to Bag · " + ed.remaining + " / 20 Left (" + activeSize + ")";
+      claimBtn.textContent = "Add to Bag · " + ed.remaining + " / 25 Left (" + activeSize + ")";
     } else {
       claimBtn.disabled = true;
       claimBtn.textContent = "Plate Permanently Retired";
@@ -271,15 +349,25 @@
   document.addEventListener("DOMContentLoaded", function () {
     loadSavedBag();
 
-    // Region switcher
+    function applyRegionUI() {
+      const ribbon = document.getElementById("ribbon-text");
+      if (ribbon && REGIONS[currentRegion]) {
+        ribbon.innerHTML = REGIONS[currentRegion].banner;
+      }
+      document.querySelectorAll(".region-btn").forEach(function (b) {
+        const r = b.getAttribute("data-region");
+        const isMatch = r === currentRegion || (currentRegion === "WORLD" && r === "US");
+        b.classList.toggle("active", isMatch);
+      });
+    }
+    applyRegionUI();
+
+    // Optional footer currency override
     document.querySelectorAll(".region-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         currentRegion = btn.getAttribute("data-region") || "CA";
-        document.querySelectorAll(".region-btn").forEach(function (b) {
-          b.classList.toggle("active", b === btn);
-        });
-        const ribbon = document.getElementById("ribbon-text");
-        if (ribbon) ribbon.innerHTML = REGIONS[currentRegion].banner;
+        try { localStorage.setItem("marrow_region_v1", currentRegion); } catch (e) {}
+        applyRegionUI();
         renderGrid();
         renderBag();
       });
@@ -341,7 +429,7 @@
         });
         if (activeIdx !== null && editions[activeIdx].remaining > 0) {
           document.getElementById("modal-claim").textContent =
-            "Add to Bag · " + editions[activeIdx].remaining + " / 20 Left (" + activeSize + ")";
+            "Add to Bag · " + editions[activeIdx].remaining + " / 25 Left (" + activeSize + ")";
         }
       });
     });
@@ -377,9 +465,80 @@
     if (checkoutBtn) {
       checkoutBtn.addEventListener("click", function () {
         const msg = document.getElementById("drawer-status");
+        if (!bag.length) return;
+        const mode = (CFG.checkoutMode || "waitlist").toLowerCase();
+
+        if (mode === "shopify" && CFG.shopifyDomain) {
+          const counts = {};
+          const missing = [];
+          bag.forEach(function (item) {
+            const ed = editions[item.idx];
+            if (!ed) return;
+            const plateMap = (CFG.shopifyVariants || {})[ed.num] || {};
+            const vid = plateMap[item.size];
+            if (vid) {
+              counts[vid] = (counts[vid] || 0) + 1;
+            } else {
+              missing.push("Plate " + ed.roman + " (" + item.size + ")");
+            }
+          });
+          if (missing.length === 0 && Object.keys(counts).length > 0) {
+            const pairs = Object.keys(counts).map(function (vid) {
+              return vid + ":" + counts[vid];
+            });
+            const domain = CFG.shopifyDomain.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+            window.location.href = "https://" + domain + "/cart/" + pairs.join(",");
+            return;
+          }
+        }
+
+        if (mode === "stripe" && CFG.stripeLinks) {
+          const links = [];
+          bag.forEach(function (item) {
+            const ed = editions[item.idx];
+            if (ed && CFG.stripeLinks[ed.num]) {
+              links.push({ ed: ed, size: item.size, url: CFG.stripeLinks[ed.num] });
+            }
+          });
+          if (links.length === 1 && bag.length === 1) {
+            window.open(links[0].url, "_blank", "noopener");
+            return;
+          }
+          if (links.length > 0 && msg) {
+            msg.style.display = "block";
+            msg.innerHTML =
+              "Complete each plate checkout:<br/>" +
+              links
+                .map(function (l) {
+                  return '<a href="' + l.url + '" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;display:inline-block;margin:4px 6px;">Plate ' + l.ed.roman + " (" + l.size + ") →</a>";
+                })
+                .join("");
+            return;
+          }
+        }
+
+        // Pre-launch / Waitlist reservation fallback
+        const email = CFG.contactEmail || "hello@marrowart.com";
+        const summary = bag
+          .map(function (item) {
+            const ed = editions[item.idx];
+            return ed ? "Plate " + ed.roman + " — " + ed.name + " (" + ed.garment + ", Size " + item.size + ")" : "";
+          })
+          .filter(Boolean)
+          .join("\n");
+        const mailto =
+          "mailto:" +
+          encodeURIComponent(email) +
+          "?subject=" +
+          encodeURIComponent("MARROW Drop 01 Reservation Request") +
+          "&body=" +
+          encodeURIComponent("Hi MARROW,\n\nPlease notify me as soon as checkout opens for:\n" + summary + "\n\nShipping region: " + currentRegion + "\n");
         if (msg) {
           msg.style.display = "block";
-          msg.textContent = "Checkout links activate once your Shopify Buy Button or Stripe Payment Links are connected.";
+          msg.innerHTML =
+            'Drop 01 online checkout opens shortly. <a href="' +
+            mailto +
+            '" style="color:var(--ink);text-decoration:underline;">Email to reserve your bag</a> or join the early-access list below.';
         }
       });
     }
@@ -408,18 +567,90 @@
       });
     });
 
-    // Waitlist form
+    // Waitlist form (supports Formspree / Basin / Apps Script endpoint + graceful fallback)
     const waitlistForm = document.getElementById("waitlist-form");
     if (waitlistForm) {
       waitlistForm.addEventListener("submit", function (ev) {
         ev.preventDefault();
+        const input = waitlistForm.querySelector('input[type="email"]');
+        const submitBtn = waitlistForm.querySelector('button[type="submit"]');
         const msg = document.getElementById("waitlist-msg");
+        const userEmail = input ? input.value.trim() : "";
+        if (!userEmail) return;
+
+        if (CFG.waitlistEndpoint) {
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Joining...";
+          }
+          fetch(CFG.waitlistEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ email: userEmail, region: currentRegion, source: "marrowart.com" })
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("Request failed");
+              if (msg) {
+                msg.style.display = "block";
+                msg.style.color = "#4fd1b8";
+                msg.textContent = "You're on the MARROW early-access list (" + userEmail + ").";
+              }
+              waitlistForm.reset();
+            })
+            .catch(function () {
+              if (msg) {
+                msg.style.display = "block";
+                msg.style.color = "#e05252";
+                msg.innerHTML =
+                  'Could not submit right now. Email <a href="mailto:' +
+                  (CFG.contactEmail || "hello@marrowart.com") +
+                  '?subject=MARROW%20Early%20Access" style="color:var(--ink);text-decoration:underline;">' +
+                  (CFG.contactEmail || "hello@marrowart.com") +
+                  "</a> directly.";
+              }
+            })
+            .finally(function () {
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Join List";
+              }
+            });
+          return;
+        }
+
+        try {
+          const list = JSON.parse(localStorage.getItem("marrow_waitlist_v1") || "[]");
+          if (list.indexOf(userEmail) === -1) list.push(userEmail);
+          localStorage.setItem("marrow_waitlist_v1", JSON.stringify(list));
+        } catch (e) {}
         if (msg) {
           msg.style.display = "block";
-          msg.textContent = "You're on the Archive 02 early-access list.";
+          msg.style.color = "#4fd1b8";
+          msg.innerHTML =
+            "You're on the MARROW early-access list. Prefer email confirmation? " +
+            '<a href="mailto:' +
+            (CFG.contactEmail || "hello@marrowart.com") +
+            "?subject=" +
+            encodeURIComponent("MARROW Early Access Signup") +
+            "&body=" +
+            encodeURIComponent("Please add " + userEmail + " (" + currentRegion + ") to the MARROW drop list.") +
+            '" style="color:var(--ink);text-decoration:underline;">Send quick confirmation →</a>';
         }
         waitlistForm.reset();
       });
+    }
+
+    // Optional Charity Partner badge from config.js
+    const partnerEl = document.getElementById("charity-partner-line");
+    if (partnerEl && CFG.charityPartner && CFG.charityPartner.name) {
+      partnerEl.style.display = "block";
+      const linkHtml = CFG.charityPartner.url
+        ? '<a href="' + CFG.charityPartner.url + '" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--ink);">' + CFG.charityPartner.name + "</a>"
+        : "<strong>" + CFG.charityPartner.name + "</strong>";
+      partnerEl.innerHTML =
+        "Drop 01 Charity Partner: " +
+        linkHtml +
+        (CFG.charityPartner.note ? " — " + CFG.charityPartner.note : "");
     }
 
     renderGrid();
