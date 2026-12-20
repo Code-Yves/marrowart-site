@@ -197,14 +197,11 @@
           '  <img src="' + ed.img + '" alt="' + ed.title + '" loading="lazy" />' +
           "</div>" +
           '<div class="plate-info">' +
-          '  <div class="plate-top">' +
+          '  <div class="plate-top" style="margin-bottom:0;">' +
           '    <span class="plate-name"><span class="plate-num">' + ed.num + "</span>" + ed.name + "</span>" +
           '    <span class="plate-price">' + fmtPrice(ed.cad) + "</span>" +
           "  </div>" +
-          '  <div class="plate-sub">' +
-          "    <span>" + ed.garment + "</span>" +
-          statusHtml +
-          "  </div>" +
+          (statusHtml ? '<div class="plate-sub" style="margin-top:4px;">' + statusHtml + "</div>" : "") +
           "</div>";
 
         card.addEventListener("click", function () { openModal(idx); });
