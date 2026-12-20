@@ -93,10 +93,14 @@
     const checkoutBtn = document.getElementById("drawer-checkout");
     if (!listEl) return;
 
+    const bundleRow = document.getElementById("drawer-bundle-row");
+    const bundleLabel = document.getElementById("drawer-bundle-label");
+    const bundleVal = document.getElementById("drawer-bundle-val");
+
     if (bag.length === 0) {
-      listEl.innerHTML = '<div style="color:var(--ash);font-size:12px;text-align:center;margin-top:40px;">Your archive bag is empty.<br/>Select any Drop 01 plate to claim a serialized piece.</div>';
+      listEl.innerHTML = '<div style="color:var(--ash);font-size:12px;text-align:center;margin-top:40px;">Your archive bag is empty.<br/>$48 each or 2 for $75 CAD · Free Canadian shipping.</div>';
+      if (bundleRow) bundleRow.style.display = "none";
       if (subEl) subEl.textContent = fmtPrice(0);
-      if (charityEl) charityEl.textContent = "$0 CAD";
       if (checkoutBtn) checkoutBtn.disabled = true;
       return;
     }
@@ -112,7 +116,7 @@
       row.innerHTML =
         '<img src="' + ed.img + '" alt="' + ed.title + '" />' +
         '<div>' +
-        '  <div class="bag-item-title">Plate ' + ed.roman + " · " + ed.name + "</div>" +
+        '  <div class="bag-item-title">' + ed.num + " · " + ed.name + "</div>" +
         '  <div class="bag-item-meta">' + ed.garment + " · Size " + item.size + " · " + fmtPrice(ed.cad) + "</div>" +
         "</div>" +
         '<button class="bag-remove" type="button" aria-label="Remove item">✕</button>';
@@ -125,8 +129,25 @@
       listEl.appendChild(row);
     });
 
-    if (subEl) subEl.textContent = fmtPrice(totalCad);
-    if (charityEl) charityEl.textContent = "$" + bag.length * 5 + " CAD";
+    const pairs = Math.floor(bag.length / 2);
+    const bundleSavings = pairs * 21;
+    const finalCad = totalCad - bundleSavings;
+
+    if (bundleRow && bundleLabel && bundleVal) {
+      if (pairs > 0) {
+        bundleRow.style.display = "flex";
+        bundleLabel.textContent = "2-for-$75 Bundle (" + pairs + (pairs === 1 ? " pair)" : " pairs)");
+        bundleVal.textContent = "-" + fmtPrice(bundleSavings);
+        bundleVal.style.color = "var(--teal)";
+      } else {
+        bundleRow.style.display = "flex";
+        bundleLabel.textContent = "Add 1 more shirt for $27";
+        bundleVal.textContent = "2 for $75";
+        bundleVal.style.color = "var(--ash)";
+      }
+    }
+
+    if (subEl) subEl.textContent = fmtPrice(finalCad);
     if (checkoutBtn) checkoutBtn.disabled = false;
   }
 
@@ -222,7 +243,7 @@
     document.getElementById("modal-kicker").textContent =
       "DROP 01: REFLECTION · COLORWAY " + ed.num + "/" + String(editions.length).padStart(2, "0");
     document.getElementById("modal-title").textContent = ed.name;
-    document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Canadian Shipping";
+    document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · 2 for $75 · Free Canadian Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
     document.getElementById("modal-garment").textContent =
       "Comfort Colors 1717 · 6.1 oz garment-dyed " + ed.garment + " cotton (soft broken-in fit)";
