@@ -39,16 +39,15 @@ window.MARROW_CONFIG = {
   // --- CHARITY PARTNER ($5 CAD / SHIRT, UNCAPPED) ---
   // Fill in once you select your Drop 01 charity partner to display it live in the #charity section.
   charityPartner: {
-    name: "",        // e.g. "Canadian Mental Health Association (CMHA)"
-    url: "",         // e.g. "https://cmha.ca"
-    note: ""         // e.g. "Supporting community mental health programs across Canada."
+    name: "The Leukemia & Lymphoma Society of Canada (LLSC)",
+    url: "https://bloodcancers.ca/",
+    note: "Funding blood & bone marrow cancer research and patient support across Canada (CRA #10762 3654 RR0001)."
   },
 
   // --- LIVE MINTED COUNTS PER PLATE ---
   // Update as orders come in so /verify/ always shows collectors how many of their plate have been made
   // and the $5/shirt charity counter stays live. When Drop 02 launches, set dropStatus: "retired" to lock final counts.
   mintedByPlate: {
-    "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0,
-    "07": 0, "08": 0, "09": 0, "10": 0, "11": 0
+    "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0, "07": 0
   }
 };

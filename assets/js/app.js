@@ -239,7 +239,7 @@
           "</div>" +
           '<div class="plate-info">' +
           '  <div class="plate-top">' +
-          '    <span class="plate-name">' + ed.name + "</span>" +
+          '    <span class="plate-name"><span class="plate-num">' + ed.num + "</span>" + ed.name + "</span>" +
           '    <span class="plate-price">' + fmtPrice(ed.cad) + "</span>" +
           "  </div>" +
           '  <div class="plate-sub">' +
@@ -282,7 +282,7 @@
     document.getElementById("modal-img").src = ed.img;
     document.getElementById("modal-img").alt = ed.title;
     document.getElementById("modal-kicker").textContent =
-      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/11)";
+      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/" + String(editions.length).padStart(2, "0") + ")";
     document.getElementById("modal-title").textContent = ed.name;
     document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Tracked Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
@@ -630,4 +630,31 @@
     renderBag();
     observeReveals();
   });
+
+  // Click-to-zoom lightbox for enlarged shirt inspection
+  (function initLightbox() {
+    const modalImg = document.getElementById("modal-img");
+    const lb = document.getElementById("img-lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbClose = document.getElementById("lightbox-close");
+    if (!modalImg || !lb || !lbImg) return;
+
+    function openLb() {
+      lbImg.src = modalImg.src;
+      lbImg.alt = modalImg.alt;
+      lb.classList.add("open");
+    }
+    function closeLb() {
+      lb.classList.remove("open");
+    }
+    modalImg.addEventListener("click", openLb);
+    if (lbClose) lbClose.addEventListener("click", function (e) { e.stopPropagation(); closeLb(); });
+    lb.addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && lb.classList.contains("open")) {
+        ev.stopPropagation();
+        closeLb();
+      }
+    });
+  })();
 })();
