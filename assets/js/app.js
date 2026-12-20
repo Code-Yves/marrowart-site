@@ -3,78 +3,16 @@
 
   const REGIONS = {
     CA: {
-      code: "CAD",
+      code: "CA",
+      currency: "CAD",
       symbol: "$",
-      rate: 1.0,
-      shipNote: "Printed in Canada · Free tracked shipping (3–5 business days)",
-      heroNote: "Designed & Printed in Canada · Free Shipping"
-    },
-    US: {
-      code: "USD",
-      symbol: "$",
-      rate: 0.72,
-      shipNote: "Printed locally in the US · Free tracked shipping (3–5 business days)",
-      heroNote: "Printed Locally in USA · Free Shipping"
-    },
-    EU: {
-      code: "EUR",
-      symbol: "€",
-      rate: 0.67,
-      shipNote: "Printed locally in Europe · Free tracked shipping (3–6 business days)",
-      heroNote: "Printed Locally in Europe · Free Shipping"
-    },
-    WORLD: {
-      code: "USD",
-      symbol: "$",
-      rate: 0.72,
-      shipNote: "Global local routing · Free tracked shipping worldwide",
-      heroNote: "Designed in Canada · Free Worldwide Shipping"
+      rate: 1,
+      shipNote: "Designed & printed in Canada · Free tracked shipping across Canada (no duties or customs)"
     }
   };
 
   function detectRegion() {
-    try {
-      const saved = localStorage.getItem("marrow_region_v1");
-      if (saved && REGIONS[saved]) return saved;
-    } catch (e) {}
-
-    try {
-      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
-      const caZones = [
-        "america/toronto", "america/montreal", "america/vancouver", "america/edmonton",
-        "america/winnipeg", "america/halifax", "america/st_johns", "america/regina",
-        "america/moncton", "america/glace_bay", "america/goose_bay", "america/whitehorse",
-        "america/yellowknife", "america/iqaluit", "america/thunder_bay", "america/nipigon",
-        "america/rainy_river", "america/atikokan", "america/swift_current", "america/dawson",
-        "america/dawson_creek", "america/fort_nelson", "america/creston", "america/cambridge_bay",
-        "america/rankin_inlet", "america/resolute", "america/inuvik", "canada/"
-      ];
-      if (caZones.some(function (z) { return tz === z || tz.indexOf(z) === 0; })) return "CA";
-
-      const usZones = [
-        "america/new_york", "america/chicago", "america/denver", "america/los_angeles",
-        "america/phoenix", "america/anchorage", "america/detroit", "america/indiana/",
-        "america/kentucky/", "america/north_dakota/", "america/boise", "america/juneau",
-        "america/sitka", "america/nome", "america/adak", "pacific/honolulu", "us/"
-      ];
-      if (usZones.some(function (z) { return tz === z || tz.indexOf(z) === 0; })) return "US";
-
-      if (tz.indexOf("europe/") === 0 || tz === "atlantic/reykjavik" || tz === "atlantic/azores" || tz === "atlantic/canary") {
-        return "EU";
-      }
-    } catch (e) {}
-
-    try {
-      const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).map(function (l) {
-        return String(l).toLowerCase();
-      });
-      if (langs.some(function (l) { return l.indexOf("-ca") !== -1; })) return "CA";
-      if (langs.some(function (l) { return l.indexOf("-us") !== -1; })) return "US";
-      const euCodes = ["-gb", "-uk", "-de", "-fr", "-nl", "-se", "-fi", "-no", "-dk", "-pl", "-es", "-it", "-pt", "-be", "-at", "-ch", "-ie", "-cz", "-hu", "-ro", "-gr"];
-      if (langs.some(function (l) { return euCodes.some(function (c) { return l.indexOf(c) !== -1; }); })) return "EU";
-    } catch (e) {}
-
-    return "WORLD";
+    return "CA";
   }
 
   const CFG = window.MARROW_CONFIG || {};
@@ -284,7 +222,7 @@
     document.getElementById("modal-kicker").textContent =
       "DROP 01: REFLECTION · COLORWAY " + ed.num + "/" + String(editions.length).padStart(2, "0");
     document.getElementById("modal-title").textContent = ed.name;
-    document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Tracked Shipping";
+    document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Canadian Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
     document.getElementById("modal-garment").textContent =
       "Comfort Colors 1717 · 6.1 oz garment-dyed " + ed.garment + " cotton (soft broken-in fit)";
