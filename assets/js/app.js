@@ -228,7 +228,7 @@
 
       const card = document.createElement("article");
       card.className = "plate-card reveal";
-      card.style.transitionDelay = (visibleOrder % 4) * 55 + "ms";
+      card.style.transitionDelay = (visibleOrder % 3) * 55 + "ms";
       visibleOrder += 1;
       card.setAttribute("tabindex", "0");
       card.setAttribute("role", "button");
@@ -236,14 +236,12 @@
 
       const availHtml =
         ed.remaining > 0
-          ? "<span>" + ed.remaining + " / 20</span>"
+          ? "<span>" + ed.remaining + " / 25</span>"
           : '<span class="sold-out">Retired</span>';
 
       card.innerHTML =
         '<div class="plate-media">' +
         '  <img src="' + ed.img + '" alt="' + ed.title + '" loading="lazy" />' +
-        '  <span class="plate-index-tag">' + ed.roman + "</span>" +
-        '  <span class="plate-inspect-cue">Inspect</span>' +
         "</div>" +
         '<div class="plate-info">' +
         '  <div class="plate-top">' +
@@ -293,7 +291,7 @@
     document.getElementById("modal-img").src = ed.img;
     document.getElementById("modal-img").alt = ed.title;
     document.getElementById("modal-kicker").textContent =
-      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/18)";
+      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/12)";
     document.getElementById("modal-title").textContent = ed.name;
     document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Tracked Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
@@ -354,6 +352,17 @@
       if (ribbon && REGIONS[currentRegion]) {
         ribbon.innerHTML = REGIONS[currentRegion].banner;
       }
+      const heroRegionNote = document.getElementById("hero-region-note");
+      if (heroRegionNote && REGIONS[currentRegion]) {
+        heroRegionNote.textContent =
+          currentRegion === "CA"
+            ? "Designed & Printed in Canada · Free Shipping"
+            : currentRegion === "US"
+            ? "Printed Locally in USA · Free Shipping"
+            : currentRegion === "EU"
+            ? "Printed Locally in Europe · Free Shipping"
+            : "Designed in Canada · Free Worldwide Shipping";
+      }
       document.querySelectorAll(".region-btn").forEach(function (b) {
         const r = b.getAttribute("data-region");
         const isMatch = r === currentRegion || (currentRegion === "WORLD" && r === "US");
@@ -361,6 +370,33 @@
       });
     }
     applyRegionUI();
+
+    // Hamburger navigation drawer
+    const navDrawer = document.getElementById("nav-drawer");
+    const menuOpenBtn = document.getElementById("menu-open");
+    const menuCloseBtn = document.getElementById("menu-close");
+    function openMenu() {
+      if (!navDrawer) return;
+      navDrawer.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", "true");
+    }
+    function closeMenu() {
+      if (!navDrawer) return;
+      navDrawer.classList.remove("open");
+      document.body.style.overflow = "";
+      if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", "false");
+    }
+    if (menuOpenBtn) menuOpenBtn.addEventListener("click", openMenu);
+    if (menuCloseBtn) menuCloseBtn.addEventListener("click", closeMenu);
+    if (navDrawer) {
+      navDrawer.addEventListener("click", function (ev) {
+        if (ev.target === navDrawer) closeMenu();
+      });
+    }
+    document.querySelectorAll(".drawer-nav-link").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
 
     // Optional footer currency override
     document.querySelectorAll(".region-btn").forEach(function (btn) {
@@ -403,6 +439,7 @@
       if (ev.key === "Escape") {
         closeModal();
         closeDrawer();
+        closeMenu();
       } else if (modalOpen && ev.key === "ArrowLeft") {
         openModal(activeIdx - 1);
       } else if (modalOpen && ev.key === "ArrowRight") {

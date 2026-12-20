@@ -33,7 +33,7 @@ window.MARROW_CONFIG = {
   // Leave blank to use local confirmation + one-click email fallback.
   waitlistEndpoint: "",
 
-  // --- CHARITY PARTNER ($5 CAD / SHIRT = $2,250 CAD PER DROP) ---
+  // --- CHARITY PARTNER ($5 CAD / SHIRT = $1,500 CAD PER DROP) ---
   // Fill in once you select your Drop 01 charity partner to display it live in the #charity section.
   charityPartner: {
     name: "",        // e.g. "Canadian Mental Health Association (CMHA)"
@@ -42,11 +42,9 @@ window.MARROW_CONFIG = {
   },
 
   // --- LIVE CLAIMED COUNTS PER PLATE (0–25) ---
-  // Update as orders come in so the 450/450 counter and $2,250 CAD charity bar stay accurate.
+  // Update as orders come in so the 300/300 counter and $1,500 CAD charity bar stay accurate.
   claimedByPlate: {
-    "01": 0, "02": 0, "03": 0, "04": 0, "05": 0,
-    "06": 0, "07": 0, "08": 0, "09": 0, "10": 0,
-    "11": 0, "12": 0, "13": 0, "14": 0, "15": 0,
-    "16": 0, "17": 0, "18": 0
+    "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0,
+    "07": 0, "08": 0, "09": 0, "10": 0, "11": 0, "12": 0
   }
 };

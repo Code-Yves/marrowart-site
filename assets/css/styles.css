@@ -262,33 +262,68 @@ img {
   opacity: 0.85;
 }
 
-.mobile-subnav {
-  display: none;
-  border-top: 1px solid var(--hairline);
-  background: rgba(6, 6, 7, 0.96);
-  padding: 9px 16px;
+.menu-btn {
+  width: 38px;
+  height: 34px;
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 20px;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ash);
+  gap: 5px;
+  padding: 0 9px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
 }
 
-/* Editorial Split Hero */
+.menu-btn span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transition: transform 0.25s var(--ease-out), opacity 0.2s ease;
+}
+
+.menu-btn:hover {
+  border-color: var(--ink);
+  background: rgba(236, 232, 223, 0.06);
+}
+
+.nav-drawer-panel {
+  max-width: 360px;
+}
+
+.drawer-nav {
+  flex: 1;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drawer-nav-link {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--ink);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+  transition: color 0.2s ease, padding-left 0.3s var(--ease-out);
+}
+
+.drawer-nav-link:hover {
+  color: var(--crimson-bright);
+  padding-left: 8px;
+}
+
+/* Centered Art-First Hero */
 .hero {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 56px 32px 72px;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 56px;
-  align-items: center;
+  padding: 44px 32px 68px;
+  text-align: center;
   border-bottom: 1px solid var(--hairline);
-}
-
-.hero-copy {
-  text-align: left;
 }
 
 .hero-status {
@@ -298,8 +333,8 @@ img {
   font-size: 10px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ash);
-  margin-bottom: 26px;
+  color: var(--muted);
+  margin-bottom: 16px;
   animation: fadeUp 0.7s var(--ease-out) both;
 }
 
@@ -312,126 +347,64 @@ img {
   animation: pulseDot 2.8s ease-in-out infinite;
 }
 
-.hero-logo {
-  max-width: 280px;
-  width: 68%;
-  margin: 0 0 22px;
-  animation: fadeUp 0.8s var(--ease-out) 0.08s both;
+.hero-centerpiece {
+  max-width: 440px;
+  width: 82%;
+  margin: 0 auto 14px;
+  animation: fadeUp 0.9s var(--ease-out) 0.08s both;
 }
 
-.hero-art {
-  width: 210px;
-  max-width: 62%;
+.hero-art-center {
+  width: 100%;
   height: auto;
-  margin: -10px 0 12px -12px;
+  margin: 0 auto;
   mix-blend-mode: lighten;
-  animation: fadeUp 0.85s var(--ease-out) 0.08s both;
+  animation: heroBreath 18s ease-in-out infinite;
 }
 
 .hero h1 {
   font-family: var(--serif);
-  font-size: clamp(44px, 5.4vw, 72px);
+  font-size: clamp(40px, 5vw, 66px);
   font-weight: 400;
-  letter-spacing: 0.015em;
-  margin: 0 0 12px;
-  line-height: 1.02;
-  animation: fadeUp 0.85s var(--ease-out) 0.14s both;
+  letter-spacing: 0.02em;
+  margin: 0 0 8px;
+  line-height: 1.04;
+  animation: fadeUp 0.85s var(--ease-out) 0.16s both;
 }
 
 .hero-slogan {
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(20px, 2.2vw, 26px);
-  color: var(--ink);
+  font-size: clamp(19px, 2.1vw, 24px);
+  color: var(--ash);
   letter-spacing: 0.03em;
-  margin: 0 0 20px;
-  opacity: 0.88;
-  animation: fadeUp 0.85s var(--ease-out) 0.2s both;
+  margin: 0 0 34px;
+  animation: fadeUp 0.85s var(--ease-out) 0.22s both;
 }
 
-.hero-sub {
-  max-width: 520px;
-  margin: 0 0 32px;
-  font-size: 12px;
-  color: var(--ash);
-  line-height: 1.85;
-  animation: fadeUp 0.85s var(--ease-out) 0.26s both;
-}
-
-.hero-actions {
+.hero-ledger {
   display: flex;
-  align-items: center;
-  gap: 18px;
   flex-wrap: wrap;
-  margin-bottom: 44px;
-  animation: fadeUp 0.85s var(--ease-out) 0.32s both;
-}
-
-.hero-link {
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ash);
-  border-bottom: 1px solid var(--hairline-strong);
-  padding-bottom: 4px;
-  transition: color 0.25s ease, border-color 0.25s ease;
-}
-
-.hero-link:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-.hero-meta {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
   padding-top: 22px;
   border-top: 1px solid var(--hairline);
-  animation: fadeUp 0.9s var(--ease-out) 0.38s both;
-}
-
-.meta-cell span {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-
-.meta-cell strong {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.hero-visual {
-  margin: 0;
-  animation: fadeUp 1s var(--ease-out) 0.16s both;
-}
-
-.hero-frame {
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background: var(--surface);
-  position: relative;
-}
-
-.hero-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: heroBreath 18s ease-in-out infinite;
-}
-
-.hero-visual figcaption {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 10px;
+  max-width: 920px;
+  margin: 0 auto;
   font-size: 10px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: var(--ash);
+  animation: fadeUp 0.9s var(--ease-out) 0.28s both;
+}
+
+.hero-ledger strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ledger-sep {
   color: var(--muted);
 }
 
@@ -506,9 +479,9 @@ img {
 /* Borderless Gallery Plate Grid */
 .plate-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 26px;
-  row-gap: 44px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 52px;
 }
 
 .plate-card {
@@ -635,8 +608,8 @@ img {
 /* Campaign Lookbook (Borderless Editorial) */
 .lookbook-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
 }
 
 .lookbook-card {
@@ -1288,4 +1261,30 @@ img {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Compact Waitlist inside Hamburger Drawer */
+.drawer-waitlist {
+  padding: 20px 24px 22px;
+  border-top: 1px solid var(--hairline);
+}
+.drawer-waitlist-label {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.drawer-waitlist .verify-form {
+  margin: 0;
+  gap: 8px;
+}
+.drawer-waitlist .verify-input {
+  min-width: 0;
+  padding: 9px 2px;
+  font-size: 11px;
+}
+.drawer-waitlist .btn-primary {
+  padding: 9px 14px;
+  font-size: 9px;
 }
