@@ -189,7 +189,7 @@
         } else if (ed.minted > 0) {
           statusHtml = "<span>" + ed.minted + " Minted</span>";
         } else {
-          statusHtml = "<span>Active Edition</span>";
+          statusHtml = "";
         }
 
         card.innerHTML =
