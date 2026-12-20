@@ -1680,3 +1680,41 @@ img {
   object-position: center top;
   display: block;
 }
+
+/* Breathing crimson glow on top-left MARROW M nav emblem */
+@keyframes mLogoGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(201, 44, 44, 0.25)) brightness(0.95);
+    opacity: 0.88;
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(220, 46, 46, 0.85)) drop-shadow(0 0 20px rgba(168, 32, 32, 0.45)) brightness(1.12);
+    opacity: 1;
+  }
+}
+
+.brand-mark img {
+  animation: mLogoGlow 3.6s ease-in-out infinite;
+  will-change: filter, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark img {
+    animation: none;
+  }
+}
+
+/* Prevent price ($48 CAD) clipping on narrow / 2-column screens */
+.plate-top {
+  gap: 8px;
+}
+
+.plate-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plate-price {
+  flex-shrink: 0;
+}
