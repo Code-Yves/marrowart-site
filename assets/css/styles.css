@@ -1663,3 +1663,20 @@ img {
     padding-top: 32px;
   }
 }
+
+/* Founder portrait in Behind MARROW / How This Started */
+.story-portrait {
+  margin: 22px 0 0;
+  max-width: 148px;
+  border: none;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.story-portrait img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
