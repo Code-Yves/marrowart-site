@@ -1,7 +1,7 @@
 /**
  * MARROW — Live Storefront Configuration (marrowart.com)
  * Edit this single file to activate live checkout, waitlist capture,
- * charity partner attribution, and live Drop 01 minted counts.
+ * and live Drop 01 minted counts.
  */
 window.MARROW_CONFIG = {
   // Drop status: "open" (active rotating archive) or "retired" (permanently closed when Drop 02 launches)
@@ -36,17 +36,9 @@ window.MARROW_CONFIG = {
   // Leave blank to use local confirmation + one-click email fallback.
   waitlistEndpoint: "",
 
-  // --- CHARITY PARTNER ($5 CAD / SHIRT, UNCAPPED) ---
-  // Fill in once you select your Drop 01 charity partner to display it live in the #charity section.
-  charityPartner: {
-    name: "The Leukemia & Lymphoma Society of Canada (LLSC)",
-    url: "https://bloodcancers.ca/",
-    note: "Funding blood & bone marrow cancer research and patient support across Canada (CRA #10762 3654 RR0001)."
-  },
-
   // --- LIVE MINTED COUNTS PER PLATE ---
   // Update as orders come in so /verify/ always shows collectors how many of their plate have been made
-  // and the $5/shirt charity counter stays live. When Drop 02 launches, set dropStatus: "retired" to lock final counts.
+  // When Drop 02 launches, set dropStatus: "retired" to lock final counts.
   mintedByPlate: {
     "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0, "07": 0
   }
