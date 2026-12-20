@@ -1,9 +1,12 @@
 /**
  * MARROW — Live Storefront Configuration (marrowart.com)
  * Edit this single file to activate live checkout, waitlist capture,
- * charity partner attribution, and live Drop 01 claimed counts.
+ * charity partner attribution, and live Drop 01 minted counts.
  */
 window.MARROW_CONFIG = {
+  // Drop status: "open" (active rotating archive) or "retired" (permanently closed when Drop 02 launches)
+  dropStatus: "open",
+
   // Checkout mode: "waitlist" (pre-launch), "shopify" (Cart Permalink), or "stripe" (Payment Links)
   checkoutMode: "waitlist",
 
@@ -33,7 +36,7 @@ window.MARROW_CONFIG = {
   // Leave blank to use local confirmation + one-click email fallback.
   waitlistEndpoint: "",
 
-  // --- CHARITY PARTNER ($5 CAD / SHIRT = $1,500 CAD PER DROP) ---
+  // --- CHARITY PARTNER ($5 CAD / SHIRT, UNCAPPED) ---
   // Fill in once you select your Drop 01 charity partner to display it live in the #charity section.
   charityPartner: {
     name: "",        // e.g. "Canadian Mental Health Association (CMHA)"
@@ -41,10 +44,11 @@ window.MARROW_CONFIG = {
     note: ""         // e.g. "Supporting community mental health programs across Canada."
   },
 
-  // --- LIVE CLAIMED COUNTS PER PLATE (0–25) ---
-  // Update as orders come in so the 300/300 counter and $1,500 CAD charity bar stay accurate.
-  claimedByPlate: {
+  // --- LIVE MINTED COUNTS PER PLATE ---
+  // Update as orders come in so /verify/ always shows collectors how many of their plate have been made
+  // and the $5/shirt charity counter stays live. When Drop 02 launches, set dropStatus: "retired" to lock final counts.
+  mintedByPlate: {
     "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0,
-    "07": 0, "08": 0, "09": 0, "10": 0, "11": 0, "12": 0
+    "07": 0, "08": 0, "09": 0, "10": 0, "11": 0
   }
 };

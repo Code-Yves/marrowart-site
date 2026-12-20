@@ -6,29 +6,29 @@
       code: "CAD",
       symbol: "$",
       rate: 1.0,
-      banner: "<strong>DESIGNED &amp; PRINTED IN CANADA</strong> · Free Tracked Canadian Shipping · $5 Per Shirt Donated to Charity",
-      shipNote: "Printed in Canada · Free tracked shipping (3–5 business days)"
+      shipNote: "Printed in Canada · Free tracked shipping (3–5 business days)",
+      heroNote: "Designed & Printed in Canada · Free Shipping"
     },
     US: {
       code: "USD",
       symbol: "$",
       rate: 0.72,
-      banner: "<strong>DESIGNED IN CANADA · PRINTED LOCALLY IN THE USA</strong> · Free Tracked US Shipping · No Duties · $5 to Charity",
-      shipNote: "Printed locally in the US · Free tracked shipping (3–5 business days)"
+      shipNote: "Printed locally in the US · Free tracked shipping (3–5 business days)",
+      heroNote: "Printed Locally in USA · Free Shipping"
     },
     EU: {
       code: "EUR",
       symbol: "€",
       rate: 0.67,
-      banner: "<strong>DESIGNED IN CANADA · PRINTED LOCALLY IN EUROPE</strong> · Free Tracked EU/UK Shipping · $5 to Charity",
-      shipNote: "Printed locally in Europe · Free tracked shipping (3–6 business days)"
+      shipNote: "Printed locally in Europe · Free tracked shipping (3–6 business days)",
+      heroNote: "Printed Locally in Europe · Free Shipping"
     },
     WORLD: {
       code: "USD",
       symbol: "$",
       rate: 0.72,
-      banner: "<strong>DESIGNED IN CANADA · SHIPPED WORLDWIDE</strong> · Free Tracked Global Shipping · $5 Per Shirt to Charity",
-      shipNote: "Global local routing · Free tracked shipping worldwide"
+      shipNote: "Global local routing · Free tracked shipping worldwide",
+      heroNote: "Designed in Canada · Free Worldwide Shipping"
     }
   };
 
@@ -77,36 +77,29 @@
     return "WORLD";
   }
 
+  const CFG = window.MARROW_CONFIG || {};
+  const IS_RETIRED = String(CFG.dropStatus || "open").toLowerCase() === "retired";
+  const MINTED_MAP = CFG.mintedByPlate || {};
+
   let currentRegion = detectRegion();
-  let currentFilter = "ALL";
   let activeIdx = null;
   let activeSize = "L";
   let showingPlate = false;
   let bag = [];
 
-  const CFG = window.MARROW_CONFIG || {};
-  const CLAIMED_MAP = CFG.claimedByPlate || {};
-
   const editions = (window.MARROW_EDITIONS || []).map(function (e) {
     const copy = Object.assign({}, e);
-    const liveClaimed = Number(CLAIMED_MAP[copy.num] || 0);
-    copy.baseRemaining = Math.max(0, 25 - liveClaimed);
-    copy.remaining = copy.baseRemaining;
+    copy.minted = Math.max(0, Number(MINTED_MAP[copy.num] || 0));
     return copy;
   });
   const codes = window.MARROW_CODES || {};
 
   function loadSavedBag() {
     try {
-      const saved = JSON.parse(localStorage.getItem("marrow_bag_v1") || "[]");
+      const saved = JSON.parse(localStorage.getItem("marrow_bag_v2") || "[]");
       if (Array.isArray(saved)) {
-        bag = [];
-        saved.forEach(function (item) {
-          const ed = editions[item.idx];
-          if (ed && ed.remaining > 0) {
-            ed.remaining -= 1;
-            bag.push(item);
-          }
+        bag = saved.filter(function (item) {
+          return editions[item.idx] && !IS_RETIRED;
         });
       }
     } catch (e) {
@@ -116,7 +109,7 @@
 
   function saveBag() {
     try {
-      localStorage.setItem("marrow_bag_v1", JSON.stringify(bag));
+      localStorage.setItem("marrow_bag_v2", JSON.stringify(bag));
     } catch (e) {}
   }
 
@@ -163,7 +156,7 @@
     if (!listEl) return;
 
     if (bag.length === 0) {
-      listEl.innerHTML = '<div style="color:var(--ash);font-size:12px;text-align:center;margin-top:40px;">Your archive bag is empty.<br/>Select any Drop 01 plate to reserve a numbered edition.</div>';
+      listEl.innerHTML = '<div style="color:var(--ash);font-size:12px;text-align:center;margin-top:40px;">Your archive bag is empty.<br/>Select any Drop 01 plate to claim a serialized piece.</div>';
       if (subEl) subEl.textContent = fmtPrice(0);
       if (charityEl) charityEl.textContent = "$0 CAD";
       if (checkoutBtn) checkoutBtn.disabled = true;
@@ -187,7 +180,6 @@
         '<button class="bag-remove" type="button" aria-label="Remove item">✕</button>';
       row.querySelector(".bag-remove").addEventListener("click", function () {
         bag.splice(bIdx, 1);
-        if (ed.remaining < 25) ed.remaining += 1;
         saveBag();
         renderGrid();
         renderBag();
@@ -217,68 +209,67 @@
 
   function renderGrid() {
     const grid = document.getElementById("plate-grid");
-    if (!grid) return;
-    grid.innerHTML = "";
-
-    let totalLeft = 0;
-    let visibleOrder = 0;
-    editions.forEach(function (ed, idx) {
-      totalLeft += ed.remaining;
-      if (currentFilter !== "ALL" && ed.garment !== currentFilter) return;
-
-      const card = document.createElement("article");
-      card.className = "plate-card reveal";
-      card.style.transitionDelay = (visibleOrder % 3) * 55 + "ms";
-      visibleOrder += 1;
-      card.setAttribute("tabindex", "0");
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-label", ed.title);
-
-      const availHtml =
-        ed.remaining > 0
-          ? "<span>" + ed.remaining + " / 25</span>"
-          : '<span class="sold-out">Retired</span>';
-
-      card.innerHTML =
-        '<div class="plate-media">' +
-        '  <img src="' + ed.img + '" alt="' + ed.title + '" loading="lazy" />' +
-        "</div>" +
-        '<div class="plate-info">' +
-        '  <div class="plate-top">' +
-        '    <span class="plate-name">' + ed.name + "</span>" +
-        '    <span class="plate-price">' + fmtPrice(ed.cad) + "</span>" +
-        "  </div>" +
-        '  <div class="plate-sub">' +
-        "    <span>" + ed.garment + "</span>" +
-        availHtml +
-        "  </div>" +
-        "</div>";
-
-      card.addEventListener("click", function () {
-        openModal(idx);
-      });
-      card.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
-          openModal(idx);
-        }
-      });
-      grid.appendChild(card);
+    let totalMinted = 0;
+    editions.forEach(function (ed) {
+      totalMinted += ed.minted;
     });
 
-    observeReveals();
+    if (grid) {
+      grid.innerHTML = "";
+      editions.forEach(function (ed, idx) {
+        const card = document.createElement("article");
+        card.className = "plate-card reveal";
+        card.style.transitionDelay = (idx % 3) * 55 + "ms";
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", ed.title);
 
-    const totalCap = editions.length * 25;
-    const claimed = totalCap - totalLeft;
-    const heroAvail = document.getElementById("hero-avail");
+        let statusHtml;
+        if (IS_RETIRED) {
+          statusHtml = '<span class="sold-out">Retired · ' + ed.minted + " Made</span>";
+        } else if (ed.minted > 0) {
+          statusHtml = "<span>" + ed.minted + " Minted</span>";
+        } else {
+          statusHtml = "<span>Active Edition</span>";
+        }
+
+        card.innerHTML =
+          '<div class="plate-media">' +
+          '  <img src="' + ed.img + '" alt="' + ed.title + '" loading="lazy" />' +
+          "</div>" +
+          '<div class="plate-info">' +
+          '  <div class="plate-top">' +
+          '    <span class="plate-name">' + ed.name + "</span>" +
+          '    <span class="plate-price">' + fmtPrice(ed.cad) + "</span>" +
+          "  </div>" +
+          '  <div class="plate-sub">' +
+          "    <span>" + ed.garment + "</span>" +
+          statusHtml +
+          "  </div>" +
+          "</div>";
+
+        card.addEventListener("click", function () { openModal(idx); });
+        card.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openModal(idx);
+          }
+        });
+        grid.appendChild(card);
+      });
+      observeReveals();
+    }
+
+    const displayMinted = totalMinted + bag.length;
+    const heroStatus = document.getElementById("hero-drop-status");
     const charityRaised = document.getElementById("charity-raised");
     const shirtsClaimed = document.getElementById("shirts-claimed");
-    const meterFill = document.getElementById("meter-fill");
 
-    if (heroAvail) heroAvail.textContent = totalLeft + " / " + totalCap;
-    if (charityRaised) charityRaised.textContent = "$" + claimed * 5;
-    if (shirtsClaimed) shirtsClaimed.textContent = claimed + " / " + totalCap + " Claimed";
-    if (meterFill) meterFill.style.width = (claimed / Math.max(totalCap, 1)) * 100 + "%";
+    if (heroStatus) heroStatus.textContent = IS_RETIRED ? "Drop 01: Retired" : "Drop 01: Open";
+    if (charityRaised) charityRaised.textContent = "$" + displayMinted * 5;
+    if (shirtsClaimed) {
+      shirtsClaimed.textContent = displayMinted + (displayMinted === 1 ? " Shirt Minted" : " Shirts Minted");
+    }
   }
 
   function openModal(idx) {
@@ -291,22 +282,33 @@
     document.getElementById("modal-img").src = ed.img;
     document.getElementById("modal-img").alt = ed.title;
     document.getElementById("modal-kicker").textContent =
-      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/12)";
+      "DROP 01: REFLECTION · PLATE " + ed.roman + " (" + ed.num + "/11)";
     document.getElementById("modal-title").textContent = ed.name;
     document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Tracked Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
     document.getElementById("modal-garment").textContent =
-      "Heavyweight 6.1 oz+ " + ed.garment + " 100% ring-spun cotton (boxy fit)";
+      "Comfort Colors 1717 · 6.1 oz garment-dyed " + ed.garment + " cotton (soft broken-in fit)";
     document.getElementById("modal-ship").textContent = REGIONS[currentRegion].shipNote;
     document.getElementById("modal-toggle").textContent = "Inspect Raw Plate";
 
+    const serialSpec = document.getElementById("modal-serial-spec");
+    if (serialSpec) {
+      if (IS_RETIRED) {
+        serialSpec.textContent = "Permanently retired · " + ed.minted + " serialized pieces ever made";
+      } else if (ed.minted > 0) {
+        serialSpec.textContent = "Unique inside-neck serial stamp · " + ed.minted + " minted so far (retires when Drop 02 launches)";
+      } else {
+        serialSpec.textContent = "Unique sequential inside-neck serial stamp (verifiable anytime at marrowart.com/verify)";
+      }
+    }
+
     const claimBtn = document.getElementById("modal-claim");
-    if (ed.remaining > 0) {
+    if (!IS_RETIRED) {
       claimBtn.disabled = false;
-      claimBtn.textContent = "Add to Bag · " + ed.remaining + " / 25 Left (" + activeSize + ")";
+      claimBtn.textContent = "Add to Bag · Size " + activeSize;
     } else {
       claimBtn.disabled = true;
-      claimBtn.textContent = "Plate Permanently Retired";
+      claimBtn.textContent = "Archive Permanently Retired";
     }
 
     backdrop.classList.add("open");
@@ -328,19 +330,25 @@
 
     const rec = codes[code];
     if (rec) {
-      box.style.borderColor = "#2d9c8a";
+      const liveMinted = Math.max(Number(MINTED_MAP[rec.plateNum] || 0), rec.serial || 1);
+      const countLine = IS_RETIRED
+        ? "<div><strong>FINAL EDITION SIZE:</strong> " + liveMinted + " EVER MADE · PERMANENTLY RETIRED</div>"
+        : "<div><strong>MINTED SO FAR:</strong> " + liveMinted + " SHIRTS (DROP 01 OPEN · RETIRES WHEN DROP 02 LAUNCHES)</div>";
+
+      box.style.borderLeftColor = "#2d9c8a";
       box.innerHTML =
         '<div style="color:#4fd1b8;letter-spacing:0.16em;margin-bottom:6px;">✓ AUTHENTIC MARROW ARCHIVE PIECE</div>' +
         "<div><strong>CODE:</strong> " + code + "</div>" +
         "<div><strong>DROP:</strong> " + rec.drop + "</div>" +
-        "<div><strong>EDITION:</strong> " + rec.plate + " — " + rec.name + "</div>" +
+        "<div><strong>PLATE:</strong> " + rec.plate + " — " + rec.name + "</div>" +
         "<div><strong>GARMENT:</strong> Heavyweight " + rec.garment + " Tee</div>" +
-        "<div><strong>NUMBER:</strong> " + rec.edition + " · NEVER REPRINTED</div>";
+        "<div><strong>YOUR SERIAL:</strong> " + rec.serialLabel + "</div>" +
+        countLine;
     } else {
-      box.style.borderColor = "#b52626";
+      box.style.borderLeftColor = "#b52626";
       box.innerHTML =
         '<div style="color:#e05252;letter-spacing:0.12em;">✕ CODE NOT FOUND IN DROP 01 ARCHIVE</div>' +
-        '<div style="color:var(--ash);margin-top:4px;">Check the inside-neck stamp format (e.g. MRW-0103-07-CC32).</div>';
+        '<div style="color:var(--ash);margin-top:4px;">Check the inside-neck stamp format (e.g. MRW-0101-007-KMPG).</div>';
     }
   }
 
@@ -348,20 +356,9 @@
     loadSavedBag();
 
     function applyRegionUI() {
-      const ribbon = document.getElementById("ribbon-text");
-      if (ribbon && REGIONS[currentRegion]) {
-        ribbon.innerHTML = REGIONS[currentRegion].banner;
-      }
       const heroRegionNote = document.getElementById("hero-region-note");
       if (heroRegionNote && REGIONS[currentRegion]) {
-        heroRegionNote.textContent =
-          currentRegion === "CA"
-            ? "Designed & Printed in Canada · Free Shipping"
-            : currentRegion === "US"
-            ? "Printed Locally in USA · Free Shipping"
-            : currentRegion === "EU"
-            ? "Printed Locally in Europe · Free Shipping"
-            : "Designed in Canada · Free Worldwide Shipping";
+        heroRegionNote.textContent = REGIONS[currentRegion].heroNote;
       }
       document.querySelectorAll(".region-btn").forEach(function (b) {
         const r = b.getAttribute("data-region");
@@ -409,17 +406,6 @@
       });
     });
 
-    // Garment filter bar
-    document.querySelectorAll(".filter-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        currentFilter = btn.getAttribute("data-filter") || "ALL";
-        document.querySelectorAll(".filter-btn").forEach(function (b) {
-          b.classList.toggle("active", b === btn);
-        });
-        renderGrid();
-      });
-    });
-
     // Modal controls + prev/next plate navigation
     const closeBtn = document.getElementById("modal-close");
     const backdrop = document.getElementById("plate-modal");
@@ -464,9 +450,8 @@
         document.querySelectorAll(".size-btn").forEach(function (b) {
           b.classList.toggle("active", b === btn);
         });
-        if (activeIdx !== null && editions[activeIdx].remaining > 0) {
-          document.getElementById("modal-claim").textContent =
-            "Add to Bag · " + editions[activeIdx].remaining + " / 25 Left (" + activeSize + ")";
+        if (activeIdx !== null && !IS_RETIRED) {
+          document.getElementById("modal-claim").textContent = "Add to Bag · Size " + activeSize;
         }
       });
     });
@@ -474,10 +459,7 @@
     const claimBtn = document.getElementById("modal-claim");
     if (claimBtn) {
       claimBtn.addEventListener("click", function () {
-        if (activeIdx === null) return;
-        const ed = editions[activeIdx];
-        if (ed.remaining <= 0) return;
-        ed.remaining -= 1;
+        if (activeIdx === null || IS_RETIRED) return;
         bag.push({ idx: activeIdx, size: activeSize });
         saveBag();
         renderGrid();
@@ -513,16 +495,11 @@
             if (!ed) return;
             const plateMap = (CFG.shopifyVariants || {})[ed.num] || {};
             const vid = plateMap[item.size];
-            if (vid) {
-              counts[vid] = (counts[vid] || 0) + 1;
-            } else {
-              missing.push("Plate " + ed.roman + " (" + item.size + ")");
-            }
+            if (vid) counts[vid] = (counts[vid] || 0) + 1;
+            else missing.push("Plate " + ed.roman + " (" + item.size + ")");
           });
           if (missing.length === 0 && Object.keys(counts).length > 0) {
-            const pairs = Object.keys(counts).map(function (vid) {
-              return vid + ":" + counts[vid];
-            });
+            const pairs = Object.keys(counts).map(function (vid) { return vid + ":" + counts[vid]; });
             const domain = CFG.shopifyDomain.replace(/^https?:\/\//, "").replace(/\/+$/, "");
             window.location.href = "https://" + domain + "/cart/" + pairs.join(",");
             return;
@@ -533,9 +510,7 @@
           const links = [];
           bag.forEach(function (item) {
             const ed = editions[item.idx];
-            if (ed && CFG.stripeLinks[ed.num]) {
-              links.push({ ed: ed, size: item.size, url: CFG.stripeLinks[ed.num] });
-            }
+            if (ed && CFG.stripeLinks[ed.num]) links.push({ ed: ed, size: item.size, url: CFG.stripeLinks[ed.num] });
           });
           if (links.length === 1 && bag.length === 1) {
             window.open(links[0].url, "_blank", "noopener");
@@ -545,42 +520,30 @@
             msg.style.display = "block";
             msg.innerHTML =
               "Complete each plate checkout:<br/>" +
-              links
-                .map(function (l) {
-                  return '<a href="' + l.url + '" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;display:inline-block;margin:4px 6px;">Plate ' + l.ed.roman + " (" + l.size + ") →</a>";
-                })
-                .join("");
+              links.map(function (l) {
+                return '<a href="' + l.url + '" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;display:inline-block;margin:4px 6px;">Plate ' + l.ed.roman + " (" + l.size + ") →</a>";
+              }).join("");
             return;
           }
         }
 
-        // Pre-launch / Waitlist reservation fallback
         const email = CFG.contactEmail || "hello@marrowart.com";
-        const summary = bag
-          .map(function (item) {
-            const ed = editions[item.idx];
-            return ed ? "Plate " + ed.roman + " — " + ed.name + " (" + ed.garment + ", Size " + item.size + ")" : "";
-          })
-          .filter(Boolean)
-          .join("\n");
+        const summary = bag.map(function (item) {
+          const ed = editions[item.idx];
+          return ed ? "Plate " + ed.roman + " — " + ed.name + " (" + ed.garment + ", Size " + item.size + ")" : "";
+        }).filter(Boolean).join("\n");
         const mailto =
-          "mailto:" +
-          encodeURIComponent(email) +
-          "?subject=" +
-          encodeURIComponent("MARROW Drop 01 Reservation Request") +
-          "&body=" +
-          encodeURIComponent("Hi MARROW,\n\nPlease notify me as soon as checkout opens for:\n" + summary + "\n\nShipping region: " + currentRegion + "\n");
+          "mailto:" + encodeURIComponent(email) +
+          "?subject=" + encodeURIComponent("MARROW Drop 01 Reservation Request") +
+          "&body=" + encodeURIComponent("Hi MARROW,\n\nPlease notify me as soon as checkout opens for:\n" + summary + "\n\nShipping region: " + currentRegion + "\n");
         if (msg) {
           msg.style.display = "block";
-          msg.innerHTML =
-            'Drop 01 online checkout opens shortly. <a href="' +
-            mailto +
-            '" style="color:var(--ink);text-decoration:underline;">Email to reserve your bag</a> or join the early-access list below.';
+          msg.innerHTML = 'Drop 01 online checkout opens shortly. <a href="' + mailto + '" style="color:var(--ink);text-decoration:underline;">Email to reserve your bag</a> or join Drop 02 Early Access in the menu.';
         }
       });
     }
 
-    // Verify form (index.html & /verify/index.html)
+    // Verify form (/verify/index.html)
     const verifyForm = document.getElementById("verify-form");
     const verifyInput = document.getElementById("verify-input");
     if (verifyForm && verifyInput) {
@@ -604,7 +567,7 @@
       });
     });
 
-    // Waitlist form (supports Formspree / Basin / Apps Script endpoint + graceful fallback)
+    // Waitlist form (inside hamburger drawer)
     const waitlistForm = document.getElementById("waitlist-form");
     if (waitlistForm) {
       waitlistForm.addEventListener("submit", function (ev) {
@@ -616,10 +579,7 @@
         if (!userEmail) return;
 
         if (CFG.waitlistEndpoint) {
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Joining...";
-          }
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Joining..."; }
           fetch(CFG.waitlistEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -627,30 +587,17 @@
           })
             .then(function (res) {
               if (!res.ok) throw new Error("Request failed");
-              if (msg) {
-                msg.style.display = "block";
-                msg.style.color = "#4fd1b8";
-                msg.textContent = "You're on the MARROW early-access list (" + userEmail + ").";
-              }
+              if (msg) { msg.style.display = "block"; msg.style.color = "#4fd1b8"; msg.textContent = "You're on the MARROW early-access list."; }
               waitlistForm.reset();
             })
             .catch(function () {
               if (msg) {
-                msg.style.display = "block";
-                msg.style.color = "#e05252";
-                msg.innerHTML =
-                  'Could not submit right now. Email <a href="mailto:' +
-                  (CFG.contactEmail || "hello@marrowart.com") +
-                  '?subject=MARROW%20Early%20Access" style="color:var(--ink);text-decoration:underline;">' +
-                  (CFG.contactEmail || "hello@marrowart.com") +
-                  "</a> directly.";
+                msg.style.display = "block"; msg.style.color = "#e05252";
+                msg.innerHTML = 'Could not submit right now. Email <a href="mailto:' + (CFG.contactEmail || "hello@marrowart.com") + '" style="color:var(--ink);text-decoration:underline;">' + (CFG.contactEmail || "hello@marrowart.com") + "</a>.";
               }
             })
             .finally(function () {
-              if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Join List";
-              }
+              if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Join"; }
             });
           return;
         }
@@ -663,15 +610,7 @@
         if (msg) {
           msg.style.display = "block";
           msg.style.color = "#4fd1b8";
-          msg.innerHTML =
-            "You're on the MARROW early-access list. Prefer email confirmation? " +
-            '<a href="mailto:' +
-            (CFG.contactEmail || "hello@marrowart.com") +
-            "?subject=" +
-            encodeURIComponent("MARROW Early Access Signup") +
-            "&body=" +
-            encodeURIComponent("Please add " + userEmail + " (" + currentRegion + ") to the MARROW drop list.") +
-            '" style="color:var(--ink);text-decoration:underline;">Send quick confirmation →</a>';
+          msg.textContent = "You're on the Drop 02 early-access list.";
         }
         waitlistForm.reset();
       });
@@ -684,13 +623,11 @@
       const linkHtml = CFG.charityPartner.url
         ? '<a href="' + CFG.charityPartner.url + '" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--ink);">' + CFG.charityPartner.name + "</a>"
         : "<strong>" + CFG.charityPartner.name + "</strong>";
-      partnerEl.innerHTML =
-        "Drop 01 Charity Partner: " +
-        linkHtml +
-        (CFG.charityPartner.note ? " — " + CFG.charityPartner.note : "");
+      partnerEl.innerHTML = "Drop 01 Charity Partner: " + linkHtml + (CFG.charityPartner.note ? " — " + CFG.charityPartner.note : "");
     }
 
     renderGrid();
     renderBag();
+    observeReveals();
   });
 })();
