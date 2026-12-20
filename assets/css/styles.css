@@ -1718,3 +1718,209 @@ img {
 .plate-price {
   flex-shrink: 0;
 }
+
+/* Float founder charcoal portrait so story text wraps cleanly around it */
+.story-portrait.story-portrait-float {
+  float: left;
+  width: 136px;
+  max-width: 136px;
+  margin: 4px 24px 12px 0;
+  border: none;
+  background: transparent;
+}
+
+.story-collab {
+  clear: both;
+}
+
+@media (max-width: 480px) {
+  .story-portrait.story-portrait-float {
+    width: 108px;
+    max-width: 108px;
+    margin: 4px 16px 10px 0;
+  }
+}
+
+/* Compact expandable Exchanges & Returns strip */
+.section-policy {
+  padding-top: 32px;
+  padding-bottom: 36px;
+}
+
+.policy-details {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.policy-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.policy-summary::-webkit-details-marker {
+  display: none;
+}
+
+.policy-summary-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+}
+
+.policy-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.policy-brief {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ash);
+}
+
+.policy-toggle {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+  padding: 6px 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.policy-summary:hover .policy-toggle {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.policy-details .label-close {
+  display: none;
+}
+
+.policy-details[open] .label-open {
+  display: none;
+}
+
+.policy-details[open] .label-close {
+  display: inline;
+}
+
+.policy-body {
+  padding: 4px 0 22px;
+  max-width: 720px;
+}
+
+.policy-body p {
+  font-size: 12px;
+  color: var(--ash);
+  line-height: 1.85;
+  margin: 0 0 12px;
+}
+
+.policy-body p:last-child {
+  margin-bottom: 0;
+}
+
+.policy-body strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Option #2 Masthead: Ghosted MARROW Watermark + 4-Column Hairline Spec Bar */
+.hero.hero-watermark {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.masthead-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 32px 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.masthead-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(680px, 88vw);
+  height: auto;
+  opacity: 0.11;
+  filter: contrast(1.05);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.masthead-foreground {
+  position: relative;
+  z-index: 1;
+}
+
+.hero.hero-watermark .masthead-title {
+  margin: 0;
+  text-shadow: 0 2px 24px rgba(6, 6, 7, 0.85);
+}
+
+.masthead-spec-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+}
+
+.masthead-spec-bar .spec-cell {
+  padding: 15px 14px;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--ash);
+  border-right: 1px solid var(--hairline);
+}
+
+.masthead-spec-bar .spec-cell:last-child {
+  border-right: none;
+}
+
+.masthead-spec-bar .spec-cell strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .masthead-stage {
+    padding: 52px 20px 48px;
+  }
+  .masthead-spec-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .masthead-spec-bar .spec-cell {
+    padding: 13px 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.15em;
+  }
+  .masthead-spec-bar .spec-cell:nth-child(2) {
+    border-right: none;
+  }
+  .masthead-spec-bar .spec-cell:nth-child(1),
+  .masthead-spec-bar .spec-cell:nth-child(2) {
+    border-bottom: 1px solid var(--hairline);
+  }
+}

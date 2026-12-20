@@ -69,20 +69,22 @@
   </header>
 
   <main>
-    <section class="hero hero-masthead">
-      <div class="hero-status masthead-kicker">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Archive 01 · Reflection</span>
+    <section class="hero hero-masthead hero-watermark">
+      <div class="masthead-stage">
+        <img class="masthead-watermark" src="/assets/images/logo-white.png" alt="" aria-hidden="true" />
+        <div class="masthead-foreground">
+          <div class="hero-status masthead-kicker">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Archive 01 · Reflection</span>
+          </div>
+          <h1 class="masthead-title">Dark art. <em>Limited ink.</em></h1>
+        </div>
       </div>
-      <h1 class="masthead-title">Dark art. <em>Limited ink.</em></h1>
-      <div class="masthead-meta" aria-label="Drop Highlights">
-        <span>$48 Each · 2 for $75</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span>Designed &amp; Printed in Canada</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span>Individually Serialized</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span>Free Canadian Shipping</span>
+      <div class="masthead-spec-bar" aria-label="Drop Highlights">
+        <div class="spec-cell"><strong>Heavyweight</strong> 6.1 oz Cotton</div>
+        <div class="spec-cell">Printed in Canada</div>
+        <div class="spec-cell">Serialized · Never Reprinted</div>
+        <div class="spec-cell">Free CA Shipping</div>
       </div>
     </section>
 
@@ -124,11 +126,11 @@
         <div>
           <div class="section-kicker">Behind MARROW</div>
           <h2 class="section-title">How This Started</h2>
-          <figure class="story-portrait">
-            <img src="/assets/images/founder.jpg" alt="MARROW founder wearing a MARROW logo cap" loading="lazy" />
-          </figure>
         </div>
         <div class="story-body">
+          <figure class="story-portrait story-portrait-float">
+            <img src="/assets/images/founder.jpg" alt="MARROW founder wearing a MARROW logo cap" loading="lazy" />
+          </figure>
           <p>
             I grew up listening to metal—still do now into my 40s—and I've always loved the artwork that comes with it.
             I started putting a shirt together for myself just for fun, thought it turned out pretty cool, and decided to share it.
@@ -147,15 +149,21 @@
       </div>
     </section>
 
-    <section class="section" id="returns">
-      <div class="story-grid reveal">
-        <div>
-          <div class="section-kicker">Shipping &amp; Policy</div>
-          <h2 class="section-title">Exchanges &amp; Returns</h2>
-        </div>
-        <div class="story-body">
+    <section class="section section-policy" id="returns">
+      <details class="policy-details reveal">
+        <summary class="policy-summary">
+          <div class="policy-summary-left">
+            <span class="policy-title">Exchanges &amp; Returns</span>
+            <span class="policy-brief">Free size exchanges ($5 CAD shipping) · Free defect replacements</span>
+          </div>
+          <span class="policy-toggle">
+            <span class="label-open">Expand +</span>
+            <span class="label-close">Close −</span>
+          </span>
+        </summary>
+        <div class="policy-body">
           <p>
-            <strong>Free Size Exchanges ($5 CAD Shipping):</strong> Need a different size? No problem. Reach out within <strong>30 days</strong> of delivery for a free size exchange on unworn, unwashed shirts—you only cover <strong>$5 CAD</strong> toward shipping.
+            <strong>Free Size Exchanges ($5 CAD Shipping):</strong> Need a different size? Reach out within <strong>30 days</strong> of delivery for a free size exchange on unworn, unwashed shirts—you only cover <strong>$5 CAD</strong> toward shipping.
           </p>
           <p>
             <strong>Damaged or Misprinted Pieces:</strong> If anything arrives damaged or with a print defect, email us a quick photo and we'll replace it at no cost.
@@ -164,7 +172,7 @@
             <strong>Returns:</strong> Because every shirt is printed to order with an individual serial number, we don't offer general refunds—just easy size exchanges or free replacements if anything arrives wrong. Email <a href="mailto:hello@marrowart.com?subject=MARROW%20Size%20Exchange" style="color:var(--ink);border-bottom:1px solid var(--hairline-strong);">hello@marrowart.com</a> with your order number to start an exchange.
           </p>
         </div>
-      </div>
+      </details>
     </section>
   </main>
 
