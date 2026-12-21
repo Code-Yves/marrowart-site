@@ -98,7 +98,7 @@
     const bundleVal = document.getElementById("drawer-bundle-val");
 
     if (bag.length === 0) {
-      listEl.innerHTML = '<div style="color:var(--ash);font-size:12px;text-align:center;margin-top:40px;">Your archive bag is empty.<br/>$48 each or 2 for $75 CAD · Free Canadian shipping.</div>';
+      listEl.innerHTML = '<div style="color:var(--ash);font-size:12px;text-align:center;margin-top:40px;">Your archive bag is empty.<br/>$48 CAD each · Free Canadian shipping.</div>';
       if (bundleRow) bundleRow.style.display = "none";
       if (subEl) subEl.textContent = fmtPrice(0);
       if (checkoutBtn) checkoutBtn.disabled = true;
@@ -129,25 +129,9 @@
       listEl.appendChild(row);
     });
 
-    const pairs = Math.floor(bag.length / 2);
-    const bundleSavings = pairs * 21;
-    const finalCad = totalCad - bundleSavings;
+    if (bundleRow) bundleRow.style.display = "none";
 
-    if (bundleRow && bundleLabel && bundleVal) {
-      if (pairs > 0) {
-        bundleRow.style.display = "flex";
-        bundleLabel.textContent = "2-for-$75 Bundle (" + pairs + (pairs === 1 ? " pair)" : " pairs)");
-        bundleVal.textContent = "-" + fmtPrice(bundleSavings);
-        bundleVal.style.color = "var(--teal)";
-      } else {
-        bundleRow.style.display = "flex";
-        bundleLabel.textContent = "Add 1 more shirt for $27";
-        bundleVal.textContent = "2 for $75";
-        bundleVal.style.color = "var(--ash)";
-      }
-    }
-
-    if (subEl) subEl.textContent = fmtPrice(finalCad);
+    if (subEl) subEl.textContent = fmtPrice(totalCad);
     if (checkoutBtn) checkoutBtn.disabled = false;
   }
 
@@ -242,7 +226,7 @@
     document.getElementById("modal-kicker").textContent =
       "MARROW ARCHIVE · EDITION " + ed.num + "/" + String(editions.length).padStart(2, "0");
     document.getElementById("modal-title").textContent = ed.name;
-    document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · 2 for $75 · Free Canadian Shipping";
+    document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Canadian Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
     document.getElementById("modal-garment").textContent =
       "Comfort Colors 1717 · 6.1 oz garment-dyed " + ed.garment + " cotton (soft broken-in fit)";
