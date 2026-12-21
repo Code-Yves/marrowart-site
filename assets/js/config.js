@@ -40,6 +40,6 @@ window.MARROW_CONFIG = {
   // Update as orders come in so /verify/ always shows collectors how many of their plate have been made
   // When Drop 02 launches, set dropStatus: "retired" to lock final counts.
   mintedByPlate: {
-    "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0
+    "01": 0, "02": 0, "03": 0, "04": 0
   }
 };
