@@ -1684,32 +1684,25 @@ img {
 /* Heartbeat fade-in / fade-out pulse on top-left MARROW M nav emblem (no glow) */
 @keyframes mLogoBeat {
   0%, 100% {
-    opacity: 0.38;
-    transform: scale(0.97);
-  }
-  28% {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-  42% {
-    opacity: 0.62;
+    opacity: 0.68;
     transform: scale(0.99);
   }
-  56% {
-    opacity: 0.96;
-    transform: scale(1.03);
-  }
-  78% {
-    opacity: 0.42;
-    transform: scale(0.97);
+  50% {
+    opacity: 1;
+    transform: scale(1.018);
   }
 }
 
 @keyframes watermarkFade {
   0%, 100% {
-    opacity: 0.055;
-    transform: translate(-50%, -50%) scale(0.99);
+    opacity: 0.075;
+    transform: translate(-50%, -50%) scale(0.996);
   }
+  50% {
+    opacity: 0.13;
+    transform: translate(-50%, -50%) scale(1.008);
+  }
+}
   50% {
     opacity: 0.145;
     transform: translate(-50%, -50%) scale(1.015);
@@ -1717,7 +1710,7 @@ img {
 }
 
 .brand-mark img {
-  animation: mLogoBeat 3.4s ease-in-out infinite;
+  animation: mLogoBeat 6.5s ease-in-out infinite;
   will-change: opacity, transform;
 }
 
@@ -1873,7 +1866,7 @@ img {
 .masthead-stage {
   position: relative;
   overflow: hidden;
-  padding: 112px 32px 108px;
+  padding: 158px 32px 152px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1885,10 +1878,10 @@ img {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: min(920px, 94vw);
+  width: min(1140px, 96vw);
   height: auto;
   opacity: 0.11;
-  animation: watermarkFade 6s ease-in-out infinite;
+  animation: watermarkFade 10s ease-in-out infinite;
   will-change: opacity, transform;
   pointer-events: none;
   user-select: none;
@@ -1901,7 +1894,7 @@ img {
 }
 
 .hero.hero-watermark .masthead-title {
-  font-size: clamp(54px, 7.2vw, 98px);
+  font-size: clamp(62px, 8.2vw, 118px);
   margin: 0;
   text-shadow: 0 2px 28px rgba(6, 6, 7, 0.9);
 }
@@ -1933,7 +1926,7 @@ img {
 
 @media (max-width: 760px) {
   .masthead-stage {
-    padding: 74px 20px 70px;
+    padding: 98px 20px 94px;
   }
   .masthead-spec-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
