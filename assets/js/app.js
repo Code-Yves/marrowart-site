@@ -221,7 +221,7 @@
     const charityRaised = document.getElementById("charity-raised");
     const shirtsClaimed = document.getElementById("shirts-claimed");
 
-    if (heroStatus) heroStatus.textContent = IS_RETIRED ? "Drop 01: Retired" : "Drop 01: Open";
+    if (heroStatus) heroStatus.textContent = IS_RETIRED ? "Archive Retired" : "Collection Open";
     if (charityRaised) charityRaised.textContent = "$" + displayMinted * 5;
     if (shirtsClaimed) {
       shirtsClaimed.textContent = displayMinted + (displayMinted === 1 ? " Shirt Minted" : " Shirts Minted");
@@ -240,7 +240,7 @@
     document.getElementById("modal-img").src = ed.img;
     document.getElementById("modal-img").alt = ed.title;
     document.getElementById("modal-kicker").textContent =
-      "DROP 01: REFLECTION · COLORWAY " + ed.num + "/" + String(editions.length).padStart(2, "0");
+      "MARROW ARCHIVE · EDITION " + ed.num + "/" + String(editions.length).padStart(2, "0");
     document.getElementById("modal-title").textContent = ed.name;
     document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · 2 for $75 · Free Canadian Shipping";
     document.getElementById("modal-desc").textContent = ed.desc;
@@ -254,7 +254,7 @@
       if (IS_RETIRED) {
         serialSpec.textContent = "Permanently retired · " + ed.minted + " serialized pieces ever made";
       } else if (ed.minted > 0) {
-        serialSpec.textContent = "Unique inside-neck serial stamp · " + ed.minted + " minted so far (retires when Drop 02 launches)";
+        serialSpec.textContent = "Unique inside-neck serial stamp · " + ed.minted + " minted so far (retires permanently when new art rotates in)";
       } else {
         serialSpec.innerHTML = 'Unique sequential inside-neck serial stamp (verifiable anytime at marrow<span class="brand-art">art</span>.com/verify)';
       }
@@ -291,7 +291,7 @@
       const liveMinted = Math.max(Number(MINTED_MAP[rec.plateNum] || 0), rec.serial || 1);
       const countLine = IS_RETIRED
         ? "<div><strong>FINAL EDITION SIZE:</strong> " + liveMinted + " EVER MADE · PERMANENTLY RETIRED</div>"
-        : "<div><strong>MINTED SO FAR:</strong> " + liveMinted + " SHIRTS (DROP 01 OPEN · RETIRES WHEN DROP 02 LAUNCHES)</div>";
+        : "<div><strong>MINTED SO FAR:</strong> " + liveMinted + " SHIRTS (ACTIVE RUN · RETIRES WHEN NEW ART ROTATES IN)</div>";
 
       box.style.borderLeftColor = "#2d9c8a";
       box.innerHTML =
@@ -305,7 +305,7 @@
     } else {
       box.style.borderLeftColor = "#b52626";
       box.innerHTML =
-        '<div style="color:#e05252;letter-spacing:0.12em;">✕ CODE NOT FOUND IN DROP 01 ARCHIVE</div>' +
+        '<div style="color:#e05252;letter-spacing:0.12em;">✕ CODE NOT FOUND IN MARROW ARCHIVE</div>' +
         '<div style="color:var(--ash);margin-top:4px;">Check the inside-neck stamp format (e.g. MRW-0101-007-KMPG).</div>';
     }
   }
@@ -494,11 +494,11 @@
         }).filter(Boolean).join("\n");
         const mailto =
           "mailto:" + encodeURIComponent(email) +
-          "?subject=" + encodeURIComponent("MARROW Drop 01 Reservation Request") +
+          "?subject=" + encodeURIComponent("MARROW Order Reservation Request") +
           "&body=" + encodeURIComponent("Hi MARROW,\n\nPlease notify me as soon as checkout opens for:\n" + summary + "\n\nShipping region: " + currentRegion + "\n");
         if (msg) {
           msg.style.display = "block";
-          msg.innerHTML = 'Drop 01 online checkout opens shortly. <a href="' + mailto + '" style="color:var(--ink);text-decoration:underline;">Email to reserve your bag</a> or join Drop 02 Early Access in the menu.';
+          msg.innerHTML = 'Online checkout opens shortly. <a href="' + mailto + '" style="color:var(--ink);text-decoration:underline;">Email to reserve your bag</a> or join Early Access in the menu.';
         }
       });
     }
@@ -570,7 +570,7 @@
         if (msg) {
           msg.style.display = "block";
           msg.style.color = "#4fd1b8";
-          msg.textContent = "You're on the Drop 02 early-access list.";
+          msg.textContent = "You're on the early-access list.";
         }
         waitlistForm.reset();
       });
@@ -583,7 +583,7 @@
       const linkHtml = CFG.charityPartner.url
         ? '<a href="' + CFG.charityPartner.url + '" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--ink);">' + CFG.charityPartner.name + "</a>"
         : "<strong>" + CFG.charityPartner.name + "</strong>";
-      partnerEl.innerHTML = "Drop 01 Charity Partner: " + linkHtml + (CFG.charityPartner.note ? " — " + CFG.charityPartner.note : "");
+      partnerEl.innerHTML = "Charity Partner: " + linkHtml + (CFG.charityPartner.note ? " — " + CFG.charityPartner.note : "");
     }
 
     renderGrid();
