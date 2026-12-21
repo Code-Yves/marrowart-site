@@ -1956,3 +1956,38 @@ img {
 .plate-card:focus-visible .plate-media img {
   transform: scale(1.26);
 }
+
+/* Red 'art' accent in Marrowart.com */
+.brand-art {
+  color: var(--crimson-bright);
+}
+
+/* Closer neck-to-hem torso crop when clicking a shirt (resets cleanly on Inspect Artwork) */
+.modal-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 76vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080809;
+}
+
+.modal-img-wrap img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 72%;
+  transform: scale(1.42);
+  transform-origin: 50% 76%;
+  cursor: zoom-in;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-out);
+}
+
+.modal-media.is-artwork .modal-img-wrap img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}

@@ -235,6 +235,8 @@
     const backdrop = document.getElementById("plate-modal");
     if (!backdrop || !ed) return;
 
+    const mMedia = document.getElementById("modal-media");
+    if (mMedia) mMedia.classList.remove("is-artwork");
     document.getElementById("modal-img").src = ed.img;
     document.getElementById("modal-img").alt = ed.title;
     document.getElementById("modal-kicker").textContent =
@@ -254,7 +256,7 @@
       } else if (ed.minted > 0) {
         serialSpec.textContent = "Unique inside-neck serial stamp · " + ed.minted + " minted so far (retires when Drop 02 launches)";
       } else {
-        serialSpec.textContent = "Unique sequential inside-neck serial stamp (verifiable anytime at marrowart.com/verify)";
+        serialSpec.innerHTML = 'Unique sequential inside-neck serial stamp (verifiable anytime at marrow<span class="brand-art">art</span>.com/verify)';
       }
     }
 
@@ -395,6 +397,8 @@
         if (activeIdx === null) return;
         const ed = editions[activeIdx];
         showingPlate = !showingPlate;
+        const mMedia = document.getElementById("modal-media");
+        if (mMedia) mMedia.classList.toggle("is-artwork", showingPlate);
         document.getElementById("modal-img").src = showingPlate ? ed.plateImg : ed.img;
         toggleBtn.textContent = showingPlate ? "Shirt View" : "Inspect Artwork";
       });
@@ -549,7 +553,7 @@
             .catch(function () {
               if (msg) {
                 msg.style.display = "block"; msg.style.color = "#e05252";
-                msg.innerHTML = 'Could not submit right now. Email <a href="mailto:' + (CFG.contactEmail || "hello@marrowart.com") + '" style="color:var(--ink);text-decoration:underline;">' + (CFG.contactEmail || "hello@marrowart.com") + "</a>.";
+                msg.innerHTML = 'Could not submit right now. Email <a href="mailto:' + (CFG.contactEmail || "hello@marrowart.com") + '" style="color:var(--ink);text-decoration:underline;">' + (CFG.contactEmail || "hello@marrowart.com").replace(/marrowart\.com/i, 'marrow<span class="brand-art">art</span>.com') + "</a>.";
               }
             })
             .finally(function () {
