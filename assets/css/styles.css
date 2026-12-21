@@ -1944,3 +1944,15 @@ img {
     border-bottom: 1px solid var(--hairline);
   }
 }
+
+/* #1 Tight Head-to-Hem (3:4) crop across all product model cards */
+.plate-media img {
+  object-position: 50% 30%;
+  transform: scale(1.22);
+  transform-origin: 50% 32%;
+}
+
+.plate-card:hover .plate-media img,
+.plate-card:focus-visible .plate-media img {
+  transform: scale(1.26);
+}
