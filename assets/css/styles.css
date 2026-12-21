@@ -1284,7 +1284,7 @@ img {
 
 /* Responsive */
 @media (max-width: 1080px) {
-  .plate-grid, .lookbook-grid {
+  .lookbook-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .hero {
@@ -1901,7 +1901,7 @@ img {
 
 .masthead-spec-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--hairline);
 }
 
@@ -1913,6 +1913,7 @@ img {
   text-transform: uppercase;
   color: var(--ash);
   border-right: 1px solid var(--hairline);
+  white-space: nowrap;
 }
 
 .masthead-spec-bar .spec-cell:last-child {
@@ -1929,20 +1930,22 @@ img {
     padding: 98px 20px 94px;
   }
   .masthead-spec-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1.45fr 0.85fr 1fr;
   }
   .masthead-spec-bar .spec-cell {
-    padding: 13px 10px;
-    font-size: 9.5px;
-    letter-spacing: 0.15em;
+    padding: 12px 4px;
+    font-size: clamp(7.5px, 2vw, 9.5px);
+    letter-spacing: clamp(0.04em, 0.2vw, 0.14em);
   }
-  .masthead-spec-bar .spec-cell:nth-child(2) {
-    border-right: none;
-  }
-  .masthead-spec-bar .spec-cell:nth-child(1),
-  .masthead-spec-bar .spec-cell:nth-child(2) {
-    border-bottom: 1px solid var(--hairline);
-  }
+}
+
+.maple-leaf-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.22em;
+  margin-left: 3px;
+  fill: var(--crimson-bright);
 }
 
 /* #1 Tight Head-to-Hem (3:4) crop across all product model cards */
@@ -1991,3 +1994,118 @@ img {
   object-position: center;
   transform: none;
 }
+
+/* Single-line responsive product card captions (never wrap onto 2 lines) */
+.plate-top {
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.plate-name {
+  font-size: clamp(16px, 1.55vw, 19px);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.plate-num {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin-right: 7px;
+}
+
+.plate-price {
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .plate-top {
+    gap: 6px;
+  }
+  .plate-name {
+    font-size: clamp(12.5px, 2.2vw, 16px);
+  }
+  .plate-num {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    margin-right: 5px;
+  }
+  .plate-price {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .plate-top {
+    gap: 8px;
+  }
+  .plate-name {
+    font-size: 17px;
+  }
+  .plate-num {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    margin-right: 7px;
+  }
+  .plate-price {
+    font-size: 11px;
+  }
+}
+
+.story-body {
+  display: flow-root;
+}
+
+.story-body p {
+  text-wrap: pretty;
+}
+
+/* Enlarged lightbox: zoom in tight on the shirt graphic/logo (full uncropped when Inspect Artwork is active) */
+.lightbox-frame {
+  width: min(88vw, 720px);
+  max-height: 88vh;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080809;
+}
+
+.img-lightbox .lightbox-frame img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 68%;
+  transform: scale(1.85);
+  transform-origin: 50% 68%;
+}
+
+.img-lightbox.is-artwork .lightbox-frame {
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  max-width: 94vw;
+  max-height: 92vh;
+  overflow: visible;
+  background: transparent;
+}
+
+.img-lightbox.is-artwork .lightbox-frame img {
+  width: auto;
+  height: auto;
+  max-width: 94vw;
+  max-height: 92vh;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+
+

@@ -600,6 +600,9 @@
     if (!modalImg || !lb || !lbImg) return;
 
     function openLb() {
+      const modalMedia = modalImg.closest(".modal-media");
+      const isArtwork = !!(modalMedia && modalMedia.classList.contains("is-artwork"));
+      lb.classList.toggle("is-artwork", isArtwork);
       lbImg.src = modalImg.src;
       lbImg.alt = modalImg.alt;
       lb.classList.add("open");
