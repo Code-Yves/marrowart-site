@@ -1754,7 +1754,7 @@
   <div class="sync-modal" role="dialog" aria-modal="true">
     <h3>Live Google Sheet Sync</h3>
     <p>Paste your Google Apps Script Web App URL once to connect the <strong>Update</strong> button directly to your private <strong>MARROW Review Studio — Live Sync</strong> Google Sheet.</p>
-    <input type="url" class="sync-url-input" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+    <input type="url" class="sync-url-input" id="syncUrlInput" placeholder="Paste your Apps Script Web App URL here" />
     <div style="display:flex;gap:10px;justify-content:flex-end;">
       <button class="btn btn-ghost" id="syncCancel">Cancel</button>
       <button class="btn btn-primary" id="syncSave">Save &amp; Sync Now</button>
@@ -2553,6 +2553,24 @@ function renderLiveSection(grid) {
 }
 
 function renderGrid() {
+  const prevScrollY = window.scrollY;
+  const dirPanel = document.getElementById("dirPanel");
+  const grid = document.getElementById("artGrid");
+  if (grid && grid.offsetHeight > 0) grid.style.minHeight = grid.offsetHeight + "px";
+  if (dirPanel && !dirPanel.hidden && dirPanel.offsetHeight > 0) dirPanel.style.minHeight = dirPanel.offsetHeight + "px";
+  try {
+    renderGridInner();
+  } finally {
+    window.scrollTo({ top: prevScrollY, behavior: "instant" });
+    requestAnimationFrame(() => {
+      if (grid) grid.style.minHeight = "";
+      if (dirPanel) dirPanel.style.minHeight = "";
+      window.scrollTo({ top: prevScrollY, behavior: "instant" });
+    });
+  }
+}
+
+function renderGridInner() {
   updateCounts();
   refreshGroupDatalist();
   const dirPanel = document.getElementById("dirPanel");
@@ -3236,17 +3254,19 @@ function setSyncIndicator(state) {
 function buildSyncRows() {
   const now = new Date().toISOString();
   const rows = [];
-  allArtworks().forEach(a => {
+  artworks.forEach(a => {
     const r = getReview(a.id);
-    const hasActivity = r.favorite || r.deleted || r.live !== !!a.isLiveDefault || (r.note && r.note.trim());
+    const liveNow = isLiveOnSite(a);
+    const liveDef = !!a.live;
+    const hasActivity = r.fav || r.deleted || (liveNow !== liveDef) || (r.note && r.note.trim());
     if (!hasActivity) return;
     const cutStatus = r.deleted ? (r.deleteReason === "similar" ? "Cut — Similar" : "Disliked — Avoid") : "Active";
     rows.push({
       id: a.id,
-      title: a.title,
-      group: getEffectiveGroup(a),
-      favorite: r.favorite ? "Yes" : "",
-      live: r.live ? "Live" : "",
+      title: `#${a.num} ${a.name}`,
+      group: r.group || a.group || a.name,
+      favorite: r.fav ? "Yes" : "",
+      live: liveNow ? "Live" : "",
       cutStatus,
       note: (r.note || "").trim(),
       updatedAt: now,
