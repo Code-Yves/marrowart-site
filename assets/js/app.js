@@ -179,8 +179,8 @@
 
         card.innerHTML =
           '<div class="plate-media plate-media-swap">' +
-          '  <img class="plate-img-main" src="' + ed.img + '" alt="' + ed.title + '" loading="lazy" />' +
-          '  <img class="plate-img-hover" src="' + detailSrc + '" alt="' + ed.title + ' fabric print detail" loading="lazy" aria-hidden="true" />' +
+          '  <img class="plate-img-main" src="' + detailSrc + '" alt="' + ed.title + ' artwork on cotton" loading="lazy" />' +
+          '  <img class="plate-img-hover" src="' + ed.img + '" alt="' + ed.title + ' on model" loading="lazy" aria-hidden="true" />' +
           "</div>" +
           '<div class="plate-info">' +
           '  <div class="plate-top" style="margin-bottom:0;">' +
