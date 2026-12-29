@@ -2244,3 +2244,733 @@ img {
     letter-spacing: clamp(0.04em, 0.2vw, 0.12em);
   }
 }
+
+
+/* ==========================================================================
+   v136 Clean Right-Aligned Nav + Option 04 Compact Floating Menu Popover
+   ========================================================================== */
+.header-inner.header-inner-right {
+  justify-content: flex-end;
+}
+
+.site-header {
+  z-index: 120;
+}
+
+.menu-btn[aria-expanded="true"] {
+  border-color: var(--crimson-bright);
+  background: rgba(201, 44, 44, 0.14);
+}
+.menu-btn[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+.menu-btn[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.nav-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(4, 4, 6, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav-popover-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-popover-panel {
+  position: fixed;
+  top: 72px;
+  right: max(16px, calc((100vw - 1360px) / 2 + 32px));
+  width: min(344px, calc(100vw - 32px));
+  background: rgba(14, 14, 18, 0.96);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  padding: 12px;
+  transform: translateY(-8px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.nav-popover-backdrop.open .nav-popover-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.nav-popover-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-pop-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none !important;
+  color: #ccc7bf;
+  font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 11px !important;
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.nav-pop-link.is-primary {
+  background: rgba(201, 44, 44, 0.11);
+  color: var(--ink);
+}
+
+.nav-pop-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.nav-pop-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  min-width: 20px;
+}
+
+.nav-pop-link.is-primary .nav-pop-num,
+.nav-pop-link:hover .nav-pop-num {
+  color: var(--crimson-bright);
+}
+
+.nav-pop-label {
+  flex: 1;
+}
+
+.nav-pop-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.nav-pop-link.is-primary .nav-pop-arrow,
+.nav-pop-link:hover .nav-pop-arrow {
+  color: var(--crimson-bright);
+  transform: translateX(2px);
+}
+
+.nav-popover-waitlist {
+  margin-top: 10px;
+  padding: 14px 10px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-popover-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+  margin-bottom: 9px;
+}
+
+.nav-popover-form {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-popover-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  background: rgba(8, 8, 11, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 12px;
+  outline: none;
+}
+
+.nav-popover-input:focus {
+  border-color: var(--crimson-bright);
+}
+
+.nav-popover-join {
+  height: 36px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 7px;
+  background: #9e1d20;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.nav-popover-join:hover {
+  background: var(--crimson-bright);
+}
+
+.nav-popover-foot {
+  margin-top: 8px;
+  padding: 12px 10px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-popover-email {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.nav-popover-origin {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.section-about-unified .about-ethos-grid {
+  margin-top: 56px;
+}
+
+@media (max-width: 640px) {
+  .nav-popover-panel {
+    top: 64px;
+    right: 14px;
+    width: calc(100vw - 28px);
+  }
+  .section-about-unified .about-ethos-grid {
+    margin-top: 40px;
+  }
+}
+
+
+/* ==========================================================================
+   v137 Option #5 Precision Micro-Tabs (Matched 36px, 6px Radius, Crimson Menu Lines)
+   ========================================================================== */
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bag-btn {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 6px;
+  background: rgba(16, 16, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.bag-btn:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(28, 28, 34, 0.96);
+  color: #fff;
+}
+
+.bag-sep {
+  color: rgba(255, 255, 255, 0.32);
+  letter-spacing: 0;
+}
+
+.bag-count {
+  color: var(--crimson-bright);
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 1;
+  letter-spacing: 0;
+}
+
+.menu-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: rgba(16, 16, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.menu-btn span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--crimson-bright);
+  transition: transform 0.22s var(--ease-out), opacity 0.18s ease, background 0.2s ease;
+}
+
+.menu-btn:hover {
+  border-color: rgba(201, 44, 44, 0.55);
+  background: rgba(28, 20, 22, 0.96);
+}
+
+.menu-btn[aria-expanded="true"] {
+  border-color: var(--crimson-bright);
+  background: rgba(201, 44, 44, 0.14);
+}
+
+.menu-btn[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.menu-btn[aria-expanded="true"] span:nth-child(2) {
+  transform: translateY(-3.25px) rotate(-45deg);
+  opacity: 1;
+}
+
+
+/* ==========================================================================
+   v139 Option 5 Framed Exhibition Plaque — About MARROW (Mire Drying Line)
+   ========================================================================== */
+.about-plaque {
+  position: relative;
+  overflow: hidden;
+  background: #0d0c0f;
+  border: 1px solid rgba(201, 44, 44, 0.28);
+  border-radius: 2px;
+  min-height: 432px;
+  display: flex;
+  align-items: stretch;
+}
+
+.about-plaque::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 2px;
+  background: var(--crimson-bright);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.about-plaque-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 66%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about-plaque-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0d0c0f 0%,
+    #0d0c0f 39%,
+    rgba(13, 12, 15, 0.94) 47%,
+    rgba(13, 12, 15, 0.52) 57%,
+    rgba(13, 12, 15, 0) 68%
+  );
+}
+
+.about-plaque-content {
+  position: relative;
+  z-index: 2;
+  max-width: 615px;
+  padding: 36px 44px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-plaque-content .section-kicker {
+  margin-bottom: 6px;
+}
+
+.about-plaque-content .section-title {
+  font-size: clamp(32px, 3.6vw, 44px);
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+
+.about-plaque-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-plaque-body p {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: rgba(236, 232, 226, 0.78);
+}
+
+.about-plaque-body p:first-child {
+  color: var(--ink);
+}
+
+.about-plaque-stamp {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.about-plaque-mark {
+  width: 17px;
+  height: auto;
+  display: block;
+  opacity: 0.92;
+}
+
+@media (max-width: 900px) {
+  .about-plaque {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .about-plaque-art {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    object-position: 82% center;
+  }
+
+  .about-plaque-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 12, 15, 0) 110px,
+      rgba(13, 12, 15, 0.85) 215px,
+      #0d0c0f 240px
+    );
+  }
+
+  .about-plaque-content {
+    max-width: 100%;
+    padding: 24px 24px 28px;
+  }
+}
+
+
+/* ==========================================================================
+   v140 Breathing Maple Leaf Hero Kicker & Spec Bar Removal
+   ========================================================================== */
+.hero-banner-v2 .masthead-kicker .maple-leaf-breathing {
+  width: 13px;
+  height: 13px;
+  margin-left: 0;
+  vertical-align: middle;
+  fill: var(--crimson-bright);
+  transform-origin: center;
+  animation: breatheMaple 2.8s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes breatheMaple {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.94);
+    filter: drop-shadow(0 0 2px rgba(201, 44, 44, 0.2));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(201, 44, 44, 0.78));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner-v2 .masthead-kicker .maple-leaf-breathing {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+
+/* ==========================================================================
+   v142 Pairing B — Side-by-Side 3-Up Exhibition Rows + 3-View Modal Tabs
+   ========================================================================== */
+.section-plates .plate-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.exhibition-row {
+  background: #0c0c0f;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 20px 20px 18px;
+  transition: border-color 0.25s ease;
+}
+
+.exhibition-row:hover {
+  border-color: rgba(201, 44, 44, 0.34);
+}
+
+.exhibition-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.exhibition-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #08080a;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.25s ease;
+}
+
+.exhibition-tile:hover {
+  border-color: rgba(201, 44, 44, 0.52);
+}
+
+.exhibition-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.exhibition-tile[data-view="model"] img {
+  object-position: 50% 22%;
+}
+
+.exhibition-tile:hover img {
+  transform: scale(1.028);
+}
+
+.exhibition-tile-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 2px;
+  background: rgba(8, 8, 10, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(236, 232, 226, 0.84);
+  pointer-events: none;
+}
+
+.exhibition-tile-label.is-art {
+  color: var(--crimson-bright);
+  border-color: rgba(201, 44, 44, 0.3);
+}
+
+.exhibition-meta {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.exhibition-meta-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.exhibition-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--crimson-bright);
+  flex-shrink: 0;
+}
+
+.exhibition-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.15;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exhibition-status {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.exhibition-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.exhibition-price {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.exhibition-cta {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 5px;
+  background: rgba(18, 18, 22, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.exhibition-cta:hover {
+  border-color: var(--crimson-bright);
+  background: rgba(201, 44, 44, 0.14);
+  color: #fff;
+}
+
+/* 3-View Modal Segmented Switcher */
+.modal-view-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: rgba(12, 12, 16, 0.9);
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+}
+
+.modal-view-tab {
+  height: 28px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.modal-view-tab:hover {
+  color: var(--ink);
+}
+
+.modal-view-tab.active {
+  background: rgba(201, 44, 44, 0.18);
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .section-plates .plate-grid {
+    gap: 28px;
+  }
+
+  .exhibition-row {
+    padding: 12px 12px 14px;
+  }
+
+  .exhibition-triptych {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .exhibition-tile[data-view="model"] {
+    grid-column: 1 / -1;
+  }
+
+  .exhibition-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .exhibition-meta-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .modal-view-tab {
+    padding: 0 8px;
+    font-size: 9px;
+  }
+}

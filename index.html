@@ -51,16 +51,12 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand-mark brand-icon-only" aria-label="MARROW Home">
-        <img src="/assets/images/nav-icon.png" alt="MARROW" />
-      </a>
+    <div class="header-inner header-inner-right">
       <div class="header-controls">
         <button class="bag-btn" id="bag-open" type="button" aria-label="Open Bag">
-          Bag (<span class="bag-count" id="bag-count">0</span>)
+          <span>Bag</span><span class="bag-sep" aria-hidden="true">·</span><span class="bag-count" id="bag-count">0</span>
         </button>
         <button class="menu-btn" id="menu-open" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="nav-drawer">
-          <span></span>
           <span></span>
           <span></span>
         </button>
@@ -74,16 +70,11 @@
         <img class="masthead-banner-img" src="/assets/images/hero-banner.jpg" alt="" aria-hidden="true" fetchpriority="high" />
         <div class="masthead-foreground">
           <div class="hero-status masthead-kicker">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Current Collection · Limited Runs</span>
+            <svg class="maple-leaf-icon maple-leaf-breathing" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L13.7 5.2L15.9 4.2L14.9 9.2L18 7.1L17.4 9.1L21.4 8.7L19.6 11.4L21 12.6L16.2 15.6L16.9 17.5L12.7 16.9V22.5H11.3V16.9L7.1 17.5L7.8 15.6L3 12.6L4.4 11.4L2.6 8.7L6.6 9.1L6 7.1L9.1 9.2L8.1 4.2L10.3 5.2Z"/></svg>
+            <span>Printed in Canada</span>
           </div>
           <h1 class="masthead-title">Heavy art.<br /><em>Limited runs.</em></h1>
         </div>
-      </div>
-      <div class="masthead-spec-bar" aria-label="Drop Highlights">
-        <div class="spec-cell"><strong>Heavyweight</strong> 6.1 oz Cotton</div>
-        <div class="spec-cell">Printed in Canada <svg class="maple-leaf-icon" viewBox="0 0 24 24" aria-label="Canada" role="img"><path d="M12 1.5L13.7 5.2L15.9 4.2L14.9 9.2L18 7.1L17.4 9.1L21.4 8.7L19.6 11.4L21 12.6L16.2 15.6L16.9 17.5L12.7 16.9V22.5H11.3V16.9L7.1 17.5L7.8 15.6L3 12.6L4.4 11.4L2.6 8.7L6.6 9.1L6 7.1L9.1 9.2L8.1 4.2L10.3 5.2Z"/></svg></div>
-        <div class="spec-cell">Free CA Shipping</div>
       </div>
     </section>
 
@@ -91,15 +82,32 @@
       <div class="plate-grid" id="plate-grid"></div>
     </section>
 
-    <section class="section" id="ethos">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-kicker">The Archive</div>
-          <h2 class="section-title">How Every Drop Works</h2>
+    <section class="section section-about-unified" id="about">
+      <div class="about-plaque reveal">
+        <img class="about-plaque-art" src="/assets/images/about-printshop.jpg" alt="MARROW underground frog t-shirt printshop etching" loading="lazy" />
+        <div class="about-plaque-scrim" aria-hidden="true"></div>
+        <div class="about-plaque-content">
+          <div class="section-kicker">Behind MARROW</div>
+          <h2 class="section-title">About MARROW</h2>
+          <div class="about-plaque-body">
+            <p>
+              MARROW is a small Canadian dark art apparel company. Everything is designed and printed in Canada on heavyweight 6.1 oz cotton in limited runs that retire permanently once they rotate out, with free Canadian shipping on every&nbsp;order.
+            </p>
+            <p>
+              We focus on small, deliberate collections rather than chasing fast trends or disposable graphics. Each shirt is made to wear well, age well, and stay in your rotation for&nbsp;years.
+            </p>
+            <p>
+              Some of the artwork looks brutal on the surface, but there is never a hidden religious or political agenda underneath it. The imagery is purely aesthetic, built out of a genuine love for dark art and careful&nbsp;craftsmanship.
+            </p>
+          </div>
+          <div class="about-plaque-stamp">
+            <img class="about-plaque-mark" src="/assets/images/nav-icon.png" alt="" aria-hidden="true" />
+            <span>Heavyweight 6.1 oz Cotton · Free CA Shipping · Never Reprinted</span>
+          </div>
         </div>
       </div>
 
-      <div class="ethos-grid">
+      <div class="ethos-grid about-ethos-grid" id="ethos">
         <div class="ethos-card reveal">
           <div class="ethos-media"><img src="/assets/images/ethos/rotating-archive.jpg" alt="Archival etched woodcut plate beside folded heavyweight black t-shirts" loading="lazy" /></div>
           <div class="ethos-num">I.</div>
@@ -116,26 +124,7 @@
           <div class="ethos-media"><img src="/assets/images/ethos/heavyweight-charity.jpg" alt="Heavyweight 6.1 oz garment-dyed jet-black and washed charcoal cotton shirts" loading="lazy" /></div>
           <div class="ethos-num">III.</div>
           <h3>Heavyweight Cotton · Printed in Canada</h3>
-          <p>Soft, broken-in 6.1 oz Comfort Colors 1717 cotton with matte DTG ink. Designed, printed, and shipped free across Canada—no border delays or duties.</p>
-        </div>
-      </div>
-    </section>
-<section class="section" id="story">
-      <div class="story-grid reveal">
-        <div>
-          <div class="section-kicker">Behind MARROW</div>
-          <h2 class="section-title">About MARROW</h2>
-        </div>
-        <div class="story-body">
-          <p>
-            MARROW is a small Canadian dark art apparel company. Everything is designed and printed in Canada on heavyweight cotton in limited runs that retire permanently once they rotate&nbsp;out.
-          </p>
-          <p>
-            We focus on small, deliberate collections rather than chasing fast trends or disposable graphics. Each shirt is made to wear well, age well, and stay in your rotation for&nbsp;years.
-          </p>
-          <p>
-            Some of the artwork looks brutal on the surface, but there is never a hidden religious or political agenda underneath it. The imagery is purely aesthetic, built out of a genuine love for dark art and careful&nbsp;craftsmanship.
-          </p>
+          <p>Soft, broken-in 6.1 oz Comfort Colors 1717 cotton with matte DTG ink. Designed, printed, and shipped free across Canada with no border delays or duties.</p>
         </div>
       </div>
     </section>
@@ -170,40 +159,31 @@
   <footer class="site-footer">
     <div>© 2026 MARROW · Designed &amp; Printed in Canada · Free Shipping Canada-Wide</div>
     <div class="footer-links">
-      <a href="#story">About</a>
-      <a href="#returns">Exchanges</a>
       <a href="/verify/">Verify Code</a>
-      <a href="mailto:hello@marrowart.com">hello@marrow<span class="brand-art">art</span>.com</a>
+      <a href="mailto:hello@marrowart.com">hello@<span class="brand-art">marrow</span>art.com</a>
     </div>
   </footer>
 
-  <!-- Minimal Hamburger Navigation Drawer -->
-  <div class="drawer-backdrop" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation Menu">
-    <div class="drawer-panel nav-drawer-panel">
-      <div class="drawer-head">
-        <h3>Menu</h3>
-        <button class="btn-ghost" id="menu-close" type="button" aria-label="Close menu">Close</button>
-      </div>
-      <nav class="drawer-nav" aria-label="Site Navigation">
-        <a href="#plates" class="drawer-nav-link">Current Collection</a>
-        <a href="#ethos" class="drawer-nav-link">How It Works</a>
-        <a href="#story" class="drawer-nav-link">About MARROW</a>
-        <a href="#returns" class="drawer-nav-link">Exchanges &amp; Returns</a>
-        <a href="/verify/" class="drawer-nav-link">Verify Code</a>
+  <!-- Compact Floating Navigation Popover (v136 Option 04) -->
+  <div class="nav-popover-backdrop" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <div class="nav-popover-panel">
+      <nav class="nav-popover-links" aria-label="Site Navigation">
+        <a href="#plates" class="drawer-nav-link nav-pop-link is-primary"><span class="nav-pop-num">01</span><span class="nav-pop-label">Current Collection</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#about" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">02</span><span class="nav-pop-label">About MARROW</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#returns" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">03</span><span class="nav-pop-label">Exchanges &amp; Returns</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/verify/" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">04</span><span class="nav-pop-label">Verify Code</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </nav>
-      <div class="drawer-waitlist" id="waitlist">
-        <div class="drawer-waitlist-label">Early Access</div>
-        <form class="verify-form" id="waitlist-form">
-          <input class="verify-input" type="email" required placeholder="your@email.com" style="text-transform:none;" aria-label="Email Address" />
-          <button class="btn-primary" type="submit">Join</button>
+      <div class="nav-popover-waitlist" id="waitlist">
+        <div class="nav-popover-kicker">Early Access</div>
+        <form class="nav-popover-form" id="waitlist-form">
+          <input class="nav-popover-input" type="email" required placeholder="your@email.com" aria-label="Email Address" />
+          <button class="nav-popover-join" type="submit">Join</button>
         </form>
         <div id="waitlist-msg" style="display:none;color:#4fd1b8;font-size:11px;margin-top:8px;"></div>
       </div>
-      <div class="drawer-foot">
-        <div class="drawer-row" style="margin-bottom:0;">
-          <span>Contact</span>
-          <a href="mailto:hello@marrowart.com" style="color:var(--ink);">hello@marrow<span class="brand-art">art</span>.com</a>
-        </div>
+      <div class="nav-popover-foot">
+        <a href="mailto:hello@marrowart.com" class="nav-popover-email">hello@<span class="brand-art">marrow</span>art.com</a>
+        <div class="nav-popover-origin">Printed in Canada <svg class="maple-leaf-icon" viewBox="0 0 24 24" aria-label="Canada" role="img"><path d="M12 1.5L13.7 5.2L15.9 4.2L14.9 9.2L18 7.1L17.4 9.1L21.4 8.7L19.6 11.4L21 12.6L16.2 15.6L16.9 17.5L12.7 16.9V22.5H11.3V16.9L7.1 17.5L7.8 15.6L3 12.6L4.4 11.4L2.6 8.7L6.6 9.1L6 7.1L9.1 9.2L8.1 4.2L10.3 5.2Z"/></svg></div>
       </div>
     </div>
   </div>
@@ -218,7 +198,11 @@
         </div>
         <div class="modal-media-bar">
           <button class="btn-ghost" id="modal-prev" type="button" aria-label="Previous plate">← Prev</button>
-          <button class="btn-ghost" id="modal-toggle" type="button">Inspect Artwork</button>
+          <div class="modal-view-tabs" role="tablist" aria-label="Product views">
+            <button class="modal-view-tab active" data-view="model" type="button" role="tab" aria-selected="true">Model</button>
+            <button class="modal-view-tab" data-view="plate" type="button" role="tab" aria-selected="false">Artwork</button>
+            <button class="modal-view-tab" data-view="detail" type="button" role="tab" aria-selected="false">Detail</button>
+          </div>
           <button class="btn-ghost" id="modal-next" type="button" aria-label="Next plate">Next →</button>
         </div>
       </div>

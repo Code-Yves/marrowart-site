@@ -160,42 +160,60 @@
     if (grid) {
       grid.innerHTML = "";
       editions.forEach(function (ed, idx) {
-        const card = document.createElement("article");
-        card.className = "plate-card reveal";
-        card.style.transitionDelay = (idx % 3) * 55 + "ms";
-        card.setAttribute("tabindex", "0");
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", ed.title);
+        const detailSrc = ed.detailImg || ("/assets/images/details/plate-" + ed.num + ".jpg");
+        const row = document.createElement("article");
+        row.className = "exhibition-row reveal";
+        row.style.transitionDelay = Math.min(idx, 3) * 45 + "ms";
 
-        let statusHtml;
+        let statusHtml = "";
         if (IS_RETIRED) {
-          statusHtml = '<span class="sold-out">Retired · ' + ed.minted + " Made</span>";
+          statusHtml = '<span class="exhibition-status sold-out">Retired · ' + ed.minted + " Made</span>";
         } else if (ed.minted > 0) {
-          statusHtml = "<span>" + ed.minted + " Minted</span>";
-        } else {
-          statusHtml = "";
+          statusHtml = '<span class="exhibition-status">' + ed.minted + " Minted</span>";
         }
 
-        card.innerHTML =
-          '<div class="plate-media">' +
-          '  <img src="' + ed.img + '" alt="' + ed.title + '" loading="lazy" />' +
-          "</div>" +
-          '<div class="plate-info">' +
-          '  <div class="plate-top" style="margin-bottom:0;">' +
-          '    <span class="plate-name"><span class="plate-num">' + ed.num + "</span>" + ed.name + "</span>" +
-          '    <span class="plate-price">' + fmtPrice(ed.cad) + "</span>" +
-          "  </div>" +
-          (statusHtml ? '<div class="plate-sub" style="margin-top:4px;">' + statusHtml + "</div>" : "") +
-          "</div>";
+        row.innerHTML =
+          '<div class="exhibition-triptych">' +
+          '  <button class="exhibition-tile" data-view="model" type="button" aria-label="' + ed.title + ' — On Model">' +
+          '    <img src="' + ed.img + '" alt="' + ed.title + ' on model" loading="lazy" />' +
+          '    <span class="exhibition-tile-label">01 · On Model</span>' +
+          '  </button>' +
+          '  <button class="exhibition-tile" data-view="plate" type="button" aria-label="' + ed.title + ' — Full Artwork">' +
+          '    <img src="' + ed.plateImg + '" alt="' + ed.title + ' full artwork" loading="lazy" />' +
+          '    <span class="exhibition-tile-label is-art">02 · Full Artwork</span>' +
+          '  </button>' +
+          '  <button class="exhibition-tile" data-view="detail" type="button" aria-label="' + ed.title + ' — Fabric Detail">' +
+          '    <img src="' + detailSrc + '" alt="' + ed.title + ' fabric print close-up" loading="lazy" />' +
+          '    <span class="exhibition-tile-label">03 · Fabric Detail</span>' +
+          '  </button>' +
+          '</div>' +
+          '<div class="exhibition-meta">' +
+          '  <div class="exhibition-meta-left">' +
+          '    <span class="exhibition-num">' + ed.num + '</span>' +
+          '    <h3 class="exhibition-name">' + ed.name + '</h3>' +
+          statusHtml +
+          '  </div>' +
+          '  <div class="exhibition-meta-right">' +
+          '    <span class="exhibition-price">' + fmtPrice(ed.cad) + '</span>' +
+          '    <button class="exhibition-cta" type="button">Select Size</button>' +
+          '  </div>' +
+          '</div>';
 
-        card.addEventListener("click", function () { openModal(idx); });
-        card.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            openModal(idx);
-          }
+        row.querySelectorAll(".exhibition-tile").forEach(function (tile) {
+          tile.addEventListener("click", function () {
+            openModal(idx, tile.getAttribute("data-view") || "model");
+          });
         });
-        grid.appendChild(card);
+        const ctaBtn = row.querySelector(".exhibition-cta");
+        if (ctaBtn) {
+          ctaBtn.addEventListener("click", function () { openModal(idx, "model"); });
+        }
+        const nameEl = row.querySelector(".exhibition-meta-left");
+        if (nameEl) {
+          nameEl.style.cursor = "pointer";
+          nameEl.addEventListener("click", function () { openModal(idx, "model"); });
+        }
+        grid.appendChild(row);
       });
       observeReveals();
     }
@@ -212,17 +230,37 @@
     }
   }
 
-  function openModal(idx) {
+  let activeModalView = "model";
+
+  function setModalView(viewName) {
+    if (activeIdx === null) return;
+    const ed = editions[activeIdx];
+    if (!ed) return;
+    activeModalView = viewName || "model";
+    showingPlate = activeModalView !== "model";
+    const mMedia = document.getElementById("modal-media");
+    if (mMedia) mMedia.classList.toggle("is-artwork", showingPlate);
+    const detailSrc = ed.detailImg || ("/assets/images/details/plate-" + ed.num + ".jpg");
+    const imgSrc = activeModalView === "plate" ? ed.plateImg : (activeModalView === "detail" ? detailSrc : ed.img);
+    const mImg = document.getElementById("modal-img");
+    if (mImg) {
+      mImg.src = imgSrc;
+      mImg.alt = ed.title + " (" + activeModalView + ")";
+    }
+    document.querySelectorAll(".modal-view-tab").forEach(function (tab) {
+      const isMatch = tab.getAttribute("data-view") === activeModalView;
+      tab.classList.toggle("active", isMatch);
+      tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+  }
+
+  function openModal(idx, initialView) {
     activeIdx = (idx + editions.length) % editions.length;
-    showingPlate = false;
     const ed = editions[activeIdx];
     const backdrop = document.getElementById("plate-modal");
     if (!backdrop || !ed) return;
 
-    const mMedia = document.getElementById("modal-media");
-    if (mMedia) mMedia.classList.remove("is-artwork");
-    document.getElementById("modal-img").src = ed.img;
-    document.getElementById("modal-img").alt = ed.title;
+    setModalView(initialView || "model");
     document.getElementById("modal-kicker").textContent =
       "MARROW ARCHIVE · EDITION " + ed.num + "/" + String(editions.length).padStart(2, "0");
     document.getElementById("modal-title").textContent = ed.name;
@@ -231,7 +269,6 @@
     document.getElementById("modal-garment").textContent =
       "Comfort Colors 1717 · 6.1 oz garment-dyed " + ed.garment + " cotton (soft broken-in fit)";
     document.getElementById("modal-ship").textContent = REGIONS[currentRegion].shipNote;
-    document.getElementById("modal-toggle").textContent = "Inspect Artwork";
 
     const serialSpec = document.getElementById("modal-serial-spec");
     if (serialSpec) {
@@ -326,7 +363,12 @@
       document.body.style.overflow = "";
       if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", "false");
     }
-    if (menuOpenBtn) menuOpenBtn.addEventListener("click", openMenu);
+    if (menuOpenBtn) {
+      menuOpenBtn.addEventListener("click", function () {
+        if (navDrawer && navDrawer.classList.contains("open")) closeMenu();
+        else openMenu();
+      });
+    }
     if (menuCloseBtn) menuCloseBtn.addEventListener("click", closeMenu);
     if (navDrawer) {
       navDrawer.addEventListener("click", function (ev) {
@@ -375,18 +417,11 @@
       }
     });
 
-    const toggleBtn = document.getElementById("modal-toggle");
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", function () {
-        if (activeIdx === null) return;
-        const ed = editions[activeIdx];
-        showingPlate = !showingPlate;
-        const mMedia = document.getElementById("modal-media");
-        if (mMedia) mMedia.classList.toggle("is-artwork", showingPlate);
-        document.getElementById("modal-img").src = showingPlate ? ed.plateImg : ed.img;
-        toggleBtn.textContent = showingPlate ? "Shirt View" : "Inspect Artwork";
+    document.querySelectorAll(".modal-view-tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        setModalView(tab.getAttribute("data-view") || "model");
       });
-    }
+    });
 
     document.querySelectorAll(".size-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
