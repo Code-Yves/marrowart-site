@@ -3576,3 +3576,24 @@ img {
   opacity: 1;
   transform: scale(1.34);
 }
+
+
+/* ==========================================================================
+   v158 Remove Colliding Horizontal Lines Around Bottom Utility Cards & Footer
+   ========================================================================== */
+#about.section-about-unified {
+  border-bottom: none;
+  padding-bottom: 18px;
+}
+
+.utility-cards-section {
+  border-top: none !important;
+  border-bottom: none !important;
+  padding-top: 0;
+  padding-bottom: 36px;
+}
+
+.site-footer.site-footer-minimal {
+  border-top: none;
+  padding-top: 12px;
+}
