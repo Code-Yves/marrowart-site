@@ -2109,3 +2109,138 @@ img {
 
 
 
+
+
+/* ==========================================================================
+   v134 Panoramic Cropped Artwork Hero Banner (Shroud of Quiet Blood)
+   ========================================================================== */
+.hero.hero-masthead.hero-banner-v2 {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hero-banner-v2 .masthead-banner-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(360px, 34vw, 468px);
+  padding: 64px 44px 58px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  background: #060608;
+}
+
+.hero-banner-v2 .masthead-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 42%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hero-banner-v2 .masthead-banner-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 6, 8, 0.88) 0%, rgba(6, 6, 8, 0.72) 28%, rgba(6, 6, 8, 0.28) 54%, rgba(6, 6, 8, 0.04) 76%),
+    linear-gradient(180deg, rgba(6, 6, 8, 0.42) 0%, rgba(6, 6, 8, 0) 14%, rgba(6, 6, 8, 0) 84%, rgba(6, 6, 8, 0.52) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-banner-v2 .masthead-foreground {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+}
+
+.hero-banner-v2 .masthead-kicker {
+  justify-content: flex-start;
+  margin: 0 0 22px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: #bab6b0;
+}
+
+.hero-banner-v2 .masthead-title {
+  font-family: var(--serif);
+  font-size: clamp(50px, 6.8vw, 98px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  color: #eeeae4;
+  margin: 0;
+  text-shadow: 0 3px 26px rgba(6, 6, 8, 0.82);
+}
+
+.hero-banner-v2 .masthead-title em {
+  font-style: italic;
+  color: #e4dfd8;
+}
+
+.hero-banner-v2 .masthead-spec-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline);
+  padding: 0 44px;
+}
+
+.hero-banner-v2 .masthead-spec-bar .spec-cell {
+  padding: 16px 0;
+  border-right: none;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.hero-banner-v2 .masthead-spec-bar .spec-cell:first-child {
+  text-align: left;
+}
+
+.hero-banner-v2 .masthead-spec-bar .spec-cell:nth-child(2) {
+  text-align: center;
+}
+
+.hero-banner-v2 .masthead-spec-bar .spec-cell:last-child {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .hero-banner-v2 .masthead-banner-stage {
+    min-height: 300px;
+    padding: 44px 20px 42px;
+  }
+  .hero-banner-v2 .masthead-banner-img {
+    object-position: 74% 38%;
+  }
+  .hero-banner-v2 .masthead-banner-stage::after {
+    background:
+      linear-gradient(90deg, rgba(6, 6, 8, 0.92) 0%, rgba(6, 6, 8, 0.72) 48%, rgba(6, 6, 8, 0.24) 85%),
+      linear-gradient(180deg, rgba(6, 6, 8, 0.45) 0%, rgba(6, 6, 8, 0) 18%, rgba(6, 6, 8, 0) 82%, rgba(6, 6, 8, 0.55) 100%);
+  }
+  .hero-banner-v2 .masthead-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    margin-bottom: 14px;
+  }
+  .hero-banner-v2 .masthead-title {
+    font-size: clamp(40px, 11vw, 56px);
+  }
+  .hero-banner-v2 .masthead-spec-bar {
+    padding: 0 12px;
+    grid-template-columns: 1.35fr 1fr 0.95fr;
+  }
+  .hero-banner-v2 .masthead-spec-bar .spec-cell {
+    padding: 12px 4px;
+    font-size: clamp(7.5px, 2vw, 9.5px);
+    letter-spacing: clamp(0.04em, 0.2vw, 0.12em);
+  }
+}
