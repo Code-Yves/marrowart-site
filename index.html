@@ -107,25 +107,25 @@
         </div>
       </div>
 
-      <div class="ethos-grid about-ethos-grid" id="ethos">
-        <div class="ethos-card reveal">
-          <div class="ethos-media"><img src="/assets/images/ethos/rotating-archive.jpg" alt="Archival etched woodcut plate beside folded heavyweight black t-shirts" loading="lazy" /></div>
-          <div class="ethos-num">I.</div>
-          <h3>Rotating Archive</h3>
-          <p>Each design is available only while it is in the active collection. As new artwork rotates in, older prints retire permanently and are never reprinted.</p>
-        </div>
-        <div class="ethos-card reveal">
-          <div class="ethos-media"><img src="/assets/images/ethos/serial-provenance.jpg" alt="Inside-neck MARROW logo and crimson SERIAL NO. 667 authenticity stamp" loading="lazy" /></div>
-          <div class="ethos-num">II.</div>
-          <h3>Unique Serial Provenance</h3>
-          <p>Every shirt carries a unique sequential inside-neck serial stamp. Verify your piece—and how many of that colorway have been made—anytime at <code>marrow<span class="brand-art">art</span>.com/verify</code>.</p>
-        </div>
-        <div class="ethos-card reveal">
-          <div class="ethos-media"><img src="/assets/images/ethos/heavyweight-charity.jpg" alt="Heavyweight 6.1 oz garment-dyed jet-black and washed charcoal cotton shirts" loading="lazy" /></div>
-          <div class="ethos-num">III.</div>
-          <h3>Heavyweight Cotton · Printed in Canada</h3>
-          <p>Soft, broken-in 6.1 oz Comfort Colors 1717 cotton with matte DTG ink. Designed, printed, and shipped free across Canada with no border delays or duties.</p>
-        </div>
+      <div class="about-pillars-grid" id="ethos">
+        <article class="about-pillar-card reveal">
+          <div class="about-pillar-media">
+            <img src="/assets/images/ethos/rotating-archive.jpg" alt="Archival etched woodcut plate beside folded heavyweight black t-shirts" loading="lazy" />
+          </div>
+          <div class="about-pillar-body">
+            <div class="about-pillar-kicker"><span class="about-pillar-num">I.</span> Rotating Archive</div>
+            <p>Each design is available only while it is in the active collection. As new artwork rotates in, older prints retire permanently and are never reprinted.</p>
+          </div>
+        </article>
+        <article class="about-pillar-card reveal">
+          <div class="about-pillar-media">
+            <img src="/assets/images/ethos/serial-provenance.jpg" alt="Inside-neck MARROW logo and crimson SERIAL NO. 667 authenticity stamp" loading="lazy" />
+          </div>
+          <div class="about-pillar-body">
+            <div class="about-pillar-kicker"><span class="about-pillar-num">II.</span> Unique Serial Provenance</div>
+            <p>Every shirt carries a unique sequential inside-neck serial stamp. Verify your piece and how many were made anytime below or at <a href="#footer-verify" class="about-pillar-link">marrow<span class="brand-art">art</span>.com/verify</a>.</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -156,11 +156,23 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div>© 2026 MARROW · Designed &amp; Printed in Canada · Free Shipping Canada-Wide</div>
-    <div class="footer-links">
-      <a href="/verify/">Verify Code</a>
-      <a href="mailto:hello@marrowart.com">hello@<span class="brand-art">marrow</span>art.com</a>
+  <footer class="site-footer site-footer-v2" id="footer-verify">
+    <div class="footer-verify-block">
+      <div class="footer-verify-head">
+        <span class="footer-verify-kicker">Verify Authenticity</span>
+        <span class="footer-verify-sub">Enter your inside-neck serial code directly below</span>
+      </div>
+      <form class="footer-verify-form" id="verify-form">
+        <input class="footer-verify-input" id="verify-input" type="text" required autocomplete="off" spellcheck="false" placeholder="MRW-0101-007-KMPG" aria-label="Inside-neck serial code" />
+        <button class="footer-verify-btn" type="submit">Verify</button>
+      </form>
+      <div class="verify-result footer-verify-result" id="verify-result" style="display:none;" aria-live="polite"></div>
+    </div>
+    <div class="footer-bottom-row">
+      <div>© 2026 MARROW · Designed &amp; Printed in Canada · Free Shipping Canada-Wide</div>
+      <div class="footer-links">
+        <a href="mailto:hello@marrowart.com">hello@<span class="brand-art">marrow</span>art.com</a>
+      </div>
     </div>
   </footer>
 
@@ -171,7 +183,7 @@
         <a href="#plates" class="drawer-nav-link nav-pop-link is-primary"><span class="nav-pop-num">01</span><span class="nav-pop-label">Current Collection</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="#about" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">02</span><span class="nav-pop-label">About MARROW</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="#returns" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">03</span><span class="nav-pop-label">Exchanges &amp; Returns</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="/verify/" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">04</span><span class="nav-pop-label">Verify Code</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#footer-verify" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">04</span><span class="nav-pop-label">Verify Code</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </nav>
       <div class="nav-popover-waitlist" id="waitlist">
         <div class="nav-popover-kicker">Early Access</div>

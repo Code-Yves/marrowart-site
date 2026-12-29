@@ -161,59 +161,43 @@
       grid.innerHTML = "";
       editions.forEach(function (ed, idx) {
         const detailSrc = ed.detailImg || ("/assets/images/details/plate-" + ed.num + ".jpg");
-        const row = document.createElement("article");
-        row.className = "exhibition-row reveal";
-        row.style.transitionDelay = Math.min(idx, 3) * 45 + "ms";
+        const card = document.createElement("article");
+        card.className = "plate-card plate-card-hover-detail reveal";
+        card.style.transitionDelay = (idx % 2) * 55 + "ms";
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", ed.title);
 
-        let statusHtml = "";
+        let statusHtml;
         if (IS_RETIRED) {
-          statusHtml = '<span class="exhibition-status sold-out">Retired · ' + ed.minted + " Made</span>";
+          statusHtml = '<span class="sold-out">Retired · ' + ed.minted + " Made</span>";
         } else if (ed.minted > 0) {
-          statusHtml = '<span class="exhibition-status">' + ed.minted + " Minted</span>";
+          statusHtml = "<span>" + ed.minted + " Minted</span>";
+        } else {
+          statusHtml = "";
         }
 
-        row.innerHTML =
-          '<div class="exhibition-triptych">' +
-          '  <button class="exhibition-tile" data-view="model" type="button" aria-label="' + ed.title + ' — On Model">' +
-          '    <img src="' + ed.img + '" alt="' + ed.title + ' on model" loading="lazy" />' +
-          '    <span class="exhibition-tile-label">01 · On Model</span>' +
-          '  </button>' +
-          '  <button class="exhibition-tile" data-view="plate" type="button" aria-label="' + ed.title + ' — Full Artwork">' +
-          '    <img src="' + ed.plateImg + '" alt="' + ed.title + ' full artwork" loading="lazy" />' +
-          '    <span class="exhibition-tile-label is-art">02 · Full Artwork</span>' +
-          '  </button>' +
-          '  <button class="exhibition-tile" data-view="detail" type="button" aria-label="' + ed.title + ' — Fabric Detail">' +
-          '    <img src="' + detailSrc + '" alt="' + ed.title + ' fabric print close-up" loading="lazy" />' +
-          '    <span class="exhibition-tile-label">03 · Fabric Detail</span>' +
-          '  </button>' +
-          '</div>' +
-          '<div class="exhibition-meta">' +
-          '  <div class="exhibition-meta-left">' +
-          '    <span class="exhibition-num">' + ed.num + '</span>' +
-          '    <h3 class="exhibition-name">' + ed.name + '</h3>' +
-          statusHtml +
-          '  </div>' +
-          '  <div class="exhibition-meta-right">' +
-          '    <span class="exhibition-price">' + fmtPrice(ed.cad) + '</span>' +
-          '    <button class="exhibition-cta" type="button">Select Size</button>' +
-          '  </div>' +
-          '</div>';
+        card.innerHTML =
+          '<div class="plate-media plate-media-swap">' +
+          '  <img class="plate-img-main" src="' + ed.img + '" alt="' + ed.title + '" loading="lazy" />' +
+          '  <img class="plate-img-hover" src="' + detailSrc + '" alt="' + ed.title + ' fabric print detail" loading="lazy" aria-hidden="true" />' +
+          "</div>" +
+          '<div class="plate-info">' +
+          '  <div class="plate-top" style="margin-bottom:0;">' +
+          '    <span class="plate-name"><span class="plate-num">' + ed.num + "</span>" + ed.name + "</span>" +
+          '    <span class="plate-price">' + fmtPrice(ed.cad) + "</span>" +
+          "  </div>" +
+          (statusHtml ? '<div class="plate-sub" style="margin-top:4px;">' + statusHtml + "</div>" : "") +
+          "</div>";
 
-        row.querySelectorAll(".exhibition-tile").forEach(function (tile) {
-          tile.addEventListener("click", function () {
-            openModal(idx, tile.getAttribute("data-view") || "model");
-          });
+        card.addEventListener("click", function () { openModal(idx, "model"); });
+        card.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openModal(idx, "model");
+          }
         });
-        const ctaBtn = row.querySelector(".exhibition-cta");
-        if (ctaBtn) {
-          ctaBtn.addEventListener("click", function () { openModal(idx, "model"); });
-        }
-        const nameEl = row.querySelector(".exhibition-meta-left");
-        if (nameEl) {
-          nameEl.style.cursor = "pointer";
-          nameEl.addEventListener("click", function () { openModal(idx, "model"); });
-        }
-        grid.appendChild(row);
+        grid.appendChild(card);
       });
       observeReveals();
     }
