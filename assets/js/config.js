@@ -11,7 +11,7 @@ window.MARROW_CONFIG = {
   checkoutMode: "waitlist",
 
   // Contact email for pre-launch reservation / support fallbacks
-  contactEmail: "hello@marrowart.com",
+  contactEmail: "hey@marrowart.com",
 
   // --- OPTION A: SHOPIFY CART PERMALINK (Recommended for multi-shirt bags) ---
   // 1. Set checkoutMode: "shopify"

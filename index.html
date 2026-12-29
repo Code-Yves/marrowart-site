@@ -71,7 +71,7 @@
         <div class="masthead-foreground">
           <div class="hero-status masthead-kicker">
             <svg class="maple-leaf-icon maple-leaf-breathing" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L13.7 5.2L15.9 4.2L14.9 9.2L18 7.1L17.4 9.1L21.4 8.7L19.6 11.4L21 12.6L16.2 15.6L16.9 17.5L12.7 16.9V22.5H11.3V16.9L7.1 17.5L7.8 15.6L3 12.6L4.4 11.4L2.6 8.7L6.6 9.1L6 7.1L9.1 9.2L8.1 4.2L10.3 5.2Z"/></svg>
-            <span>Printed in Canada</span>
+            <span>Canadian Made</span>
           </div>
           <h1 class="masthead-title">Heavy art.<br /><em>Limited runs.</em></h1>
         </div>
@@ -129,50 +129,49 @@
       </div>
     </section>
 
-    <section class="section section-policy" id="returns">
-      <details class="policy-details reveal">
-        <summary class="policy-summary">
-          <div class="policy-summary-left">
-            <span class="policy-title">Exchanges &amp; Returns</span>
-            <span class="policy-brief">Free size exchanges ($5 CAD shipping) · Free defect replacements</span>
-          </div>
-          <span class="policy-toggle">
-            <span class="label-open">Expand +</span>
-            <span class="label-close">Close −</span>
-          </span>
-        </summary>
-        <div class="policy-body">
-          <p>
-            <strong>Free Size Exchanges ($5 CAD Shipping):</strong> Need a different size? Reach out within <strong>30 days</strong> of delivery for a free size exchange on unworn, unwashed shirts—you only cover <strong>$5 CAD</strong> toward shipping.
-          </p>
-          <p>
-            <strong>Damaged or Misprinted Pieces:</strong> If anything arrives damaged or with a print defect, email us a quick photo and we'll replace it at no cost.
-          </p>
-          <p>
-            <strong>Returns:</strong> Because every shirt is printed to order with an individual serial number, we don't offer general refunds—just easy size exchanges or free replacements if anything arrives wrong. Email <a href="mailto:hello@marrowart.com?subject=MARROW%20Size%20Exchange" style="color:var(--ink);border-bottom:1px solid var(--hairline-strong);">hello@marrow<span class="brand-art">art</span>.com</a> with your order number to start an exchange.
-          </p>
-        </div>
-      </details>
+    <section class="section utility-cards-section" aria-label="Store Policy and Authenticity Verification">
+      <div class="utility-cards-grid">
+        <article class="utility-card reveal" id="returns">
+          <div class="utility-card-kicker">Store Policy</div>
+          <h2 class="utility-card-title">Exchanges &amp; Returns</h2>
+          <p class="utility-card-sub">Free size exchanges ($5 CAD shipping) · Free defect replacements</p>
+          <details class="utility-policy-details">
+            <summary class="utility-policy-btn">
+              <span class="label-open">Read Policy +</span>
+              <span class="label-close">Close −</span>
+            </summary>
+            <div class="utility-policy-body">
+              <p>
+                <strong>Free Size Exchanges ($5 CAD Shipping):</strong> Need a different size? Reach out within <strong>30 days</strong> of delivery for a free size exchange on unworn, unwashed shirts. You only cover <strong>$5 CAD</strong> toward shipping.
+              </p>
+              <p>
+                <strong>Damaged or Misprinted Pieces:</strong> If anything arrives damaged or with a print defect, email us a quick photo and we will replace it at no cost.
+              </p>
+              <p>
+                <strong>Returns:</strong> Because every shirt is printed to order with an individual serial number, we do not offer general refunds, just easy size exchanges or free replacements if anything arrives wrong. Email <a href="mailto:hey@marrowart.com?subject=MARROW%20Size%20Exchange" class="about-pillar-link">hey@<span class="brand-art">marrow</span>art.com</a> with your order number to start an exchange.
+              </p>
+            </div>
+          </details>
+        </article>
+
+        <article class="utility-card utility-card-verify reveal" id="footer-verify">
+          <div class="utility-card-kicker">Archive Provenance</div>
+          <h2 class="utility-card-title">Verify Authenticity</h2>
+          <p class="utility-card-sub">Enter your inside-neck serial code to check edition count</p>
+          <form class="footer-verify-form utility-verify-form" id="verify-form">
+            <input class="footer-verify-input" id="verify-input" type="text" required autocomplete="off" spellcheck="false" placeholder="MRW-0101-007-KMPG" aria-label="Inside-neck serial code" />
+            <button class="footer-verify-btn" type="submit">Verify</button>
+          </form>
+          <div class="verify-result footer-verify-result" id="verify-result" style="display:none;" aria-live="polite"></div>
+        </article>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer site-footer-v2" id="footer-verify">
-    <div class="footer-verify-block">
-      <div class="footer-verify-head">
-        <span class="footer-verify-kicker">Verify Authenticity</span>
-        <span class="footer-verify-sub">Enter your inside-neck serial code directly below</span>
-      </div>
-      <form class="footer-verify-form" id="verify-form">
-        <input class="footer-verify-input" id="verify-input" type="text" required autocomplete="off" spellcheck="false" placeholder="MRW-0101-007-KMPG" aria-label="Inside-neck serial code" />
-        <button class="footer-verify-btn" type="submit">Verify</button>
-      </form>
-      <div class="verify-result footer-verify-result" id="verify-result" style="display:none;" aria-live="polite"></div>
-    </div>
-    <div class="footer-bottom-row">
-      <div>© 2026 MARROW · Designed &amp; Printed in Canada · Free Shipping Canada-Wide</div>
-      <div class="footer-links">
-        <a href="mailto:hello@marrowart.com">hello@<span class="brand-art">marrow</span>art.com</a>
-      </div>
+  <footer class="site-footer site-footer-minimal">
+    <div>© 2026 MARROW · Canadian Made · Free Canadian Shipping</div>
+    <div class="footer-links">
+      <a href="mailto:hey@marrowart.com">hey@<span class="brand-art">marrow</span>art.com</a>
     </div>
   </footer>
 
@@ -194,7 +193,7 @@
         <div id="waitlist-msg" style="display:none;color:#4fd1b8;font-size:11px;margin-top:8px;"></div>
       </div>
       <div class="nav-popover-foot">
-        <a href="mailto:hello@marrowart.com" class="nav-popover-email">hello@<span class="brand-art">marrow</span>art.com</a>
+        <a href="mailto:hey@marrowart.com" class="nav-popover-email">hey@<span class="brand-art">marrow</span>art.com</a>
         <div class="nav-popover-origin">Printed in Canada <svg class="maple-leaf-icon" viewBox="0 0 24 24" aria-label="Canada" role="img"><path d="M12 1.5L13.7 5.2L15.9 4.2L14.9 9.2L18 7.1L17.4 9.1L21.4 8.7L19.6 11.4L21 12.6L16.2 15.6L16.9 17.5L12.7 16.9V22.5H11.3V16.9L7.1 17.5L7.8 15.6L3 12.6L4.4 11.4L2.6 8.7L6.6 9.1L6 7.1L9.1 9.2L8.1 4.2L10.3 5.2Z"/></svg></div>
       </div>
     </div>

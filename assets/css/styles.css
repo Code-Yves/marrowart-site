@@ -3281,3 +3281,228 @@ img {
     padding: 18px 20px;
   }
 }
+
+
+/* ==========================================================================
+   v148 Responsive 3-Col Full Screen -> 2-Col Smaller Window -> 1-Col Mobile Grid
+   ========================================================================== */
+.section-plates .plate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.plate-card-hover-detail .plate-top {
+  gap: 10px;
+}
+
+.plate-card-hover-detail .plate-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plate-card-hover-detail .plate-price {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .section-plates .plate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 580px) {
+  .section-plates .plate-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+
+/* ==========================================================================
+   v154 Option 01 — Matched 2-Column Utility Cards (Exchanges + Verify) & Clean Footer
+   ========================================================================== */
+.utility-cards-section {
+  padding-top: 0;
+  padding-bottom: 52px;
+  border-top: none;
+}
+
+.utility-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.utility-card {
+  position: relative;
+  background: #0d0c0f;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease;
+}
+
+.utility-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.utility-card-verify {
+  border-color: rgba(201, 44, 44, 0.28);
+}
+
+.utility-card-verify::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 2px;
+  background: var(--crimson-bright);
+  pointer-events: none;
+}
+
+.utility-card-verify:hover {
+  border-color: rgba(201, 44, 44, 0.46);
+}
+
+.utility-card-kicker {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+  margin-bottom: 6px;
+}
+
+.utility-card-title {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(24px, 2.3vw, 28px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.utility-card-sub {
+  margin: 0 0 20px;
+  font-family: var(--mono);
+  font-size: 10.8px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.utility-policy-details {
+  width: 100%;
+}
+
+.utility-policy-btn {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: rgba(17, 17, 21, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.utility-policy-btn::-webkit-details-marker {
+  display: none;
+}
+
+.utility-policy-btn:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(28, 28, 34, 0.98);
+  color: #fff;
+}
+
+.utility-policy-details .label-close {
+  display: none;
+}
+
+.utility-policy-details[open] .label-open {
+  display: none;
+}
+
+.utility-policy-details[open] .label-close {
+  display: inline;
+}
+
+.utility-policy-details[open] .utility-policy-btn {
+  border-color: rgba(201, 44, 44, 0.55);
+  color: #fff;
+}
+
+.utility-policy-body {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.utility-policy-body p {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.68;
+  color: rgba(236, 232, 226, 0.78);
+}
+
+.utility-policy-body strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.utility-verify-form {
+  max-width: 100%;
+}
+
+.utility-verify-form .footer-verify-input,
+.utility-verify-form .footer-verify-btn {
+  border-radius: 6px;
+}
+
+.site-footer.site-footer-minimal {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .utility-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .utility-card {
+    padding: 22px 20px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer.site-footer-minimal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

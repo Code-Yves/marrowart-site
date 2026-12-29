@@ -490,7 +490,7 @@
           }
         }
 
-        const email = CFG.contactEmail || "hello@marrowart.com";
+        const email = CFG.contactEmail || "hey@marrowart.com";
         const summary = bag.map(function (item) {
           const ed = editions[item.idx];
           return ed ? "Plate " + ed.roman + " — " + ed.name + " (" + ed.garment + ", Size " + item.size + ")" : "";
@@ -556,7 +556,7 @@
             .catch(function () {
               if (msg) {
                 msg.style.display = "block"; msg.style.color = "#e05252";
-                msg.innerHTML = 'Could not submit right now. Email <a href="mailto:' + (CFG.contactEmail || "hello@marrowart.com") + '" style="color:var(--ink);text-decoration:underline;">' + (CFG.contactEmail || "hello@marrowart.com").replace(/marrowart\.com/i, 'marrow<span class="brand-art">art</span>.com') + "</a>.";
+                msg.innerHTML = 'Could not submit right now. Email <a href="mailto:' + (CFG.contactEmail || "hey@marrowart.com") + '" style="color:var(--ink);text-decoration:underline;">' + (CFG.contactEmail || "hey@marrowart.com").replace(/marrowart\.com/i, '<span class="brand-art">marrow</span>art.com') + "</a>.";
               }
             })
             .finally(function () {
