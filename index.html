@@ -79,6 +79,10 @@
     </section>
 
     <section class="section section-plates" id="plates">
+            <div class="collection-index-bar">
+        <div class="collection-index-left"><span class="collection-index-dot" aria-hidden="true"></span>Heavyweight T-Shirts</div>
+        <div class="collection-index-right"><span id="active-editions-count">12</span> Active · 6.1 oz Cotton · Free CA Shipping</div>
+      </div>
       <div class="plate-grid" id="plate-grid"></div>
     </section>
 
@@ -201,37 +205,36 @@
 
   <!-- Plate Inspection Modal -->
   <div class="modal-backdrop" id="plate-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
+    <div class="modal-card modal-filmstrip">
       <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">×</button>
       <div class="modal-media" id="modal-media">
         <div class="modal-img-wrap">
           <img id="modal-img" src="" alt="" />
         </div>
-        <div class="modal-media-bar">
-          <button class="btn-ghost" id="modal-prev" type="button" aria-label="Previous plate">← Prev</button>
-          <div class="modal-view-tabs" role="tablist" aria-label="Product views">
-            <button class="modal-view-tab active" data-view="model" type="button" role="tab" aria-selected="true">Model</button>
-            <button class="modal-view-tab" data-view="plate" type="button" role="tab" aria-selected="false">Artwork</button>
-            <button class="modal-view-tab" data-view="detail" type="button" role="tab" aria-selected="false">Detail</button>
+        <div class="modal-filmstrip-bar">
+          <button class="modal-strip-nav" id="modal-prev" type="button" aria-label="Previous edition">← Prev</button>
+          <div class="modal-thumbs" role="tablist" aria-label="Product views">
+            <button class="modal-view-tab modal-thumb active" data-view="plate" type="button" role="tab" aria-selected="true" aria-label="Artwork view">
+              <img id="modal-thumb-plate" src="" alt="Artwork" />
+            </button>
+            <button class="modal-view-tab modal-thumb" data-view="model" type="button" role="tab" aria-selected="false" aria-label="Model view">
+              <img id="modal-thumb-model" src="" alt="Model" />
+            </button>
+            <button class="modal-view-tab modal-thumb" data-view="detail" type="button" role="tab" aria-selected="false" aria-label="Fabric detail view">
+              <img id="modal-thumb-detail" src="" alt="Fabric detail" />
+            </button>
           </div>
-          <button class="btn-ghost" id="modal-next" type="button" aria-label="Next plate">Next →</button>
+          <button class="modal-strip-nav" id="modal-next" type="button" aria-label="Next edition">Next →</button>
         </div>
       </div>
       <div class="modal-body">
-        <div>
+        <div class="modal-top-block">
           <div class="modal-kicker" id="modal-kicker"></div>
           <h3 id="modal-title"></h3>
           <div class="modal-price" id="modal-price"></div>
           <p class="modal-desc" id="modal-desc"></p>
-          <ul class="spec-list">
-            <li id="modal-garment"></li>
-            <li id="modal-serial-spec">Unique sequential inside-neck serial stamp (verifiable anytime at marrow<span class="brand-art">art</span>.com/verify)</li>
-            <li id="modal-ship"></li>
-            <li>Free size exchanges — just $5 CAD shipping</li>
-            <li>Retired permanently as new art rotates in · Never reprinted</li>
-          </ul>
-        </div>
-        <div>
+
+          <div class="modal-size-label">Size (Soft Broken-In Fit)</div>
           <div class="size-row" role="group" aria-label="Select Size">
             <button class="size-btn" data-size="S" type="button">S</button>
             <button class="size-btn" data-size="M" type="button">M</button>
@@ -239,8 +242,27 @@
             <button class="size-btn" data-size="XL" type="button">XL</button>
             <button class="size-btn" data-size="2XL" type="button">2XL</button>
           </div>
-          <button class="btn-primary" id="modal-claim" type="button" style="width:100%;">Add to Bag · Size L</button>
+          <button class="btn-primary modal-cta-crimson" id="modal-claim" type="button">Add to Bag · Size L · $48 CAD</button>
         </div>
+
+        <dl class="modal-spec-rows">
+          <div class="modal-spec-row">
+            <dt>Garment</dt>
+            <dd id="modal-garment"></dd>
+          </div>
+          <div class="modal-spec-row">
+            <dt>Authenticity</dt>
+            <dd id="modal-serial-spec">Serialized inside-neck stamp (verify)</dd>
+          </div>
+          <div class="modal-spec-row">
+            <dt>Edition</dt>
+            <dd id="modal-edition-spec">Limited run · Permanently retired</dd>
+          </div>
+          <div class="modal-spec-row">
+            <dt>Exchanges</dt>
+            <dd>Free 30-day size exchanges ($5 CAD)</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </div>

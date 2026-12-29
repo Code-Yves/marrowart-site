@@ -54,7 +54,7 @@
   function fmtPrice(cad) {
     const r = REGIONS[currentRegion];
     const val = Math.round(cad * r.rate);
-    return r.symbol + val + " " + r.code;
+    return r.symbol + val + " " + (r.currency || r.code);
   }
 
   let revealObserver = null;
@@ -178,9 +178,8 @@
         }
 
         card.innerHTML =
-          '<div class="plate-media plate-media-swap">' +
-          '  <img class="plate-img-main" src="' + detailSrc + '" alt="' + ed.title + ' artwork on cotton" loading="lazy" />' +
-          '  <img class="plate-img-hover" src="' + ed.img + '" alt="' + ed.title + ' on model" loading="lazy" aria-hidden="true" />' +
+          '<div class="plate-media plate-media-gallery">' +
+          '  <img class="plate-img-art" src="' + ed.plateImg + '" alt="' + ed.title + '" loading="lazy" />' +
           "</div>" +
           '<div class="plate-info">' +
           '  <div class="plate-top" style="margin-bottom:0;">' +
@@ -190,11 +189,11 @@
           (statusHtml ? '<div class="plate-sub" style="margin-top:4px;">' + statusHtml + "</div>" : "") +
           "</div>";
 
-        card.addEventListener("click", function () { openModal(idx, "model"); });
+        card.addEventListener("click", function () { openModal(idx, "plate"); });
         card.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter" || ev.key === " ") {
             ev.preventDefault();
-            openModal(idx, "model");
+            openModal(idx, "plate");
           }
         });
         grid.appendChild(card);
@@ -244,34 +243,48 @@
     const backdrop = document.getElementById("plate-modal");
     if (!backdrop || !ed) return;
 
-    setModalView(initialView || "model");
-    document.getElementById("modal-kicker").textContent =
-      "MARROW ARCHIVE · EDITION " + ed.num + "/" + String(editions.length).padStart(2, "0");
-    document.getElementById("modal-title").textContent = ed.name;
-    document.getElementById("modal-price").textContent = fmtPrice(ed.cad) + " · Free Canadian Shipping";
-    document.getElementById("modal-desc").textContent = ed.desc;
-    document.getElementById("modal-garment").textContent =
-      "Comfort Colors 1717 · 6.1 oz garment-dyed " + ed.garment + " cotton (soft broken-in fit)";
-    document.getElementById("modal-ship").textContent = REGIONS[currentRegion].shipNote;
+    const detailSrc = ed.detailImg || ("/assets/images/details/plate-" + ed.num + ".jpg");
+    const tPlate = document.getElementById("modal-thumb-plate");
+    const tModel = document.getElementById("modal-thumb-model");
+    const tDetail = document.getElementById("modal-thumb-detail");
+    if (tPlate) { tPlate.src = ed.plateImg; tPlate.alt = ed.name + " artwork"; }
+    if (tModel) { tModel.src = ed.img; tModel.alt = ed.name + " on model"; }
+    if (tDetail) { tDetail.src = detailSrc; tDetail.alt = ed.name + " fabric detail"; }
+
+    setModalView(initialView || activeModalView || "plate");
+    const kickerEl = document.getElementById("modal-kicker");
+    if (kickerEl) kickerEl.textContent = "MARROW ARCHIVE  ·  " + ed.num + " / " + String(editions.length).padStart(2, "0");
+    const titleEl = document.getElementById("modal-title");
+    if (titleEl) titleEl.textContent = ed.name;
+    const priceEl = document.getElementById("modal-price");
+    if (priceEl) priceEl.textContent = fmtPrice(ed.cad) + "  ·  Free Canadian Shipping";
+    const descEl = document.getElementById("modal-desc");
+    if (descEl) descEl.textContent = ed.desc;
+    const garmentEl = document.getElementById("modal-garment");
+    if (garmentEl) garmentEl.textContent = "6.1 oz Comfort Colors 1717 · " + ed.garment;
+    const shipEl = document.getElementById("modal-ship");
+    if (shipEl) shipEl.textContent = REGIONS[currentRegion].shipNote;
 
     const serialSpec = document.getElementById("modal-serial-spec");
     if (serialSpec) {
       if (IS_RETIRED) {
-        serialSpec.textContent = "Permanently retired · " + ed.minted + " serialized pieces ever made";
+        serialSpec.textContent = "Retired · " + ed.minted + " serialized pieces made";
       } else if (ed.minted > 0) {
-        serialSpec.textContent = "Unique inside-neck serial stamp · " + ed.minted + " minted so far (retires permanently when new art rotates in)";
+        serialSpec.textContent = "Serialized neck stamp · " + ed.minted + " minted";
       } else {
-        serialSpec.innerHTML = 'Unique sequential inside-neck serial stamp (verifiable anytime at marrow<span class="brand-art">art</span>.com/verify)';
+        serialSpec.textContent = "Serialized inside-neck stamp (verify)";
       }
     }
 
     const claimBtn = document.getElementById("modal-claim");
-    if (!IS_RETIRED) {
-      claimBtn.disabled = false;
-      claimBtn.textContent = "Add to Bag · Size " + activeSize;
-    } else {
-      claimBtn.disabled = true;
-      claimBtn.textContent = "Archive Permanently Retired";
+    if (claimBtn) {
+      if (!IS_RETIRED) {
+        claimBtn.disabled = false;
+        claimBtn.textContent = "Add to Bag  ·  Size " + activeSize + "  ·  " + fmtPrice(ed.cad);
+      } else {
+        claimBtn.disabled = true;
+        claimBtn.textContent = "Archive Permanently Retired";
+      }
     }
 
     backdrop.classList.add("open");
@@ -414,7 +427,7 @@
           b.classList.toggle("active", b === btn);
         });
         if (activeIdx !== null && !IS_RETIRED) {
-          document.getElementById("modal-claim").textContent = "Add to Bag · Size " + activeSize;
+          document.getElementById("modal-claim").textContent = "Add to Bag  ·  Size " + activeSize + "  ·  " + fmtPrice(editions[activeIdx].cad);
         }
       });
     });
@@ -623,4 +636,9 @@
       }
     });
   })();
+})();
+
+(function(){
+  const activeCntEl = document.getElementById("active-editions-count");
+  if (activeCntEl && Array.isArray(window.MARROW_EDITIONS)) activeCntEl.textContent = String(window.MARROW_EDITIONS.length).padStart(2, "0");
 })();
