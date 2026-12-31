@@ -283,7 +283,7 @@
     const descEl = document.getElementById("modal-desc");
     if (descEl) descEl.textContent = edDesc(ed);
     const garmentEl = document.getElementById("modal-garment");
-    if (garmentEl) garmentEl.textContent = "AS Colour 5001 · 180 GSM · " + edGarment(ed);
+    if (garmentEl) garmentEl.textContent = t("100% Combed Cotton · ", "100 % coton peigné · ") + edGarment(ed);
     const shipEl = document.getElementById("modal-ship");
     if (shipEl) shipEl.textContent = REGIONS[currentRegion].shipNote;
 
