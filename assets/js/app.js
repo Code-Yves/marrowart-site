@@ -506,37 +506,55 @@
       });
     }
 
-    // Waitlist form (inside hamburger drawer)
-    const waitlistForm = document.getElementById("waitlist-form");
-    if (waitlistForm) {
-      waitlistForm.addEventListener("submit", function (ev) {
+    function bindWaitlistForm(formEl, msgEl, sourceLabel, successEn, successFr) {
+      if (!formEl) return;
+      formEl.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        const input = waitlistForm.querySelector('input[type="email"]');
-        const submitBtn = waitlistForm.querySelector('button[type="submit"]');
-        const msg = document.getElementById("waitlist-msg");
+        const input = formEl.querySelector('input[type="email"]');
+        const submitBtn = formEl.querySelector('button[type="submit"]');
+        const origLabel = submitBtn ? submitBtn.textContent : "";
         const userEmail = input ? input.value.trim() : "";
         if (!userEmail) return;
 
         if (CFG.waitlistEndpoint) {
-          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Joining..."; }
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = t("Sending...", "Envoi..."); }
           fetch(CFG.waitlistEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ email: userEmail, region: currentRegion, source: "marrowart.com" })
+            body: JSON.stringify({
+              email: userEmail,
+              language: IS_FR ? "FR-CA" : "EN-CA",
+              source: sourceLabel,
+              page: window.location.href,
+              _subject: "New MARROW Waitlist Signup",
+              _template: "table",
+              _captcha: "false"
+            })
           })
             .then(function (res) {
               if (!res.ok) throw new Error("Request failed");
-              if (msg) { msg.style.display = "block"; msg.style.color = "#4fd1b8"; msg.textContent = t("You're on the MARROW early-access list.", "Vous êtes inscrit sur la liste d’accès prioritaire MARROW."); }
-              waitlistForm.reset();
+              return res.json().catch(function () { return {}; });
+            })
+            .then(function () {
+              if (msgEl) {
+                msgEl.style.display = "block";
+                msgEl.style.color = "#4fd1b8";
+                msgEl.textContent = t(successEn, successFr);
+              }
+              formEl.reset();
             })
             .catch(function () {
-              if (msg) {
-                msg.style.display = "block"; msg.style.color = "#e05252";
-                msg.innerHTML = 'Could not submit right now. Email <a href="mailto:' + (CFG.contactEmail || "hey@marrowart.com") + '" style="color:var(--ink);text-decoration:underline;">' + (CFG.contactEmail || "hey@marrowart.com").replace(/marrowart\.com/i, '<span class="brand-art">marrow</span>art.com') + "</a>.";
+              const contact = CFG.contactEmail || "hey@marrowart.com";
+              if (msgEl) {
+                msgEl.style.display = "block";
+                msgEl.style.color = "#e05252";
+                msgEl.innerHTML = t("Could not submit right now. Email ", "Impossible d’envoyer pour l’instant. Écrivez à ") +
+                  '<a href="mailto:' + contact + '" style="color:var(--ink);text-decoration:underline;">' +
+                  contact.replace(/marrowart\.com/i, '<span class="brand-art">marrow</span>art.com') + "</a>.";
               }
             })
             .finally(function () {
-              if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Join"; }
+              if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origLabel; }
             });
           return;
         }
@@ -546,14 +564,32 @@
           if (list.indexOf(userEmail) === -1) list.push(userEmail);
           localStorage.setItem("marrow_waitlist_v1", JSON.stringify(list));
         } catch (e) {}
-        if (msg) {
-          msg.style.display = "block";
-          msg.style.color = "#4fd1b8";
-          msg.textContent = t("You're on the early-access list.", "Vous êtes inscrit sur la liste d’accès prioritaire.");
+        if (msgEl) {
+          msgEl.style.display = "block";
+          msgEl.style.color = "#4fd1b8";
+          msgEl.textContent = t(successEn, successFr);
         }
-        waitlistForm.reset();
+        formEl.reset();
       });
     }
+
+    // Waitlist form (inside hamburger drawer)
+    bindWaitlistForm(
+      document.getElementById("waitlist-form"),
+      document.getElementById("waitlist-msg"),
+      "marrowart.com — Menu Early Access",
+      "You're on the MARROW early-access list.",
+      "Vous êtes inscrit sur la liste d’accès prioritaire MARROW."
+    );
+
+    // Archive Dispatch homepage drop-alert signup
+    bindWaitlistForm(
+      document.getElementById("dispatch-form"),
+      document.getElementById("dispatch-msg"),
+      "marrowart.com — Homepage Archive Dispatch",
+      "Subscribed — you’ll be notified before editions retire.",
+      "Inscrit — vous serez averti avant le retrait des éditions."
+    );
 
     // Optional Charity Partner badge from config.js
     const partnerEl = document.getElementById("charity-partner-line");
@@ -619,28 +655,6 @@
           setModalView(order[next]);
         }
       }, { passive: true });
-    }
-
-    // Archive Dispatch homepage drop-alert signup
-    const dForm = document.getElementById("dispatch-form");
-    if (dForm) {
-      dForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        const inp = dForm.querySelector('input[type="email"]');
-        const msg = document.getElementById("dispatch-msg");
-        const email = inp ? inp.value.trim() : "";
-        if (!email) return;
-        try {
-          const list = JSON.parse(localStorage.getItem("marrow_waitlist_v1") || "[]");
-          if (list.indexOf(email) === -1) list.push(email);
-          localStorage.setItem("marrow_waitlist_v1", JSON.stringify(list));
-        } catch (e) {}
-        if (msg) {
-          msg.style.display = "block";
-          msg.textContent = t("Subscribed — you’ll be notified before editions retire.", "Inscrit — vous serez averti avant le retrait des éditions.");
-        }
-        dForm.reset();
-      });
     }
 
     // Dedicated Product Page (/editions/... & /fr/editions/...) interactive controls
