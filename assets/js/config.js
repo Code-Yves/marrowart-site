@@ -34,7 +34,7 @@ window.MARROW_CONFIG = {
   // --- WAITLIST FORM ENDPOINT ---
   // Paste a Formspree (https://formspree.io/f/xxxxxxxx), Basin, or Google Apps Script URL.
   // Leave blank to use local confirmation + one-click email fallback.
-  waitlistEndpoint: "https://formsubmit.co/ajax/hey@marrowart.com",
+  waitlistEndpoint: "",
 
   // --- LIVE MINTED COUNTS PER PLATE ---
   // Optional internal order counters per active edition

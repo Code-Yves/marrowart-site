@@ -501,7 +501,7 @@
           "&body=" + encodeURIComponent("Hi MARROW,\n\nPlease notify me as soon as checkout opens for:\n" + summary + "\n\nShipping region: " + currentRegion + "\n");
         if (msg) {
           msg.style.display = "block";
-          msg.innerHTML = '' + t('Online checkout opens shortly. ', 'La caisse en ligne ouvre sous peu. ') + '<a href="' + mailto + '" style="color:var(--ink);text-decoration:underline;">' + t('Email to reserve your bag</a> or join Early Access in the menu.', 'Écrivez-nous pour réserver votre sac</a> ou inscrivez-vous à l’accès prioritaire dans le menu.') + '';
+          msg.innerHTML = '' + t('Online checkout opens shortly. ', 'La caisse en ligne ouvre sous peu. ') + '<a href="' + mailto + '" style="color:var(--ink);text-decoration:underline;">' + t('Email to reserve your bag</a>.', 'Écrivez-nous pour réserver votre sac</a>.') + '';
         }
       });
     }
