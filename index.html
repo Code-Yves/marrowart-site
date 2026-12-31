@@ -1,58 +1,531 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARROW | Heavy Art. Limited Runs.</title>
-  <meta name="description" content="Heavy art. Limited runs. MARROW limited-run heavyweight t-shirts printed in Canada. Each shirt carries a unique inside-neck serial number and is never reprinted once retired. Free tracked shipping across Canada." />
+  <meta name="theme-color" content="#0c0c0e" />
+  <title>MARROW — Limited-Run Dark Art Graphic T-Shirts | Printed in Canada</title>
+  <meta name="description" content="Heavy art. Limited runs. Limited-run 6.1 oz heavyweight dark-art graphic t-shirts printed in Canada. Individually serialized inside the neck and never reprinted once retired. Free tracked shipping across Montreal and Canada." />
   <link rel="canonical" href="https://marrowart.com/" />
+  <link rel="alternate" hreflang="en-CA" href="https://marrowart.com/" />
+  <link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/" />
+  <link rel="alternate" hreflang="x-default" href="https://marrowart.com/" />
 
-  <!-- Favicons -->
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Open Graph / Social -->
+  <link rel="preload" as="image" href="/assets/images/hero-banner.webp" type="image/webp" fetchpriority="high" />
+
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:locale:alternate" content="fr_CA" />
   <meta property="og:site_name" content="MARROW" />
   <meta property="og:url" content="https://marrowart.com/" />
-  <meta property="og:title" content="MARROW | Heavy Art. Limited Runs." />
-  <meta property="og:description" content="Heavy art. Limited runs. Limited-run heavyweight t-shirts printed in Canada · Individually serialized · Retired permanently when new art rotates in. Free tracked shipping across Canada." />
+  <meta property="og:title" content="MARROW — Limited-Run Dark Art Graphic T-Shirts | Printed in Canada" />
+  <meta property="og:description" content="Heavy art. Limited runs. Limited-run 6.1 oz heavyweight dark-art graphic t-shirts printed in Canada. Individually serialized inside the neck and never reprinted once retired. Free tracked shipping across Montreal and Canada." />
   <meta property="og:image" content="https://marrowart.com/assets/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://marrowart.com/" />
-  <meta name="twitter:title" content="MARROW | Heavy Art. Limited Runs." />
-  <meta name="twitter:description" content="Heavy art. Limited runs. Heavyweight t-shirts printed in Canada. Unique serial inside every neck, never reprinted once retired." />
+  <meta name="twitter:title" content="MARROW — Limited-Run Dark Art Graphic T-Shirts | Printed in Canada" />
+  <meta name="twitter:description" content="Heavy art. Limited runs. Limited-run 6.1 oz heavyweight dark-art graphic t-shirts printed in Canada. Individually serialized inside the neck and never reprinted once retired. Free tracked shipping across Montreal and Canada." />
   <meta name="twitter:image" content="https://marrowart.com/assets/images/og-image.jpg" />
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=189" />
 
-  <link rel="stylesheet" href="/assets/css/styles.css" />
-
-  <!-- Structured Data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "MARROW",
-    "url": "https://marrowart.com",
-    "logo": "https://marrowart.com/assets/images/logo-white.png",
-    "slogan": "Heavy art. Limited runs.",
-    "description": "Independent Canadian dark-art apparel archive releasing rotating, individually serialized heavyweight t-shirt drops that are never reprinted."
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ClothingStore",
+      "name": "MARROW",
+      "url": "https://marrowart.com/",
+      "logo": "https://marrowart.com/assets/images/logo-white.png",
+      "image": "https://marrowart.com/assets/images/og-image.jpg",
+      "priceRange": "$48 CAD",
+      "areaServed": [
+        "CA",
+        "Montreal",
+        "Quebec"
+      ],
+      "description": "Heavy art. Limited runs. Limited-run 6.1 oz heavyweight dark-art graphic t-shirts printed in Canada. Individually serialized inside the neck and never reprinted once retired. Free tracked shipping across Montreal and Canada."
+    },
+    {
+      "@type": "WebSite",
+      "name": "MARROW",
+      "url": "https://marrowart.com/",
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "ItemList",
+      "name": "MARROW Active Collection",
+      "numberOfItems": 12,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://marrowart.com/editions/01-pirouette-in-ash/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Pirouette in Ash",
+            "description": "Raw gallery oil ballerina en pointe inside a smoky diagonal spotlight framed by hanging iron hooks and a jagged crimson MARROW crest on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-01.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/01-pirouette-in-ash/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://marrowart.com/editions/02-the-butchers-familiar/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — The Butcher's Familiar",
+            "description": "Gnarled crimson storefront window displaying five staring eyes on porcelain plates beneath hanging butcher hooks and a jagged crimson MARROW crest on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-02.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/02-the-butchers-familiar/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://marrowart.com/editions/03-still-water-dead-stag/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Still Water, Dead Stag",
+            "description": "Mourning oil study of a crouching figure reflected in dark water as a submerged skeletal stag beneath an oxidized crimson MARROW crest on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-03.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/03-still-water-dead-stag/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://marrowart.com/editions/07-portrait-in-red-ash/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Portrait in Red Ash",
+            "description": "Raw oil-impasto portrait dissolving organically into heavyweight jet-black cotton beneath an oxidized blood-crimson MARROW crest.",
+            "image": "https://marrowart.com/assets/images/plates/plate-101.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/07-portrait-in-red-ash/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://marrowart.com/editions/114-wheel-of-hooks/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Wheel of Hooks",
+            "description": "Shadow ballerina silhouette en pointe in crimson slippers inside a fractured iron wheel hung with butcher hooks and dried crimson drips beneath a jagged MARROW crest on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-114.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/114-wheel-of-hooks/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://marrowart.com/editions/192-vertical-melt/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Vertical Melt",
+            "description": "Double-exposure ghostly stag portrait with weeping crimson-streaked eyes and dark antlers rising into a jagged crimson MARROW crest on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-192.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/192-vertical-melt/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://marrowart.com/editions/198-oxblood-shroud/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Oxblood Shroud",
+            "description": "Haunting monochrome chalk-and-soot veiled portrait cut by a raw diagonal oxblood impasto slash beneath the crimson MARROW crest on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-198.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/198-oxblood-shroud/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://marrowart.com/editions/251-winter-hare/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Winter Hare",
+            "description": "Double-exposure ghostly winter hare portrait with a delicate dried-crimson forehead cross and blood-splattered neck beneath a jagged crimson MARROW crest on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-251.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/251-winter-hare/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "url": "https://marrowart.com/editions/396-curtain-of-threads/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Curtain of Threads",
+            "description": "Veiled marionette dancer suspended by crimson threads above a cracked blood-red stage floor encircled by dark thorns beneath a jagged MARROW crest on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-396.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/396-curtain-of-threads/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "url": "https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Caretaker of the Ribbed Nave",
+            "description": "Chalk-chiaroscuro ribcage-vaulted gothic cathedral nave hung with iron hooks and a suspended crimson heart as a solitary hooded caretaker mops the blood-streaked flagstones on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-397.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "url": "https://marrowart.com/editions/402-picnic-by-the-briars/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — Picnic by the Briars",
+            "description": "Uncanny folk woodcut of a stitched-mask gardener in a crimson headscarf serving dripping berry tart to an oblivious vintage picnic couple beneath a willow tree on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-402.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/402-picnic-by-the-briars/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "url": "https://marrowart.com/editions/403-the-apothecarys-delivery/",
+          "item": {
+            "@type": "Product",
+            "name": "MARROW — The Apothecary's Delivery",
+            "description": "Uncanny folk woodcut of a stitched-mask village apothecary pedaling a vintage bicycle with a wicker basket of crimson tincture bottles, wildflowers, and a blood-edged hatchet on heavyweight jet black cotton.",
+            "image": "https://marrowart.com/assets/images/plates/plate-403.jpg",
+            "brand": {
+              "@type": "Brand",
+              "name": "MARROW"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://marrowart.com/editions/403-the-apothecarys-delivery/",
+              "priceCurrency": "CAD",
+              "price": "48.00",
+              "availability": "https://schema.org/InStock",
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": "0",
+                  "currency": "CAD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "CA"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do MARROW t-shirts fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We print on garment-dyed 6.1 oz Comfort Colors 1717 heavyweight cotton — a soft, broken-in, slightly relaxed boxy fit. Full inch and centimetre measurements are inside every product card."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is shipping free to Montreal and across Canada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every order ships from Canada with free tracked Canadian shipping to Montreal, Quebec, and all provinces — with zero duties or customs fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are retired artworks ever reprinted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. MARROW runs a rotating archive: once an edition rotates out to make room for new artwork, it is permanently retired and never reprinted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the inside-neck serial number work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every shirt is stamped inside the collar with a unique sequential code (e.g. MRW-0101-007-KMPG) that verifies your piece and edition count anytime at marrowart.com/verify/."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#plates">Skip to collection</a>
   <header class="site-header">
     <div class="header-inner header-inner-right">
       <div class="header-controls">
+        <a class="lang-switch" href="/fr/" hreflang="fr-CA" aria-label="Passer en français">FR</a>
         <button class="bag-btn" id="bag-open" type="button" aria-label="Open Bag">
           <span>Bag</span><span class="bag-sep" aria-hidden="true">·</span><span class="bag-count" id="bag-count">0</span>
         </button>
@@ -67,7 +540,7 @@
   <main>
     <section class="hero hero-masthead hero-banner-v2">
       <div class="masthead-stage masthead-banner-stage">
-        <img class="masthead-banner-img" src="/assets/images/hero-banner.jpg" alt="" aria-hidden="true" fetchpriority="high" />
+        <picture><source type="image/webp" srcset="/assets/images/hero-banner-480.webp 480w, /assets/images/hero-banner-800.webp 800w, /assets/images/hero-banner.webp 2880w" sizes="100vw" /><img class="masthead-banner-img" src="/assets/images/hero-banner.jpg" alt="" width="2880" height="1004" decoding="async" fetchpriority="high" aria-hidden="true" /></picture>
         <div class="masthead-foreground">
           <div class="hero-status masthead-kicker">
             <svg class="maple-leaf-icon maple-leaf-breathing" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L13.7 5.2L15.9 4.2L14.9 9.2L18 7.1L17.4 9.1L21.4 8.7L19.6 11.4L21 12.6L16.2 15.6L16.9 17.5L12.7 16.9V22.5H11.3V16.9L7.1 17.5L7.8 15.6L3 12.6L4.4 11.4L2.6 8.7L6.6 9.1L6 7.1L9.1 9.2L8.1 4.2L10.3 5.2Z"/></svg>
@@ -79,33 +552,98 @@
     </section>
 
     <section class="section section-plates" id="plates">
-            <div class="collection-index-bar">
+      <div class="collection-index-bar">
         <div class="collection-index-left"><span class="collection-index-dot" aria-hidden="true"></span>Heavyweight T-Shirts</div>
         <div class="collection-index-right"><span id="active-editions-count">12</span> Active · 6.1 oz Cotton · Free CA Shipping</div>
       </div>
-      <div class="plate-grid" id="plate-grid"></div>
+      <div class="plate-grid" id="plate-grid">
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Pirouette in Ash">
+          <a class="plate-card-link" href="/editions/01-pirouette-in-ash/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-01-480.webp 480w, /assets/images/plates/plate-01-800.webp 800w, /assets/images/plates/plate-01.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-01.jpg" alt="Pirouette in Ash — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">01</span>Pirouette in Ash</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — The Butcher's Familiar">
+          <a class="plate-card-link" href="/editions/02-the-butchers-familiar/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-02-480.webp 480w, /assets/images/plates/plate-02-800.webp 800w, /assets/images/plates/plate-02.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-02.jpg" alt="The Butcher's Familiar — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">02</span>The Butcher's Familiar</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Still Water, Dead Stag">
+          <a class="plate-card-link" href="/editions/03-still-water-dead-stag/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-03-480.webp 480w, /assets/images/plates/plate-03-800.webp 800w, /assets/images/plates/plate-03.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-03.jpg" alt="Still Water, Dead Stag — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">03</span>Still Water, Dead Stag</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Portrait in Red Ash">
+          <a class="plate-card-link" href="/editions/07-portrait-in-red-ash/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-101-480.webp 480w, /assets/images/plates/plate-101-800.webp 800w, /assets/images/plates/plate-101.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-101.jpg" alt="Portrait in Red Ash — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">04</span>Portrait in Red Ash</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Wheel of Hooks">
+          <a class="plate-card-link" href="/editions/114-wheel-of-hooks/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-114-480.webp 480w, /assets/images/plates/plate-114-800.webp 800w, /assets/images/plates/plate-114.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-114.jpg" alt="Wheel of Hooks — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">05</span>Wheel of Hooks</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Vertical Melt">
+          <a class="plate-card-link" href="/editions/192-vertical-melt/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-192-480.webp 480w, /assets/images/plates/plate-192-800.webp 800w, /assets/images/plates/plate-192.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-192.jpg" alt="Vertical Melt — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">06</span>Vertical Melt</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Oxblood Shroud">
+          <a class="plate-card-link" href="/editions/198-oxblood-shroud/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-198-480.webp 480w, /assets/images/plates/plate-198-800.webp 800w, /assets/images/plates/plate-198.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-198.jpg" alt="Oxblood Shroud — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">07</span>Oxblood Shroud</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Winter Hare">
+          <a class="plate-card-link" href="/editions/251-winter-hare/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-251-480.webp 480w, /assets/images/plates/plate-251-800.webp 800w, /assets/images/plates/plate-251.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-251.jpg" alt="Winter Hare — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">08</span>Winter Hare</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Curtain of Threads">
+          <a class="plate-card-link" href="/editions/396-curtain-of-threads/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-396-480.webp 480w, /assets/images/plates/plate-396-800.webp 800w, /assets/images/plates/plate-396.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-396.jpg" alt="Curtain of Threads — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">09</span>Curtain of Threads</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Caretaker of the Ribbed Nave">
+          <a class="plate-card-link" href="/editions/397-caretaker-of-the-ribbed-nave/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-397-480.webp 480w, /assets/images/plates/plate-397-800.webp 800w, /assets/images/plates/plate-397.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-397.jpg" alt="Caretaker of the Ribbed Nave — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">10</span>Caretaker of the Ribbed Nave</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — Picnic by the Briars">
+          <a class="plate-card-link" href="/editions/402-picnic-by-the-briars/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-402-480.webp 480w, /assets/images/plates/plate-402-800.webp 800w, /assets/images/plates/plate-402.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-402.jpg" alt="Picnic by the Briars — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">11</span>Picnic by the Briars</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+        <article class="plate-card plate-card-hover-detail reveal" tabindex="0" role="button" aria-label="MARROW — The Apothecary's Delivery">
+          <a class="plate-card-link" href="/editions/403-the-apothecarys-delivery/">
+            <div class="plate-media plate-media-gallery"><picture><source type="image/webp" srcset="/assets/images/plates/plate-403-480.webp 480w, /assets/images/plates/plate-403-800.webp 800w, /assets/images/plates/plate-403.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1080px) 46vw, 420px" /><img class="plate-img-art" src="/assets/images/plates/plate-403.jpg" alt="The Apothecary's Delivery — MARROW limited-run dark art heavyweight black t-shirt" width="1200" height="1600" loading="lazy" decoding="async" /></picture></div>
+            <div class="plate-info"><div class="plate-top" style="margin-bottom:0;"><span class="plate-name"><span class="plate-num">12</span>The Apothecary's Delivery</span><span class="plate-price">$48 CAD</span></div></div>
+          </a>
+        </article>
+      </div>
     </section>
 
     <section class="section section-about-unified" id="about">
       <div class="about-plaque reveal">
-        <img class="about-plaque-art" src="/assets/images/about-printshop.jpg" alt="MARROW underground frog t-shirt printshop etching" loading="lazy" />
+        <picture><source type="image/webp" srcset="/assets/images/about-printshop-480.webp 480w, /assets/images/about-printshop-800.webp 800w, /assets/images/about-printshop.webp 1200w" sizes="(max-width:860px) 100vw, 1080px" /><img class="about-plaque-art" src="/assets/images/about-printshop.jpg" alt="MARROW underground frog t-shirt printshop etching" width="1200" height="800" loading="lazy" decoding="async" /></picture>
         <div class="about-plaque-scrim" aria-hidden="true"></div>
         <div class="about-plaque-content">
           <div class="section-kicker">Behind MARROW</div>
           <h2 class="section-title">About MARROW</h2>
           <div class="about-plaque-body">
-            <p>
-              MARROW is a small Canadian dark art apparel company. Everything is designed and printed in Canada on heavyweight 6.1 oz cotton in limited runs that retire permanently once they rotate out, with free Canadian shipping on every&nbsp;order.
-            </p>
-            <p>
-              We focus on small, deliberate collections rather than chasing fast trends or disposable graphics. Each shirt is made to wear well, age well, and stay in your rotation for&nbsp;years.
-            </p>
-            <p>
-              Some of the artwork looks brutal on the surface, but there is never a hidden religious or political agenda underneath it. The imagery is purely aesthetic, built out of a genuine love for dark art and careful&nbsp;craftsmanship.
-            </p>
+            <p>MARROW is a small Canadian dark art apparel company. Everything is designed and printed in Canada on heavyweight 6.1 oz cotton in limited runs that retire permanently once they rotate out, with free tracked Canadian shipping to Montreal, Quebec, and every&nbsp;province.</p><p>We focus on small, deliberate collections rather than chasing fast trends or disposable graphics. Each shirt is made to wear well, age well, and stay in your rotation for&nbsp;years.</p><p>Some of the artwork looks brutal on the surface, but there is never a hidden religious or political agenda underneath it. The imagery is purely aesthetic, built out of a genuine love for dark art and careful&nbsp;craftsmanship.</p>
           </div>
           <div class="about-plaque-stamp">
-            <img class="about-plaque-mark" src="/assets/images/nav-icon.png" alt="" aria-hidden="true" />
+            <img class="about-plaque-mark" src="/assets/images/nav-icon.png" width="28" height="28" alt="" aria-hidden="true" loading="lazy" decoding="async" />
             <span>Heavyweight 6.1 oz Cotton · Free CA Shipping · Never Reprinted</span>
           </div>
         </div>
@@ -113,21 +651,17 @@
 
       <div class="about-pillars-grid" id="ethos">
         <article class="about-pillar-card reveal">
-          <div class="about-pillar-media">
-            <img src="/assets/images/ethos/rotating-archive.jpg" alt="Archival etched woodcut plate beside folded heavyweight black t-shirts" loading="lazy" />
-          </div>
+          <div class="about-pillar-media"><picture><source type="image/webp" srcset="/assets/images/ethos/rotating-archive-480.webp 480w, /assets/images/ethos/rotating-archive-800.webp 800w, /assets/images/ethos/rotating-archive.webp 1200w" sizes="(max-width:760px) 100vw, 520px" /><img src="/assets/images/ethos/rotating-archive.jpg" alt="Archival etched woodcut plate beside folded heavyweight black t-shirts" width="1200" height="900" loading="lazy" decoding="async" /></picture></div>
           <div class="about-pillar-body">
             <div class="about-pillar-kicker"><span class="about-pillar-num">I.</span> Rotating Archive</div>
             <p>Each design is available only while it is in the active collection. As new artwork rotates in, older prints retire permanently and are never reprinted.</p>
           </div>
         </article>
         <article class="about-pillar-card reveal">
-          <div class="about-pillar-media">
-            <img src="/assets/images/ethos/serial-provenance.jpg" alt="Inside-neck MARROW logo and crimson SERIAL NO. 667 authenticity stamp" loading="lazy" />
-          </div>
+          <div class="about-pillar-media"><picture><source type="image/webp" srcset="/assets/images/ethos/serial-provenance-480.webp 480w, /assets/images/ethos/serial-provenance-800.webp 800w, /assets/images/ethos/serial-provenance.webp 1200w" sizes="(max-width:760px) 100vw, 520px" /><img src="/assets/images/ethos/serial-provenance.jpg" alt="Inside-neck MARROW logo and crimson SERIAL NO. 667 authenticity stamp" width="1200" height="900" loading="lazy" decoding="async" /></picture></div>
           <div class="about-pillar-body">
             <div class="about-pillar-kicker"><span class="about-pillar-num">II.</span> Unique Serial Provenance</div>
-            <p>Every shirt carries a unique sequential inside-neck serial stamp. Verify your piece and how many were made anytime below or at <a href="#footer-verify" class="about-pillar-link">marrow<span class="brand-art">art</span>.com/verify</a>.</p>
+            <p>Every shirt carries a unique sequential inside-neck serial stamp. Verify your piece and how many were made anytime below or at <a href="/verify/" class="about-pillar-link">marrow<span class="brand-art">art</span>.com/verify</a>.</p>
           </div>
         </article>
       </div>
@@ -145,15 +679,7 @@
               <span class="label-close">Close −</span>
             </summary>
             <div class="utility-policy-body">
-              <p>
-                <strong>Free Size Exchanges ($5 CAD Shipping):</strong> Need a different size? Reach out within <strong>30 days</strong> of delivery for a free size exchange on unworn, unwashed shirts. You only cover <strong>$5 CAD</strong> toward shipping.
-              </p>
-              <p>
-                <strong>Damaged or Misprinted Pieces:</strong> If anything arrives damaged or with a print defect, email us a quick photo and we will replace it at no cost.
-              </p>
-              <p>
-                <strong>Returns:</strong> Because every shirt is printed to order with an individual serial number, we do not offer general refunds, just easy size exchanges or free replacements if anything arrives wrong. Email <a href="mailto:hey@marrowart.com?subject=MARROW%20Size%20Exchange" class="about-pillar-link">hey@<span class="brand-art">marrow</span>art.com</a> with your order number to start an exchange.
-              </p>
+              <p><strong>Free Size Exchanges ($5 CAD Shipping):</strong> Need a different size? Reach out within <strong>30 days</strong> of delivery for a free size exchange on unworn, unwashed shirts. You only cover <strong>$5 CAD</strong> toward shipping.</p><p><strong>Damaged or Misprinted Pieces:</strong> If anything arrives damaged or with a print defect, email us a quick photo and we will replace it at no cost.</p><p><strong>Returns:</strong> Because every shirt is printed to order with an individual serial number, we do not offer general refunds, just easy size exchanges or free replacements. Email <a href="mailto:hey@marrowart.com" class="about-pillar-link">hey@<span class="brand-art">marrow</span>art.com</a> with your order number.</p>
             </div>
           </details>
         </article>
@@ -170,22 +696,49 @@
         </article>
       </div>
     </section>
+
+    <section class="section-faq" id="faq" aria-label="Frequently Asked Questions">
+      <div class="section-kicker">FAQ &amp; Sizing</div>
+      <h2 class="section-title">Fit, Shipping &amp; Archive</h2>
+      <div class="faq-grid">
+        <details class="faq-item"><summary>How do MARROW t-shirts fit?</summary><p>We print on garment-dyed 6.1 oz Comfort Colors 1717 heavyweight cotton — a soft, broken-in, slightly relaxed boxy fit. Full inch and centimetre measurements are inside every product card.</p></details>
+        <details class="faq-item"><summary>Is shipping free to Montreal and across Canada?</summary><p>Yes. Every order ships from Canada with free tracked Canadian shipping to Montreal, Quebec, and all provinces — with zero duties or customs fees.</p></details>
+        <details class="faq-item"><summary>Are retired artworks ever reprinted?</summary><p>Never. MARROW runs a rotating archive: once an edition rotates out to make room for new artwork, it is permanently retired and never reprinted.</p></details>
+        <details class="faq-item"><summary>How does the inside-neck serial number work?</summary><p>Every shirt is stamped inside the collar with a unique sequential code (e.g. MRW-0101-007-KMPG) that verifies your piece and edition count anytime at marrowart.com/verify/.</p></details>
+      </div>
+
+      <div class="dispatch-bar">
+        <div class="dispatch-copy">
+          <div class="section-kicker">Archive Dispatch</div>
+          <h3>Get notified before editions retire</h3>
+          <p>New drop alerts and last-call retirement notices only. Zero spam.</p>
+        </div>
+        <div style="flex:1 1 280px;max-width:420px;">
+          <form class="dispatch-form" id="dispatch-form">
+            <input type="email" required placeholder="your@email.com" aria-label="Email address" />
+            <button type="submit">Notify Me</button>
+          </form>
+          <div id="dispatch-msg" style="display:none;color:#4fd1b8;font-size:11.5px;margin-top:8px;" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer site-footer-minimal">
     <div>© 2026 MARROW · Canadian Made · Free Canadian Shipping</div>
     <div class="footer-links">
+      <a href="/fr/" hreflang="fr-CA">Français</a>
+      <a href="/verify/">Verify</a>
       <a href="mailto:hey@marrowart.com">hey@<span class="brand-art">marrow</span>art.com</a>
     </div>
   </footer>
 
-  <!-- Compact Floating Navigation Popover (v136 Option 04) -->
   <div class="nav-popover-backdrop" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation Menu">
     <div class="nav-popover-panel">
       <nav class="nav-popover-links" aria-label="Site Navigation">
         <a href="#plates" class="drawer-nav-link nav-pop-link is-primary"><span class="nav-pop-num">01</span><span class="nav-pop-label">Current Collection</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="#about" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">02</span><span class="nav-pop-label">About MARROW</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#returns" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">03</span><span class="nav-pop-label">Exchanges &amp; Returns</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#faq" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">03</span><span class="nav-pop-label">FAQ &amp; Sizing</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="#footer-verify" class="drawer-nav-link nav-pop-link"><span class="nav-pop-num">04</span><span class="nav-pop-label">Verify Code</span><svg class="nav-pop-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </nav>
       <div class="nav-popover-waitlist" id="waitlist">
@@ -203,25 +756,24 @@
     </div>
   </div>
 
-  <!-- Plate Inspection Modal -->
   <div class="modal-backdrop" id="plate-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card modal-filmstrip">
       <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">×</button>
       <div class="modal-media" id="modal-media">
         <div class="modal-img-wrap">
-          <img id="modal-img" src="" alt="" />
+          <img id="modal-img" src="" alt="" width="1200" height="1600" decoding="async" />
         </div>
         <div class="modal-filmstrip-bar">
           <button class="modal-strip-nav" id="modal-prev" type="button" aria-label="Previous edition">← Prev</button>
           <div class="modal-thumbs" role="tablist" aria-label="Product views">
             <button class="modal-view-tab modal-thumb active" data-view="plate" type="button" role="tab" aria-selected="true" aria-label="Artwork view">
-              <img id="modal-thumb-plate" src="" alt="Artwork" />
+              <img id="modal-thumb-plate" src="" alt="Artwork" width="120" height="160" decoding="async" />
             </button>
             <button class="modal-view-tab modal-thumb" data-view="model" type="button" role="tab" aria-selected="false" aria-label="Model view">
-              <img id="modal-thumb-model" src="" alt="Model" />
+              <img id="modal-thumb-model" src="" alt="Model" width="120" height="160" decoding="async" />
             </button>
             <button class="modal-view-tab modal-thumb" data-view="detail" type="button" role="tab" aria-selected="false" aria-label="Fabric detail view">
-              <img id="modal-thumb-detail" src="" alt="Fabric detail" />
+              <img id="modal-thumb-detail" src="" alt="Fabric detail" width="120" height="160" decoding="async" />
             </button>
           </div>
           <button class="modal-strip-nav" id="modal-next" type="button" aria-label="Next edition">Next →</button>
@@ -243,39 +795,36 @@
             <button class="size-btn" data-size="2XL" type="button">2XL</button>
           </div>
           <button class="btn-primary modal-cta-crimson" id="modal-claim" type="button">Add to Bag · Size L · $48 CAD</button>
+          <details class="size-guide-details">
+            <summary><span>Size Guide (Comfort Colors 1717 · in &amp; cm)</span><span>+</span></summary>
+            <table class="size-guide-table" aria-label="Comfort Colors 1717 Size Guide">
+              <thead><tr><th>Size</th><th>Chest (in / cm)</th><th>Length (in / cm)</th></tr></thead>
+              <tbody>
+                <tr><td>S</td><td>37" / 94 cm</td><td>26.5" / 67 cm</td></tr>
+                <tr><td>M</td><td>41" / 104 cm</td><td>28" / 71 cm</td></tr>
+                <tr><td>L</td><td>45" / 114 cm</td><td>29.5" / 75 cm</td></tr>
+                <tr><td>XL</td><td>49" / 124 cm</td><td>30.8" / 78 cm</td></tr>
+                <tr><td>2XL</td><td>53" / 135 cm</td><td>31.5" / 80 cm</td></tr>
+              </tbody>
+            </table>
+          </details>
         </div>
 
         <dl class="modal-spec-rows">
-          <div class="modal-spec-row">
-            <dt>Garment</dt>
-            <dd id="modal-garment"></dd>
-          </div>
-          <div class="modal-spec-row">
-            <dt>Authenticity</dt>
-            <dd id="modal-serial-spec">Serialized inside-neck stamp (verify)</dd>
-          </div>
-          <div class="modal-spec-row">
-            <dt>Edition</dt>
-            <dd id="modal-edition-spec">Limited run · Permanently retired</dd>
-          </div>
-          <div class="modal-spec-row">
-            <dt>Exchanges</dt>
-            <dd>Free 30-day size exchanges ($5 CAD)</dd>
-          </div>
+          <div class="modal-spec-row"><dt>Garment</dt><dd id="modal-garment"></dd></div>
+          <div class="modal-spec-row"><dt>Authenticity</dt><dd id="modal-serial-spec">Serialized inside-neck stamp (verify)</dd></div>
+          <div class="modal-spec-row"><dt>Edition</dt><dd id="modal-edition-spec">Limited run · Permanently retired</dd></div>
+          <div class="modal-spec-row"><dt>Exchanges</dt><dd>Free 30-day size exchanges ($5 CAD)</dd></div>
         </dl>
       </div>
     </div>
   </div>
 
-  <!-- Full-Screen Image Lightbox -->
   <div class="img-lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Shirt View">
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close zoom">×</button>
-    <div class="lightbox-frame">
-      <img id="lightbox-img" src="" alt="" />
-    </div>
+    <div class="lightbox-frame"><img id="lightbox-img" src="" alt="" decoding="async" /></div>
   </div>
 
-  <!-- Collector Bag Drawer -->
   <div class="drawer-backdrop" id="bag-drawer" role="dialog" aria-modal="true" aria-label="Archive Bag">
     <div class="drawer-panel">
       <div class="drawer-head">
@@ -299,8 +848,8 @@
     </div>
   </div>
 
-  <script src="/assets/js/config.js"></script>
-  <script src="/assets/js/data.js"></script>
-  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/config.js?v=189" defer></script>
+  <script src="/assets/js/data.js?v=189" defer></script>
+  <script src="/assets/js/app.js?v=189" defer></script>
 </body>
 </html>

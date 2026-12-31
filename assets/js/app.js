@@ -1,6 +1,14 @@
 (function () {
   "use strict";
 
+  
+  const IS_FR = (document.documentElement.lang || "").toLowerCase().startsWith("fr") || window.location.pathname.indexOf("/fr/") === 0;
+  function edName(ed) { return (IS_FR && ed.nameFr) ? ed.nameFr : ed.name; }
+  function edDesc(ed) { return (IS_FR && ed.descFr) ? ed.descFr : ed.desc; }
+  function edGarment(ed) { return (IS_FR && ed.garmentFr) ? ed.garmentFr : ed.garment; }
+  function edUrl(ed) { return IS_FR ? (ed.urlFr || ("/fr/editions/" + ed.handle + "/")) : (ed.urlEn || ("/editions/" + ed.handle + "/")); }
+  function t(en, fr) { return IS_FR ? fr : en; }
+
   const REGIONS = {
     CA: {
       code: "CA",
@@ -98,7 +106,7 @@
     const bundleVal = document.getElementById("drawer-bundle-val");
 
     if (bag.length === 0) {
-      listEl.innerHTML = '<div style="color:var(--ash);font-size:12px;text-align:center;margin-top:40px;">Your archive bag is empty.<br/>$48 CAD each · Free Canadian shipping.</div>';
+      listEl.innerHTML = '<div style="color:var(--ash);font-size:12px;text-align:center;margin-top:40px;">' + t('Your archive bag is empty.<br/>$48 CAD each · Free Canadian shipping.', 'Votre sac d’archive est vide.<br/>48 $ CAD chacun · Livraison suivie gratuite au Canada.') + '</div>';
       if (bundleRow) bundleRow.style.display = "none";
       if (subEl) subEl.textContent = fmtPrice(0);
       if (checkoutBtn) checkoutBtn.disabled = true;
@@ -116,8 +124,8 @@
       row.innerHTML =
         '<img src="' + ed.img + '" alt="' + ed.title + '" />' +
         '<div>' +
-        '  <div class="bag-item-title">' + ed.num + " · " + ed.name + "</div>" +
-        '  <div class="bag-item-meta">' + ed.garment + " · Size " + item.size + " · " + fmtPrice(ed.cad) + "</div>" +
+        '  <div class="bag-item-title">' + ed.num + " · " + edName(ed) + "</div>" +
+        '  <div class="bag-item-meta">' + edGarment(ed) + t(" · Size ", " · Taille ") + item.size + " · " + fmtPrice(ed.cad) + "</div>" +
         "</div>" +
         '<button class="bag-remove" type="button" aria-label="Remove item">✕</button>';
       row.querySelector(".bag-remove").addEventListener("click", function () {
@@ -177,7 +185,22 @@
           statusHtml = "";
         }
 
+        const wf = ed.plateImg.replace(/\.jpg$/i, ".webp");
+        const w4 = ed.plateImg.replace(/\.jpg$/i, "-480.webp");
+        const w8 = ed.plateImg.replace(/\.jpg$/i, "-800.webp");
         card.innerHTML =
+          '<a class="plate-card-link" href="' + edUrl(ed) + '">' +
+          '<div class="plate-media plate-media-gallery">' +
+          '  <picture><source type="image/webp" srcset="' + w4 + ' 480w, ' + w8 + ' 800w, ' + wf + ' 1200w" sizes="(max-width:640px) 92vw, (max-width:1080px) 46vw, 420px" /><img class="plate-img-art" src="' + ed.plateImg + '" alt="' + edName(ed) + ' — MARROW" width="1200" height="1600" loading="lazy" decoding="async" /></picture>' +
+          "</div>" +
+          '<div class="plate-info">' +
+          '  <div class="plate-top" style="margin-bottom:0;">' +
+          '    <span class="plate-name"><span class="plate-num">' + ed.num + "</span>" + edName(ed) + "</span>" +
+          '    <span class="plate-price">' + fmtPrice(ed.cad) + "</span>" +
+          "  </div>" +
+          (statusHtml ? '<div class="plate-sub" style="margin-top:4px;">' + statusHtml + "</div>" : "") +
+          "</div></a>";
+        if (false) card.innerHTML =
           '<div class="plate-media plate-media-gallery">' +
           '  <img class="plate-img-art" src="' + ed.plateImg + '" alt="' + ed.title + '" loading="lazy" />' +
           "</div>" +
@@ -189,7 +212,7 @@
           (statusHtml ? '<div class="plate-sub" style="margin-top:4px;">' + statusHtml + "</div>" : "") +
           "</div>";
 
-        card.addEventListener("click", function () { openModal(idx, "plate"); });
+        card.addEventListener("click", function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); openModal(idx, "plate"); });
         card.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter" || ev.key === " ") {
             ev.preventDefault();
@@ -255,13 +278,13 @@
     const kickerEl = document.getElementById("modal-kicker");
     if (kickerEl) kickerEl.textContent = "MARROW ARCHIVE  ·  " + ed.num + " / " + String(editions.length).padStart(2, "0");
     const titleEl = document.getElementById("modal-title");
-    if (titleEl) titleEl.textContent = ed.name;
+    if (titleEl) titleEl.textContent = edName(ed);
     const priceEl = document.getElementById("modal-price");
-    if (priceEl) priceEl.textContent = fmtPrice(ed.cad) + "  ·  Free Canadian Shipping";
+    if (priceEl) priceEl.textContent = fmtPrice(ed.cad) + t("  ·  Free Canadian Shipping", "  ·  Livraison suivie gratuite au Canada");
     const descEl = document.getElementById("modal-desc");
-    if (descEl) descEl.textContent = ed.desc;
+    if (descEl) descEl.textContent = edDesc(ed);
     const garmentEl = document.getElementById("modal-garment");
-    if (garmentEl) garmentEl.textContent = "6.1 oz Comfort Colors 1717 · " + ed.garment;
+    if (garmentEl) garmentEl.textContent = "Comfort Colors 1717 6,1 oz · " + edGarment(ed);
     const shipEl = document.getElementById("modal-ship");
     if (shipEl) shipEl.textContent = REGIONS[currentRegion].shipNote;
 
@@ -280,7 +303,7 @@
     if (claimBtn) {
       if (!IS_RETIRED) {
         claimBtn.disabled = false;
-        claimBtn.textContent = "Add to Bag  ·  Size " + activeSize + "  ·  " + fmtPrice(ed.cad);
+        claimBtn.textContent = t("Add to Bag  ·  Size ", "Ajouter au sac  ·  Taille ") + activeSize + "  ·  " + fmtPrice(ed.cad);
       } else {
         claimBtn.disabled = true;
         claimBtn.textContent = "Archive Permanently Retired";
@@ -427,7 +450,7 @@
           b.classList.toggle("active", b === btn);
         });
         if (activeIdx !== null && !IS_RETIRED) {
-          document.getElementById("modal-claim").textContent = "Add to Bag  ·  Size " + activeSize + "  ·  " + fmtPrice(editions[activeIdx].cad);
+          document.getElementById("modal-claim").textContent = t("Add to Bag  ·  Size ", "Ajouter au sac  ·  Taille ") + activeSize + "  ·  " + fmtPrice(editions[activeIdx].cad);
         }
       });
     });
@@ -636,6 +659,82 @@
       }
     });
   })();
+
+  // v189: Horizontal swipe gestures inside Product Modal (Plate <-> Model <-> Detail)
+  document.addEventListener("DOMContentLoaded", function () {
+    const mMedia = document.getElementById("modal-media");
+    if (mMedia) {
+      let sx = 0, sy = 0;
+      const order = ["plate", "model", "detail"];
+      mMedia.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches[0]) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+      }, { passive: true });
+      mMedia.addEventListener("touchend", function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          const cur = order.indexOf(activeModalView);
+          const next = (cur + (dx < 0 ? 1 : -1) + order.length) % order.length;
+          setModalView(order[next]);
+        }
+      }, { passive: true });
+    }
+
+    // Archive Dispatch homepage drop-alert signup
+    const dForm = document.getElementById("dispatch-form");
+    if (dForm) {
+      dForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        const inp = dForm.querySelector('input[type="email"]');
+        const msg = document.getElementById("dispatch-msg");
+        const email = inp ? inp.value.trim() : "";
+        if (!email) return;
+        try {
+          const list = JSON.parse(localStorage.getItem("marrow_waitlist_v1") || "[]");
+          if (list.indexOf(email) === -1) list.push(email);
+          localStorage.setItem("marrow_waitlist_v1", JSON.stringify(list));
+        } catch (e) {}
+        if (msg) {
+          msg.style.display = "block";
+          msg.textContent = t("Subscribed — you’ll be notified before editions retire.", "Inscrit — vous serez averti avant le retrait des éditions.");
+        }
+        dForm.reset();
+      });
+    }
+
+    // Dedicated Product Page (/editions/... & /fr/editions/...) interactive controls
+    const pdpRoot = document.getElementById("pdp-root");
+    if (pdpRoot) {
+      const pdpIdx = Number(pdpRoot.getAttribute("data-edition-idx"));
+      const mainImg = document.getElementById("pdp-main-img");
+      const addBtn = document.getElementById("pdp-add-btn");
+      let pdpSize = "L";
+      pdpRoot.querySelectorAll(".pdp-thumb").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          pdpRoot.querySelectorAll(".pdp-thumb").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          if (mainImg) mainImg.src = btn.getAttribute("data-src");
+        });
+      });
+      pdpRoot.querySelectorAll(".size-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          pdpSize = btn.getAttribute("data-size") || "L";
+          pdpRoot.querySelectorAll(".size-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          if (addBtn) addBtn.textContent = t("Add to Bag  ·  Size ", "Ajouter au sac  ·  Taille ") + pdpSize + "  ·  $48 CAD";
+        });
+      });
+      if (addBtn && !isNaN(pdpIdx) && editions[pdpIdx]) {
+        addBtn.addEventListener("click", function () {
+          bag.push({ idx: pdpIdx, size: pdpSize });
+          saveBag();
+          renderBag();
+          openDrawer();
+        });
+      }
+    }
+  });
+
 })();
 
 (function(){
