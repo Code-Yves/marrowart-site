@@ -336,7 +336,7 @@
 
       box.style.borderLeftColor = "#2d9c8a";
       box.innerHTML =
-        '<div style="color:#4fd1b8;letter-spacing:0.16em;margin-bottom:6px;">✓ AUTHENTIC MARROW ARCHIVE PIECE</div>' +
+        '<div style="color:#4fd1b8;letter-spacing:0.16em;margin-bottom:6px;">' + t('✓ AUTHENTIC MARROW ARCHIVE PIECE', '✓ PIÈCE D’ARCHIVE MARROW AUTHENTIQUE') + '</div>' +
         "<div><strong>CODE:</strong> " + code + "</div>" +
         "<div><strong>DROP:</strong> " + rec.drop + "</div>" +
         "<div><strong>PLATE:</strong> " + rec.plate + " — " + rec.name + "</div>" +
@@ -346,8 +346,8 @@
     } else {
       box.style.borderLeftColor = "#b52626";
       box.innerHTML =
-        '<div style="color:#e05252;letter-spacing:0.12em;">✕ CODE NOT FOUND IN MARROW ARCHIVE</div>' +
-        '<div style="color:var(--ash);margin-top:4px;">Check the inside-neck stamp format (e.g. MRW-0101-007-KMPG).</div>';
+        '<div style="color:#e05252;letter-spacing:0.12em;">' + t('✕ CODE NOT FOUND IN MARROW ARCHIVE', '✕ CODE INTROUVABLE DANS L’ARCHIVE MARROW') + '</div>' +
+        '<div style="color:var(--ash);margin-top:4px;">' + t('Check the inside-neck stamp format (e.g. MRW-0101-007-KMPG).', 'Vérifiez le format du code imprimé au col (ex. MRW-0101-007-KMPG).') + '</div>';
     }
   }
 
@@ -537,7 +537,7 @@
           "&body=" + encodeURIComponent("Hi MARROW,\n\nPlease notify me as soon as checkout opens for:\n" + summary + "\n\nShipping region: " + currentRegion + "\n");
         if (msg) {
           msg.style.display = "block";
-          msg.innerHTML = 'Online checkout opens shortly. <a href="' + mailto + '" style="color:var(--ink);text-decoration:underline;">Email to reserve your bag</a> or join Early Access in the menu.';
+          msg.innerHTML = '' + t('Online checkout opens shortly. ', 'La caisse en ligne ouvre sous peu. ') + '<a href="' + mailto + '" style="color:var(--ink);text-decoration:underline;">' + t('Email to reserve your bag</a> or join Early Access in the menu.', 'Écrivez-nous pour réserver votre sac</a> ou inscrivez-vous à l’accès prioritaire dans le menu.') + '';
         }
       });
     }
@@ -586,7 +586,7 @@
           })
             .then(function (res) {
               if (!res.ok) throw new Error("Request failed");
-              if (msg) { msg.style.display = "block"; msg.style.color = "#4fd1b8"; msg.textContent = "You're on the MARROW early-access list."; }
+              if (msg) { msg.style.display = "block"; msg.style.color = "#4fd1b8"; msg.textContent = t("You're on the MARROW early-access list.", "Vous êtes inscrit sur la liste d’accès prioritaire MARROW."); }
               waitlistForm.reset();
             })
             .catch(function () {
@@ -609,7 +609,7 @@
         if (msg) {
           msg.style.display = "block";
           msg.style.color = "#4fd1b8";
-          msg.textContent = "You're on the early-access list.";
+          msg.textContent = t("You're on the early-access list.", "Vous êtes inscrit sur la liste d’accès prioritaire.");
         }
         waitlistForm.reset();
       });
