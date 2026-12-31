@@ -38,7 +38,6 @@
     copy.minted = Math.max(0, Number(MINTED_MAP[copy.num] || 0));
     return copy;
   });
-  const codes = window.MARROW_CODES || {};
 
   function loadSavedBag() {
     try {
@@ -284,19 +283,13 @@
     const descEl = document.getElementById("modal-desc");
     if (descEl) descEl.textContent = edDesc(ed);
     const garmentEl = document.getElementById("modal-garment");
-    if (garmentEl) garmentEl.textContent = "Comfort Colors 1717 6,1 oz · " + edGarment(ed);
+    if (garmentEl) garmentEl.textContent = "AS Colour 5001 · 180 GSM · " + edGarment(ed);
     const shipEl = document.getElementById("modal-ship");
     if (shipEl) shipEl.textContent = REGIONS[currentRegion].shipNote;
 
-    const serialSpec = document.getElementById("modal-serial-spec");
-    if (serialSpec) {
-      if (IS_RETIRED) {
-        serialSpec.textContent = "Retired · " + ed.minted + " serialized pieces made";
-      } else if (ed.minted > 0) {
-        serialSpec.textContent = "Serialized neck stamp · " + ed.minted + " minted";
-      } else {
-        serialSpec.textContent = "Serialized inside-neck stamp (verify)";
-      }
+    const careSpec = document.getElementById("modal-care-spec");
+    if (careSpec) {
+      careSpec.textContent = t("Wash inside out, cold water, air dry", "Laver à l’envers, eau froide, sécher à l’air libre");
     }
 
     const claimBtn = document.getElementById("modal-claim");
@@ -321,35 +314,6 @@
     document.body.style.overflow = "";
   }
 
-  function verifyCode(rawInput) {
-    const box = document.getElementById("verify-result");
-    if (!box) return;
-    const code = (rawInput || "").trim().toUpperCase();
-    box.style.display = "block";
-
-    const rec = codes[code];
-    if (rec) {
-      const liveMinted = Math.max(Number(MINTED_MAP[rec.plateNum] || 0), rec.serial || 1);
-      const countLine = IS_RETIRED
-        ? "<div><strong>FINAL EDITION SIZE:</strong> " + liveMinted + " EVER MADE · PERMANENTLY RETIRED</div>"
-        : "<div><strong>MINTED SO FAR:</strong> " + liveMinted + " SHIRTS (ACTIVE RUN · RETIRES WHEN NEW ART ROTATES IN)</div>";
-
-      box.style.borderLeftColor = "#2d9c8a";
-      box.innerHTML =
-        '<div style="color:#4fd1b8;letter-spacing:0.16em;margin-bottom:6px;">' + t('✓ AUTHENTIC MARROW ARCHIVE PIECE', '✓ PIÈCE D’ARCHIVE MARROW AUTHENTIQUE') + '</div>' +
-        "<div><strong>CODE:</strong> " + code + "</div>" +
-        "<div><strong>DROP:</strong> " + rec.drop + "</div>" +
-        "<div><strong>PLATE:</strong> " + rec.plate + " — " + rec.name + "</div>" +
-        "<div><strong>GARMENT:</strong> Heavyweight " + rec.garment + " Tee</div>" +
-        "<div><strong>YOUR SERIAL:</strong> " + rec.serialLabel + "</div>" +
-        countLine;
-    } else {
-      box.style.borderLeftColor = "#b52626";
-      box.innerHTML =
-        '<div style="color:#e05252;letter-spacing:0.12em;">' + t('✕ CODE NOT FOUND IN MARROW ARCHIVE', '✕ CODE INTROUVABLE DANS L’ARCHIVE MARROW') + '</div>' +
-        '<div style="color:var(--ash);margin-top:4px;">' + t('Check the inside-neck stamp format (e.g. MRW-0101-007-KMPG).', 'Vérifiez le format du code imprimé au col (ex. MRW-0101-007-KMPG).') + '</div>';
-    }
-  }
 
   document.addEventListener("DOMContentLoaded", function () {
     loadSavedBag();
@@ -541,30 +505,6 @@
         }
       });
     }
-
-    // Verify form (/verify/index.html)
-    const verifyForm = document.getElementById("verify-form");
-    const verifyInput = document.getElementById("verify-input");
-    if (verifyForm && verifyInput) {
-      verifyForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        verifyCode(verifyInput.value);
-      });
-      const params = new URLSearchParams(window.location.search);
-      const qCode = params.get("code");
-      if (qCode) {
-        verifyInput.value = qCode.toUpperCase();
-        verifyCode(qCode);
-      }
-    }
-
-    document.querySelectorAll("[data-sample-code]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const c = btn.getAttribute("data-sample-code");
-        if (verifyInput) verifyInput.value = c;
-        verifyCode(c);
-      });
-    });
 
     // Waitlist form (inside hamburger drawer)
     const waitlistForm = document.getElementById("waitlist-form");

@@ -19,24 +19,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/" />
   </url>
   <url>
-    <loc>https://marrowart.com/verify/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/verify/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/verify/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/verify/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/verify/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/verify/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/verify/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/verify/" />
-  </url>
-  <url>
     <loc>https://marrowart.com/editions/01-pirouette-in-ash/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>

@@ -37,7 +37,7 @@ window.MARROW_CONFIG = {
   waitlistEndpoint: "",
 
   // --- LIVE MINTED COUNTS PER PLATE ---
-  // Update as orders come in so /verify/ always shows collectors how many of their plate have been made
+  // Optional internal order counters per active edition
   // When Drop 02 launches, set dropStatus: "retired" to lock final counts.
   mintedByPlate: {
     "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0, "07": 0, "08": 0, "09": 0, "10": 0, "11": 0, "12": 0
