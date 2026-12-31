@@ -39,6 +39,15 @@
     return copy;
   });
 
+  function findEdition(item) {
+    if (!item) return null;
+    if (item.handle) {
+      const byH = editions.find(function (e) { return e.handle === item.handle; });
+      if (byH) return byH;
+    }
+    return (typeof item.idx === "number" && editions[item.idx]) ? editions[item.idx] : null;
+  }
+
   function loadSavedBag() {
     try {
       const saved = JSON.parse(localStorage.getItem("marrow_bag_v2") || "[]");
@@ -115,7 +124,7 @@
     let totalCad = 0;
     listEl.innerHTML = "";
     bag.forEach(function (item, bIdx) {
-      const ed = editions[item.idx];
+      const ed = findEdition(item);
       if (!ed) return;
       totalCad += ed.cad;
       const row = document.createElement("div");
@@ -423,7 +432,7 @@
     if (claimBtn) {
       claimBtn.addEventListener("click", function () {
         if (activeIdx === null || IS_RETIRED) return;
-        bag.push({ idx: activeIdx, size: activeSize });
+        bag.push({ handle: editions[activeIdx].handle, idx: activeIdx, size: activeSize });
         saveBag();
         renderGrid();
         renderBag();
@@ -454,7 +463,7 @@
           const counts = {};
           const missing = [];
           bag.forEach(function (item) {
-            const ed = editions[item.idx];
+            const ed = findEdition(item);
             if (!ed) return;
             const plateMap = (CFG.shopifyVariants || {})[ed.num] || {};
             const vid = plateMap[item.size];
@@ -472,7 +481,7 @@
         if (mode === "stripe" && CFG.stripeLinks) {
           const links = [];
           bag.forEach(function (item) {
-            const ed = editions[item.idx];
+            const ed = findEdition(item);
             if (ed && CFG.stripeLinks[ed.num]) links.push({ ed: ed, size: item.size, url: CFG.stripeLinks[ed.num] });
           });
           if (links.length === 1 && bag.length === 1) {
@@ -492,7 +501,7 @@
 
         const email = CFG.contactEmail || "hey@marrowart.com";
         const summary = bag.map(function (item) {
-          const ed = editions[item.idx];
+          const ed = findEdition(item);
           return ed ? "Plate " + ed.roman + " — " + ed.name + " (" + ed.garment + ", Size " + item.size + ")" : "";
         }).filter(Boolean).join("\n");
         const mailto =
@@ -535,7 +544,10 @@
               if (!res.ok) throw new Error("Request failed");
               return res.json().catch(function () { return {}; });
             })
-            .then(function () {
+            .then(function (data) {
+              if (data && (data.success === false || data.success === "false")) {
+                throw new Error(data.message || "FormSubmit rejected");
+              }
               if (msgEl) {
                 msgEl.style.display = "block";
                 msgEl.style.color = "#4fd1b8";
@@ -582,14 +594,6 @@
       "Vous êtes inscrit sur la liste d’accès prioritaire MARROW."
     );
 
-    // Archive Dispatch homepage drop-alert signup
-    bindWaitlistForm(
-      document.getElementById("dispatch-form"),
-      document.getElementById("dispatch-msg"),
-      "marrowart.com — Homepage Archive Dispatch",
-      "Subscribed — you’ll be notified before editions retire.",
-      "Inscrit — vous serez averti avant le retrait des éditions."
-    );
 
     // Optional Charity Partner badge from config.js
     const partnerEl = document.getElementById("charity-partner-line");
@@ -680,7 +684,7 @@
       });
       if (addBtn && !isNaN(pdpIdx) && editions[pdpIdx]) {
         addBtn.addEventListener("click", function () {
-          bag.push({ idx: pdpIdx, size: pdpSize });
+          bag.push({ handle: editions[pdpIdx].handle, idx: pdpIdx, size: pdpSize });
           saveBag();
           renderBag();
           openDrawer();
