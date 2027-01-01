@@ -82,7 +82,42 @@
           "shippingDestination": {
             "@type": "DefinedRegion",
             "addressCountry": "CA"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 2,
+              "maxValue": 4,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 3,
+              "maxValue": 6,
+              "unitCode": "DAY"
+            },
+            "businessDays": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "https://schema.org/Monday",
+                "https://schema.org/Tuesday",
+                "https://schema.org/Wednesday",
+                "https://schema.org/Thursday",
+                "https://schema.org/Friday"
+              ]
+            }
           }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "CA",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "refundType": "https://schema.org/FullRefund",
+          "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+          "itemCondition": "https://schema.org/NewCondition"
         }
       }
     }
@@ -149,7 +184,7 @@
           <div class="modal-spec-row"><dt>Tissu</dt><dd>100 % coton peigné · Noir Jais</dd></div>
           <div class="modal-spec-row"><dt>Entretien</dt><dd>Laver à l’envers, eau froide, sécher à l’air libre</dd></div>
           <div class="modal-spec-row"><dt>Édition</dt><dd>Tirage limité · Jamais réimprimé</dd></div>
-          <div class="modal-spec-row"><dt>Échanges</dt><dd>30 jours gratuits (5 $ CAD de port)</dd></div>
+          <div class="modal-spec-row"><dt>Retours et échanges</dt><dd>Remboursement dans les 30 jours · Échanges de taille (5 $ CAD)</dd></div>
         </dl>
       </div>
     </div>

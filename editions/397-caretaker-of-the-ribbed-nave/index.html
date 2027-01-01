@@ -82,7 +82,42 @@
           "shippingDestination": {
             "@type": "DefinedRegion",
             "addressCountry": "CA"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 2,
+              "maxValue": 4,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 3,
+              "maxValue": 6,
+              "unitCode": "DAY"
+            },
+            "businessDays": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "https://schema.org/Monday",
+                "https://schema.org/Tuesday",
+                "https://schema.org/Wednesday",
+                "https://schema.org/Thursday",
+                "https://schema.org/Friday"
+              ]
+            }
           }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "CA",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "refundType": "https://schema.org/FullRefund",
+          "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+          "itemCondition": "https://schema.org/NewCondition"
         }
       }
     }
@@ -149,7 +184,7 @@
           <div class="modal-spec-row"><dt>Garment</dt><dd>100% Combed Cotton · Jet Black</dd></div>
           <div class="modal-spec-row"><dt>Care</dt><dd>Wash inside out, cold water, air dry</dd></div>
           <div class="modal-spec-row"><dt>Edition</dt><dd>Limited run · Permanently retired</dd></div>
-          <div class="modal-spec-row"><dt>Exchanges</dt><dd>Free 30-day size exchanges ($5 CAD)</dd></div>
+          <div class="modal-spec-row"><dt>Returns &amp; Exchanges</dt><dd>30-day returns for a refund · Size exchanges ($5 CAD)</dd></div>
         </dl>
       </div>
     </div>
