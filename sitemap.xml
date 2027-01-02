@@ -1,237 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://marrowart.com/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/01-pirouette-in-ash/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/01-pirouette-in-ash/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/01-pirouette-in-ash/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/01-pirouette-in-ash/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/01-pirouette-in-ash/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/01-pirouette-in-ash/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/01-pirouette-in-ash/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/01-pirouette-in-ash/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/02-the-butchers-familiar/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/02-the-butchers-familiar/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/02-the-butchers-familiar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/02-the-butchers-familiar/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/02-the-butchers-familiar/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/02-the-butchers-familiar/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/02-the-butchers-familiar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/02-the-butchers-familiar/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/03-still-water-dead-stag/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/03-still-water-dead-stag/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/03-still-water-dead-stag/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/03-still-water-dead-stag/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/03-still-water-dead-stag/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/03-still-water-dead-stag/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/03-still-water-dead-stag/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/03-still-water-dead-stag/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/07-portrait-in-red-ash/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/07-portrait-in-red-ash/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/07-portrait-in-red-ash/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/07-portrait-in-red-ash/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/07-portrait-in-red-ash/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/07-portrait-in-red-ash/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/07-portrait-in-red-ash/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/07-portrait-in-red-ash/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/114-wheel-of-hooks/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/114-wheel-of-hooks/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/114-wheel-of-hooks/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/114-wheel-of-hooks/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/114-wheel-of-hooks/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/114-wheel-of-hooks/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/114-wheel-of-hooks/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/114-wheel-of-hooks/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/192-vertical-melt/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/192-vertical-melt/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/192-vertical-melt/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/192-vertical-melt/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/192-vertical-melt/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/192-vertical-melt/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/192-vertical-melt/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/192-vertical-melt/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/198-oxblood-shroud/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/198-oxblood-shroud/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/198-oxblood-shroud/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/198-oxblood-shroud/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/198-oxblood-shroud/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/198-oxblood-shroud/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/198-oxblood-shroud/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/198-oxblood-shroud/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/251-winter-hare/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/251-winter-hare/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/251-winter-hare/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/251-winter-hare/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/251-winter-hare/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/251-winter-hare/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/251-winter-hare/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/251-winter-hare/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/396-curtain-of-threads/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/396-curtain-of-threads/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/396-curtain-of-threads/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/396-curtain-of-threads/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/396-curtain-of-threads/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/396-curtain-of-threads/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/396-curtain-of-threads/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/396-curtain-of-threads/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/397-caretaker-of-the-ribbed-nave/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/397-caretaker-of-the-ribbed-nave/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/397-caretaker-of-the-ribbed-nave/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/402-picnic-by-the-briars/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/402-picnic-by-the-briars/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/402-picnic-by-the-briars/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/402-picnic-by-the-briars/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/402-picnic-by-the-briars/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/402-picnic-by-the-briars/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/402-picnic-by-the-briars/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/402-picnic-by-the-briars/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/editions/403-the-apothecarys-delivery/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/403-the-apothecarys-delivery/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/403-the-apothecarys-delivery/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/403-the-apothecarys-delivery/" />
-  </url>
-  <url>
-    <loc>https://marrowart.com/fr/editions/403-the-apothecarys-delivery/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/403-the-apothecarys-delivery/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/403-the-apothecarys-delivery/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://marrowart.com/editions/403-the-apothecarys-delivery/" />
-  </url>
+  <url><loc>https://marrowart.com/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/"/><priority>1.0</priority></url>
+  <url><loc>https://marrowart.com/fr/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/"/><priority>0.9</priority></url>
+  <url><loc>https://marrowart.com/editions/01-pirouette-in-ash/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/01-pirouette-in-ash/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/01-pirouette-in-ash/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/01-pirouette-in-ash/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/01-pirouette-in-ash/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/01-pirouette-in-ash/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/02-the-butchers-familiar/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/02-the-butchers-familiar/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/02-the-butchers-familiar/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/02-the-butchers-familiar/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/02-the-butchers-familiar/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/02-the-butchers-familiar/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/03-still-water-dead-stag/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/03-still-water-dead-stag/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/03-still-water-dead-stag/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/03-still-water-dead-stag/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/03-still-water-dead-stag/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/03-still-water-dead-stag/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/399-the-orchard-butcher/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/399-the-orchard-butcher/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/399-the-orchard-butcher/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/399-the-orchard-butcher/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/399-the-orchard-butcher/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/399-the-orchard-butcher/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/07-portrait-in-red-ash/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/07-portrait-in-red-ash/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/07-portrait-in-red-ash/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/07-portrait-in-red-ash/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/07-portrait-in-red-ash/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/07-portrait-in-red-ash/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/114-wheel-of-hooks/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/114-wheel-of-hooks/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/114-wheel-of-hooks/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/114-wheel-of-hooks/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/114-wheel-of-hooks/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/114-wheel-of-hooks/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/59-cinder-rift/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/59-cinder-rift/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/59-cinder-rift/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/59-cinder-rift/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/59-cinder-rift/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/59-cinder-rift/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/407-the-impossible-tea-service/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/407-the-impossible-tea-service/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/407-the-impossible-tea-service/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/407-the-impossible-tea-service/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/407-the-impossible-tea-service/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/407-the-impossible-tea-service/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/198-oxblood-shroud/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/198-oxblood-shroud/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/198-oxblood-shroud/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/198-oxblood-shroud/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/198-oxblood-shroud/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/198-oxblood-shroud/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/251-winter-hare/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/251-winter-hare/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/251-winter-hare/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/251-winter-hare/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/251-winter-hare/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/251-winter-hare/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/397-caretaker-of-the-ribbed-nave/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/397-caretaker-of-the-ribbed-nave/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/397-caretaker-of-the-ribbed-nave/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/397-caretaker-of-the-ribbed-nave/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/editions/408-bellows-witness/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/408-bellows-witness/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/408-bellows-witness/"/><priority>0.8</priority></url>
+  <url><loc>https://marrowart.com/fr/editions/408-bellows-witness/</loc><xhtml:link rel="alternate" hreflang="en-CA" href="https://marrowart.com/editions/408-bellows-witness/"/><xhtml:link rel="alternate" hreflang="fr-CA" href="https://marrowart.com/fr/editions/408-bellows-witness/"/><priority>0.8</priority></url>
 </urlset>
