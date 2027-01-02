@@ -499,7 +499,7 @@
           }
         }
 
-        const email = CFG.contactEmail || "hey@marrowart.com";
+        const email = CFG.contactEmail || "hello@marrowart.com";
         const summary = bag.map(function (item) {
           const ed = findEdition(item);
           return ed ? "Plate " + ed.roman + " — " + ed.name + " (" + ed.garment + ", Size " + item.size + ")" : "";
